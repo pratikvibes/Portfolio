@@ -49,7 +49,7 @@ $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p>
 <div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onload="this.style.opacity=1" onerror="this.remove()"/></div><img class="ab-rose" src="/img/flower-bl.webp" alt="" draggable="false"/>${SPK}</div>
 <div class="ab-who"><p class="ab-k ab-a">${A.who.k}<i></i>${SPK}</p><h3 class="ab-a">${A.who.h}</h3><p class="ab-p ab-a">${A.who.p}</p>
 <div class="ab-st ab-a">${A.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
-<div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li><b style="color:${x[2]}${x[3]?';background:'+x[2]+';color:#0b0805':''}">${x[1]}</b>${x[0]}</li>`).join('')}</ul>
+<div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li>${SPK}<span>${x}</span></li>`).join('')}</ul>
 <p class="ab-tag ab-a">${SPK}<span><em>${A.tag[0]}</em> ${A.tag[1]}</span></p></div></div>
 `;
 
