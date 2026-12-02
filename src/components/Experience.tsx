@@ -151,7 +151,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.sheet
   .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)
  // scene 4
   .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
-  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.15,duration:.4},3.1)
+  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:30,rotation:-60,opacity:0},{xPercent:0,yPercent:0,rotation:-49.7,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
  // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
