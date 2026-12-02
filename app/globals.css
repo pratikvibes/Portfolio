@@ -183,10 +183,10 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .pj-v{display:flex;flex-direction:row;align-items:center;letter-spacing:.08em;font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(1.8rem,4.4vw,4.6rem);line-height:1.12;color:rgba(217,191,143,.3)}
 .pj-v i{font-style:normal;transition:color .35s,text-shadow .35s,transform .35s}
 .pj-v i.lit{color:var(--tan)}.pj-v i.cur{color:var(--cream);text-shadow:0 0 22px rgba(217,191,143,.85);transform:scale(1.14)}
-#pjcount{font:.78rem var(--mono);letter-spacing:.14em;color:var(--cream);margin:0}
+#pjcount{font:.78rem var(--mono);letter-spacing:.14em;color:var(--cream);margin:0;align-self:flex-start}
 .pj-line{display:none;position:relative;width:1px;height:9vh;background:rgba(217,191,143,.3);overflow:hidden}.pj-line b{position:absolute;inset:0;background:var(--tan);transform:scaleY(0);transform-origin:top}
 @media (max-width:760px){
- .pj-vk{right:auto;left:50%;top:auto;bottom:4vh;transform:translateX(-50%);align-items:center}.pj-vk .k{display:none}.pj-v{font-size:1.5rem}
+ .pj-vk{right:auto;left:50%;top:auto;bottom:4vh;transform:translateX(-50%);align-items:center}#pjcount{align-self:center}.pj-vk .k{display:none}.pj-v{font-size:1.5rem}
  .pj .ds{font-size:1rem}.pj-bd{padding:0 .9rem .9rem}
 }
 /* ---- contact scene ---- */
