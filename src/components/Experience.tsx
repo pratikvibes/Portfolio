@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',budA:'/img/bud-a.webp',mumA:'/img/mum-a.webp',redA:'/img/red-a.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',budA:'/img/bud-a.webp',mumA:'/img/mum-a.webp',redA:'/img/red-a.webp',brn:'/img/leaf-branch.webp',frn:'/img/fern-frond.webp',lfL:'/img/leaf-large.webp',bush:'/img/bush-corner.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
@@ -24,22 +24,22 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2'),L3=$('#layers3');LY.innerHTML='';L2.innerHTML='';L3.innerHTML=''; // L3 = top flower layer: above the project cards and the text
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
-const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-14.4);top:calc(var(--u)*12);height:calc(var(--u)*27);z-index:7',6,'nb',L2),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mumA','left:calc(96.5vw - 19vh);top:calc(8vh - 19vh);height:38vh;z-index:6',9,'nm',L3),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
+const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('frn','left:calc(var(--u)*-10);top:calc(var(--u)*24);height:calc(var(--u)*34);z-index:7',6,'nb',L2),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('brn','right:-5vw;top:-3vw;width:26vw;z-index:6',9,'w nm',L3),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
-gsap.set(mum,{rotation:-135});gsap.set(fernL,{scaleX:-1});
+
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
 function HL(k,cls,d){const e=document.createElement('div');e.className='L hl '+cls;e.innerHTML=`<div class="in"><img class="px" data-d="${d}" src="${IMG[k]}" alt=""></div>`;LY.appendChild(e);return e}
 const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[hLeaf.querySelector('.in'),hFern.querySelector('.in')];
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
- cBL=L('budA','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2),cBR=L('budA','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2); // bottom corners on Contact use a transparent-background copy (bud-a.webp) in normal blend so they sit solidly on top of the lake glitter // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
+ cL=L('bush','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w nm',L2),cR=L('bush','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w nm',L2),
+ cBL=L('bloom','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w',L2),cBR=L('bloom','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w',L2); // bottom corners on Contact use a transparent-background copy (bud-a.webp) in normal blend so they sit solidly on top of the lake glitter // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
-const cB2=L('budA','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L3);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners
-const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('redA','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:6;opacity:0',6,'w nm',L3),p3BL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);
-gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:-141.2,scaleY:-1}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
+const cB2=L('bush','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L3);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners
+const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('redA','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:6;opacity:0',6,'w nm',L3),p3BL=L('lfL','left:-5vw;bottom:-7vw;width:24vw;z-index:5;opacity:0',0,'w nm',L2);
+gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:0}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
@@ -203,7 +203,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const PJ=await projP,tr=$('#pjtrack');{const pc=document.querySelector('.ab-st div b');if(pc&&PJ.length)pc.textContent=PJ.length+'+'}const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const I_EXT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   I_GH='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
- tr.innerHTML=PJ.map((p,i)=>`<article class="pj" data-i="${i}"><img class="pj-rose r${i%6}" src="/img/rose-corner.webp" alt="" draggable="false"><div class="pj-fr"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
+ tr.innerHTML=PJ.map((p,i)=>`<article class="pj" data-i="${i}"><img class="pj-rose r${i%6}" src="/img/ivy-corner.webp" alt="" draggable="false"><div class="pj-fr"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
   <div class="pj-bd"><div class="pj-top">${p.icon?`<img class="pj-ic" src="${esc(p.icon)}" alt="">`:`<span class="pj-ic pj-fb">${esc((p.name||'?')[0])}</span>`}<div><h3>${esc(p.name)}</h3>${p.tags&&p.tags.length?`<p class="tg">${esc([].concat(p.tags).join(' · '))}</p>`:''}</div></div>
   <div class="pj-more"><p class="ds">${esc(p.description)}</p><div class="pj-ac">${p.visit?`<a class="pj-b" href="${esc(p.visit)}" target="_blank" rel="noopener">Visit ${I_EXT}</a>`:`<a class="pj-b" href="#" onclick="return false" aria-disabled="true" title="Link coming soon">Visit ${I_EXT}</a>`}${p.github?`<a class="pj-b o" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ${I_GH}</a>`:`<a class="pj-b o" href="#" onclick="return false" aria-disabled="true" title="Repo link coming soon">GitHub ${I_GH}</a>`}</div></div></div></div></article>`).join('');
  // ---- wheel carousel: cards ride a curve from bottom-left up to top-left; the card at the apex is the big "main" one ----
@@ -258,7 +258,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   // flowers: corners + sides
   .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2)
   .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.02)
-  .fromTo(p3BL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.04)
+  .fromTo(p3BL,{xPercent:-30,yPercent:30,rotation:-14,opacity:0},{xPercent:0,yPercent:0,rotation:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.04)
   .fromTo(p3TL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:-30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .fromTo(p3R,{xPercent:0,opacity:1},{xPercent:40,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .fromTo(p3BL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
