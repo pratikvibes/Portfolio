@@ -210,7 +210,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const cards=[...tr.children],N=cards.length,WH={o:0},pth=$('#pjpath'),pjc=$('#pjcount'),pjl=[...document.querySelectorAll('#pjv i')],pjb=$('#pjbar');
  let G={};
  const detent=o=>{const f=Math.floor(o),x=o-f;return f+(x<.5?.5*Math.pow(2*x,1.8):1-.5*Math.pow(2*(1-x),1.8))}; // dwell on each project, quick turn between
- const px=u=>G.x0-u*G.p,py=u=>G.yc; // train: one straight row; as o grows every card moves left -> right and the next project enters from the left
+ const px=u=>G.x0+u*G.p,py=u=>G.yc; // train: one straight row; as o grows every card moves right -> left, the next project enters from the right and the order reads 01, 02, 03 left to right
  const layout=()=>{const w=W(),h=Hh(),m=w<=760;
   const cw=m?Math.min(w*.8,380):Math.min(w*.3,440);G={w,h,m,x0:m?w*.5:w*.36,p:cw*(m?.95:1.02),yc:h*.34,sm:m?.66:.76};
   tr.style.setProperty('--cw',cw+'px');
