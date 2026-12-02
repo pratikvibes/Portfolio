@@ -88,7 +88,15 @@ function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.gl
  for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t*.6)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
 // ---------- main ----------
-Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then(([a,b,sh,mm])=>{
+// ---------- loader: covers the page until the key images + font are ready, then fades out and the intro starts ----------
+const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct'),stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;const ldTotal=5+stageImgs.length;
+const ldUpd=()=>gsap.to(LV,{v:ldDone/ldTotal,duration:.5,ease:'power1.out',overwrite:true,onUpdate:()=>{if(LB)LB.style.transform='scaleX('+LV.v+')';if(LP)LP.textContent=Math.round(LV.v*100)+'%'}});
+const ldTick=x=>{ldDone++;ldUpd();return x},trackP=p=>p.then(ldTick,()=>ldTick(null));
+const imgsReady=Promise.all(stageImgs.map(im=>im.complete?ldTick():new Promise(r=>{im.onload=im.onerror=()=>{ldTick();r()}})));
+const fontsReady=trackP(Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(z=>setTimeout(z,4000))]));
+const hideLoader=()=>{if(!LD)return;gsap.killTweensOf(LV);if(LB)LB.style.transform='scaleX(1)';if(LP)LP.textContent='100%';document.body.classList.add('loaded');gsap.to(LD,{opacity:0,duration:.9,ease:'power2.inOut',delay:.3,onComplete:()=>LD.remove()})};
+Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.sheet)),trackP(load(IMG.eyeM)),imgsReady,fontsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1500-(performance.now()-ldT0))));return r}).then(([a,b,sh,mm])=>{
+ hideLoader();
  try{if(a&&b&&mm)initGL(a,mm,b)}catch(e){console.error('[eyes] WebGL init failed',e);gl=null}
  try{if(sh)initPetals(sh)}catch(e){console.error('[petals] init failed',e)}
  const eyes=$('#eyes'),tilt=$('#tilt'),W=()=>innerWidth,Hh=()=>innerHeight;
@@ -112,9 +120,14 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
  const rX=gsap.quickTo(tilt,'rotationX',{duration:.8}),rY=gsap.quickTo(tilt,'rotationY',{duration:.8}),sX=gsap.quickTo(tilt,'x',{duration:.9}),sY=gsap.quickTo(tilt,'y',{duration:.9});
  addEventListener('pointermove',e=>{mx=e.clientX/W()*2-1;my=e.clientY/Hh()*2-1;qs.forEach(q=>{q.x(-mx*q.d);q.y(-my*q.d)})});
  // timeline: 0..4, scene n animates in [n-1,n]
- const T=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scroll',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true,
-  snap:{snapTo:v=>{const n=Math.round(v*4)/4;return Math.abs(n-v)<.035?n:v},duration:{min:.25,max:.6},delay:.12,ease:'power2.inOut'},
-  onUpdate:s=>{PR.v=s.progress;TT=s.progress*4;const t=s.progress*4;document.body.dataset.s=t>3.6?4:(t>2.5&&t<3.1)?3:t>1.5&&t<2.1?2:t<1?0:1}}});
+ // scroll length per scene (weights): scene 1, scene 2 (short), scene 3 (long), scene 4. Progress is mapped piecewise onto timeline time 0..4
+ const SW=[1,.5,1.5,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));
+ const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
+ const T=gsap.timeline({defaults:{ease:'none'},paused:true});
+ ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
+  snap:{snapTo:v=>{const n=SB.reduce((x,y)=>Math.abs(y-v)<Math.abs(x-v)?y:x);return Math.abs(n-v)<.035?n:v},duration:{min:.25,max:.6},delay:.12,ease:'power2.inOut'},
+  onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.5&&t<3.1)?3:t>1.5&&t<2.1?2:t<1?0:1}});
+ ScrollTrigger.addEventListener('refreshInit',()=>T.invalidate());
  T.to({},{duration:4},0);
  // scene 1
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
@@ -138,7 +151,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)
  // scene 4
   .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
-  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,edge:.15,duration:.4},3.1)
+  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:30,rotation:-60,opacity:0},{xPercent:0,yPercent:0,rotation:-49.7,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
  // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
@@ -228,6 +241,10 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   return ()=>{cleanup&&cleanup()}
  },[])
  return (<>
+  <div id="loader"><div className="ld-glow"></div>
+   <img id="ldbird" src="/img/bird.webp" alt="" draggable="false" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src='/img/bird.png'}}/>
+   <div className="ld-name">{CONTENT.hero.name}</div>
+   <div className="ld-track"><i id="ldbar"></i></div><div id="ldpct">0%</div></div>
   <div id="scroll"></div>
   <div id="stage">
    <canvas id="petals"></canvas>

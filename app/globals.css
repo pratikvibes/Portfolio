@@ -104,3 +104,15 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 
 /* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
 #petals{opacity:1;filter:none}
+
+/* ---- loader: shown on first open until images + font are ready ---- */
+#loader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;color:var(--tan)}
+#loader .ld-glow{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;background:radial-gradient(closest-side,rgba(217,191,143,.16),rgba(217,160,100,.05) 60%,transparent);animation:ldg 3.2s ease-in-out infinite}
+#ldbird{position:relative;width:min(30vw,210px);min-width:120px;margin-bottom:2.6rem;height:auto;display:block;opacity:.92;transform:rotate(30deg);animation:ldfly 3.6s ease-in-out infinite}
+.ld-name{position:relative;font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.5em;text-indent:.5em;font-size:clamp(.8rem,1.5vw,1.1rem);opacity:.85}
+.ld-track{position:relative;width:min(46vw,240px);height:1px;background:rgba(217,191,143,.22);overflow:hidden}
+.ld-track i{display:block;height:100%;background:var(--tan);transform:scaleX(0);transform-origin:0 50%}
+#ldpct{position:relative;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;opacity:.7}
+@keyframes ldfly{0%,100%{transform:translateY(0) rotate(30deg) scaleY(1)}25%{transform:translateY(-12px) rotate(26deg) scaleY(.9)}50%{transform:translateY(-4px) rotate(31deg) scaleY(1)}75%{transform:translateY(-14px) rotate(27deg) scaleY(.92)}}
+@keyframes ldg{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#ldbird,#loader .ld-glow{animation:none}}
