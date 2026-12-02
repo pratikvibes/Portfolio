@@ -198,7 +198,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const rX=gsap.quickTo(tilt,'rotationX',{duration:.8}),rY=gsap.quickTo(tilt,'rotationY',{duration:.8}),sX=gsap.quickTo(tilt,'x',{duration:.9}),sY=gsap.quickTo(tilt,'y',{duration:.9});
  addEventListener('pointermove',e=>{mx=e.clientX/W()*2-1;my=e.clientY/Hh()*2-1;qs.forEach(q=>{q.x(-mx*q.d);q.y(-my*q.d)})});
  // timeline: 0..4, scene n animates in [n-1,n]
- // scroll length per scene (weights): scene 1, scene 2 (short), scene 3 (long), scene 4. Progress is mapped piecewise onto timeline time 0..4
+ // scroll length per scene (weights): scene 1, scene 2 (About dwell, raise to hold longer), scene 3 (long), scene 4. Progress is mapped piecewise onto timeline time 0..4
  // ---- projects (public/projects.json): icon, name, thumbnail, description, tags, visit link, github repo ----
  const PJ=await projP,tr=$('#pjtrack');{const pc=document.querySelector('.ab-st div b');if(pc&&PJ.length)pc.textContent=PJ.length+'+'}const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const I_EXT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
@@ -224,7 +224,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   pjc.textContent=N?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):'';pjb.style.transform=`scaleY(${pr})`;pjl.forEach((e,i)=>{e.classList.toggle('lit',i<=li);e.classList.toggle('cur',i===li)})};
  const onRW=()=>{layout();render()};addEventListener('resize',onRW);layout();render();
  const W3=Math.max(1.5,(((N-1)*.85+.4))/(1.75*.8/.9)); // ~85vh of scroll per project
- const SW=[1,.5,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
+ const SW=[1,1.1,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
  const syncT=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m<=0)return;const t=mapT(Math.min(1,Math.max(0,scrollY/m)));T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1};

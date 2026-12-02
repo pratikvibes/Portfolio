@@ -251,7 +251,7 @@ a.ct-card:hover{background:linear-gradient(135deg,var(--red),rgba(217,191,143,.3
 .pj-rose{position:absolute;z-index:3;width:calc(var(--cw)*.4);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
 .pj-rose.r0{right:calc(var(--cw)*-.07);top:calc(var(--cw)*-.1)}
 .pj-rose.r1{left:calc(var(--cw)*-.07);top:calc(var(--cw)*-.1);transform:scaleX(-1)}
-.pj-rose.r2{right:calc(var(--cw)*-.07);bottom:calc(var(--cw)*-.24);transform:scaleY(-1);width:calc(var(--cw)*.34)}
-.pj-rose.r3{left:calc(var(--cw)*-.07);bottom:calc(var(--cw)*-.24);transform:scale(-1,-1);width:calc(var(--cw)*.34)}
-.pj-rose.r4{right:calc(var(--cw)*.12);top:calc(var(--cw)*-.12);transform:rotate(-8deg);width:calc(var(--cw)*.3)}
-.pj-rose.r5{left:calc(var(--cw)*.32);bottom:calc(var(--cw)*-.22);transform:scale(-1,-1) rotate(8deg);width:calc(var(--cw)*.27)}
+.pj-rose.r2{right:calc(var(--cw)*-.07);bottom:calc(var(--cw)*-.1);transform:scaleY(-1)}
+.pj-rose.r3{left:calc(var(--cw)*-.07);bottom:calc(var(--cw)*-.1);transform:scale(-1,-1)}
+.pj-rose.r4{right:calc(var(--cw)*-.05);top:calc(var(--cw)*-.09);transform:rotate(-6deg);transform-origin:100% 0;width:calc(var(--cw)*.34)}
+.pj-rose.r5{left:calc(var(--cw)*-.05);bottom:calc(var(--cw)*-.09);transform:scale(-1,-1) rotate(-6deg);transform-origin:100% 0;width:calc(var(--cw)*.34)}
