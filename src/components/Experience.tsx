@@ -44,7 +44,7 @@ gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
-const A=C.about,SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const A=C.about,SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p><h2 class="ln"><span>${C.headline}</span></h2>
 <div class="ab-role ab-a"><em>${C.role}</em><i></i>${SPK}</div><p class="ab-bio ab-a">${A.bio}</p></div>
 <div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onload="this.style.opacity=1" onerror="this.remove()"/></div><img class="ab-rose" src="/img/flower-bl.webp" alt="" draggable="false"/>${SPK}</div>
@@ -59,7 +59,7 @@ const SV=(d,x='')=>`<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="curr
   pin:SV('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),user:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
   chat:SV('<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.4"/>'),plane:SV('<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'),
   arrow:SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),ext:SV('<path d="M7 17 17 7M8 7h9v9"/>')},
- SP=`<div class="ct-orn ct-a"><i></i><svg viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg><i></i></div>`,K=C.contact;
+ SP=`<div class="ct-orn ct-a"><i></i><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><i></i></div>`,K=C.contact;
 $('.contact').innerHTML=`<div class="ct-head">${SP}<p class="ct-k ct-a">${K.kicker}</p><h2>${ln(K.headline[0])} ${ln(`<em>${K.headline[1]}</em>`)}</h2><p class="ct-sub ct-a">${K.sub.join('<br>')}</p>${SP}</div>
 <div class="ct-grid"><div class="ct-l">
  <a class="ct-card ct-a" href="mailto:${K.email}">${IC.mail}<span><b>Email</b>${K.email}</span>${IC.ext}</a>
@@ -69,7 +69,7 @@ $('.contact').innerHTML=`<div class="ct-head">${SP}<p class="ct-k ct-a">${K.kick
 <div class="ct-fw"><div class="ct-form ct-a"><form id="cf" class="in"><div class="ct-f2"><label class="ct-fld">${IC.user}<input name="name" placeholder="Name" required maxlength="80" autocomplete="name"></label><label class="ct-fld">${IC.mail}<input name="email" type="email" placeholder="Email" required maxlength="120" autocomplete="email"></label></div>
  <label class="ct-fld ct-ta">${IC.chat}<textarea name="message" placeholder="Message..." required maxlength="2000"></textarea></label><input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="ct-ft"><button type="submit" class="ct-send"><i></i>${IC.plane}<span>${K.cta}</span></button><button type="submit" class="ct-go" id="mg" aria-label="${K.cta}">${IC.arrow}</button></div><p class="cfs" id="cfs" role="status"></p></form></div><img class="ct-rose ct-a" src="/img/rose-corner.webp" alt="" draggable="false"></div>
-<div class="ct-r ct-a"><i class="ct-vl"></i><span class="ct-vs"><svg viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg></span><i class="ct-vl"></i><p>${K.side[0]}<br>${K.side[1]}</p><p>${K.side[2]}</p><em></em></div></div>`;
+<div class="ct-r ct-a"><i class="ct-vl"></i><span class="ct-vs"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><i class="ct-vl"></i><p>${K.side[0]}<br>${K.side[1]}</p><p>${K.side[2]}</p><em></em></div></div>`;
 // ---------- eyes (WebGL blink) ----------
 const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0,edge:.15},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,uED,TT=0;
 function load(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{console.warn('[img] failed to load',u);r(null)};i.src=u})}
