@@ -27,8 +27,8 @@ const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[h
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('bloom','left:-1vw;top:-1vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2),cR=L('bloom','right:-1vw;bottom:-1vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2); // corner clusters are cut out of bloom.jpg (see .cc in globals.css)
-gsap.set(cR,{rotation:180});
+ cL=L('bloom','left:-3.5vw;top:-3.5vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2),cR=L('bloom','right:-3.5vw;bottom:-3.5vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2); // corner clusters are cut out of bloom.jpg (see .cc in globals.css)
+gsap.set(cR,{rotation:180});[cL,cR].forEach(e=>gsap.set(e.querySelector('img'),{rotation:14,transformOrigin:'22% 42%'})); // tilt: top of each cluster leans toward the centre
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---- scene 3 (projects): bloom clusters top/bottom, wildflower left, chrysanthemum right, 10 parchment boxes (5 left / 5 right) ----
 const b3T=L('bloom','left:50%;top:calc(18.5vh - 31vw);width:55vw;margin-left:-27.5vw',0,'w flip'),b3B=L('bloom','left:50%;top:78.7vh;width:55vw;margin-left:-27.5vw',0,'w'),
@@ -80,10 +80,10 @@ function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
  const R=mul(11);for(let n=0;n<4000&&PCS.length<130;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*20;
   if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
   PCS.push({x,y,r:rad,s,z,k:PCS.length%12,vy:16+z*38,f:.4+R()*.6,ph:R()*6.3,am:14+R()*30,r0:R()*6.3,vr:(R()-.5)*.9})}
- for(let i=0;i<14;i++)BOK.push({x:R()*1600,y:R()*900,r:50+R()*110,a:.05+R()*.08,v:3+R()*6,f:.12+R()*.2,ph:R()*6.3});
+ for(let i=0;i<10;i++){const top=i%2===0;BOK.push({x:R()*1600,y:top?20+R()*150:730+R()*150,r:110+R()*190,a:.17+R()*.15,v:6+R()*14,f:.1+R()*.15,ph:R()*6.3,f2:.08+R()*.1})}
  for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
- for(const o of BOK){const x=(o.x+Math.sin(t*o.f+o.ph)*40)*k,y=(((o.y-t*o.v)%900)+900)%900*ch/900,r=o.r*k,g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(217,191,143,'+o.a*(.65+.35*Math.sin(t*.5+o.ph))+')');g.addColorStop(1,'rgba(217,191,143,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2)}
+ for(const o of BOK){const x=(o.x+Math.sin(t*o.f+o.ph)*90)*k,y=(o.y+Math.sin(t*o.f2+o.ph)*o.v*3)*ch/900,r=o.r*k,g=cx.createRadialGradient(x,y,0,x,y,r),al=o.a*(.55+.45*Math.sin(t*.45+o.ph));g.addColorStop(0,'rgba(236,206,150,'+al+')');g.addColorStop(.5,'rgba(217,170,110,'+al*.4+')');g.addColorStop(1,'rgba(217,160,100,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2)}
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
  for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t*.6)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
@@ -98,7 +98,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
  $('.hero .nm').innerHTML=`<span class="msk">${chars(C.hero.name)}</span>`;$('.hero .rl').innerHTML=`<span class="msk">${chars(C.hero.role)}</span>`;
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
- if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2.2,x:'.6vw',y:'.5vw',transformOrigin:'0% 0%',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2.2,x:'-.6vw',y:'-.5vw',transformOrigin:'100% 100%',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:18,x:'.6vw',y:'.5vw',transformOrigin:'22% 42%',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:18,x:'-.6vw',y:'-.5vw',transformOrigin:'22% 42%',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
  // name flies in from the left window edge, role from the right; afterwards every letter floats up and down in a slow wave
  gsap.from('.hero .nm .ch',{x:'-70vw',opacity:0,stagger:.07,duration:1.5,ease:'power3.out',delay:.35});
  gsap.from('.hero .rl .ch',{x:'70vw',opacity:0,stagger:.05,duration:1.5,ease:'power3.out',delay:.8});
