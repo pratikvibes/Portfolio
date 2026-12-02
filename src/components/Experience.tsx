@@ -5,15 +5,15 @@ import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import {CONTENT} from '../content'
-import {BGC,FALL} from '../config'
+import {BGC,FALL,UI,EYES} from '../config'
 
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
 
-const IMG={eyeO:'/img/eyeO.jpg',eyeC:'/img/eyeC.jpg',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',splash:'/img/splash.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg'};
+const IMG={eyeO:'/img/eyeO.jpg',eyeM:'/img/eyeM.jpg',eyeC:'/img/eyeC.jpg',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',splash:'/img/splash.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg'};
 const $=s=>document.querySelector(s),C=CONTENT;
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const CFG={ // per-image alignment correction for the two eye frames; dir = wipe direction (1,0 = closes right→left)
  open:{off:[0,0],scale:1},closed:{off:[0,0],scale:1},dir:[1,0]};
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -25,12 +25,13 @@ const bigMum=L('mum','left:50%;top:50%;height:110vh;margin:-55vh 0 0 -55vh;opaci
 const sAbout=SP(1,'right:2vw;top:12vh;width:52vw;height:76vh;opacity:0');
 const s1=SP(0,'left:0;top:26vh;width:26vw;height:44vh'),s2=SP(2,'right:2vw;top:-6vh;width:28vw;height:46vh'),s3=SP(4,'right:26vw;bottom:-8vh;width:30vw;height:44vh'),s4=SP(5,'left:30vw;top:-6vh;width:30vw;height:48vh;opacity:0'),s5=SP(3,'right:0;bottom:30vh;width:26vw;height:44vh;opacity:0');
 const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fern','left:-3vw;top:0;height:100vh',6),fernBR=L('fern','right:-3vw;bottom:0;height:100vh',10),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:-9vw;bottom:-14vh;height:66vh',9),red=L('red','right:-8vw;top:-14vh;height:62vh',9),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:-9vw;bottom:-14vh;height:52vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.6','0'*0,'c');
 gsap.set(fernBR,{rotation:180});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
  cL=L('fern','left:-4vw;bottom:-4vh;height:62vh;opacity:0',6,'',L2),cR=L('leaf','right:-4vw;bottom:-6vh;height:62vh;opacity:0',6,'',L2);
 gsap.set(cR,{scaleX:-1});
+[leaf,wild,fernL,scr,s1,s2,s3,s4,s5,sAbout,cL,cR].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 $('.about').innerHTML=`${ln(`<p class="role">${C.role}</p>`)}<h2 class="ln"><span>${C.headline}</span></h2>
@@ -42,26 +43,25 @@ $('.contact').innerHTML=`<h2>${C.contact.headline.map(ln).join('')}</h2><div cla
 <div class="row">${C.contact.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join('')}</div><div class="row"><a class="btn" id="mg" href="mailto:${C.contact.email}">${C.contact.cta}</a></div>
 <button class="eyeicon" aria-label="Back to top"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M1 6C4 1 16 1 19 6 16 11 4 11 1 6Z"/><circle cx="10" cy="6" r="2.3"/></svg></button>`;
 // ---------- eyes (WebGL blink) ----------
-const H={v:1},P={v:0},BG={blur:0,dim:1,vig:0},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,TT=0;
+const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,TT=0;
 function load(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u})}
-function initGL(a,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAlpha:true});
+function initGL(a,m,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAlpha:true});
  const pg=gl.createProgram(),sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(pg,x)};
  sh(gl.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0,1);}');
- sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D o,c;uniform float p,os,cs,bl,dm,vig;uniform vec2 d,oo,co,px;
- vec2 t(vec2 v,vec2 f,float s){return (v-.5)/s+.5+f;}
- void main(){float s=dot(u-.5,d)+.5,e=.08,pos=1.-p*(1.+e),m=smoothstep(pos,pos+e,s);
- vec3 col=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec2 v=u+vec2(float(i),float(j))*px*bl;col+=mix(texture2D(o,t(v,oo,os)).rgb,texture2D(c,t(v,co,cs)).rgb,m);}col/=9.;
- float f=smoothstep(0.,.07,u.y)*smoothstep(1.,.93,u.y)*smoothstep(0.,.06,u.x)*smoothstep(1.,.94,u.x);
+ sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D o,m,c;uniform float p,bl,dm,vig;uniform vec2 px;
+ vec3 S(vec2 v){vec3 a=texture2D(o,v).rgb,b=texture2D(m,v).rgb,d=texture2D(c,v).rgb;return p<1.?mix(a,b,p):mix(b,d,p-1.);}
+ void main(){vec3 col=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)col+=S(u+vec2(float(i),float(j))*px*bl);col/=9.;
+ float f=smoothstep(0.,.07,u.y)*smoothstep(1.,.93,u.y);
  col*=dm*(1.-vig*smoothstep(.2,.75,length((u-.5)*vec2(1.,1.7))));gl_FragColor=vec4(col*f,f);}`);
  gl.linkProgram(pg);gl.useProgram(pg);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const q=gl.getAttribLocation(pg,'q');gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,2,gl.FLOAT,false,0,0);
- [a,b].forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ [a,m,b].forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v))});
- const U=n=>gl.getUniformLocation(pg,n);gl.uniform1i(U('o'),0);gl.uniform1i(U('c'),1);
- gl.uniform2f(U('d'),...CFG.dir);gl.uniform2f(U('oo'),...CFG.open.off);gl.uniform2f(U('co'),...CFG.closed.off);gl.uniform1f(U('os'),CFG.open.scale);gl.uniform1f(U('cs'),CFG.closed.scale);uP=U('p');uBL=U('bl');uDM=U('dm');uVG=U('vig');gl.uniform2f(U('px'),1/1400,1/327)}
-function blinkP(now){const d=now-bs;return d<0?0:d<90?d/90:d<130?1:d<270?1-(d-130)/140:0}
+ const U=n=>gl.getUniformLocation(pg,n);gl.uniform1i(U('o'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('c'),2);
+ uP=U('p');uBL=U('bl');uDM=U('dm');uVG=U('vig');gl.uniform2f(U('px'),1/1400,1/327)}
+function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;return d<0?0:d<c?2*d/c:d<c+h?2:d<c+h+o?2-2*(d-c-h)/o:0} // 0 open, 1 mid-blink, 2 closed
 // ---------- petals + dust (pooled 2D sprites, seeded layout) ----------
 const pc=$('#petals'),cx=pc.getContext('2d');let cw,ch,dpr;
 function rs(){dpr=Math.min(devicePixelRatio||1,1.75);cw=innerWidth;ch=innerHeight;pc.width=cw*dpr;pc.height=ch*dpr}
@@ -69,27 +69,27 @@ addEventListener('resize',rs);rs();
 const SPR=[],PCS=[],DUST=[];let mx=0,my=0,smx=0,smy=0;
 function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const o=document.createElement('canvas');o.width=200;o.height=Math.round(200*h/w);o.getContext('2d').drawImage(sheet,c*w,r*h,w,h,0,0,o.width,o.height);SPR.push(o)}
- const R=mul(11);for(let n=0;n<900&&PCS.length<46;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*95;
-  if(Math.abs(x-800)<430&&Math.abs(y-450)<130)continue;if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
+ const R=mul(11);for(let n=0;n<3000&&PCS.length<80;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*95;
+  if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
   PCS.push({x,y,r:rad,s,z,k:PCS.length%12,vy:16+z*38,f:.4+R()*.6,ph:R()*6.3,am:14+R()*30,r0:R()*6.3,vr:(R()-.5)*.9})}
  for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
- for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
+ for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x))*P.v;cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
  if(P.v<.01)return;
  for(const p of PCS){const sz=p.s*200*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t-PR.v*1500*(.3+p.z))%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=P.v*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
 // ---------- main ----------
-Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
- initGL(a,b);initPetals(sh);
+Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then(([a,b,sh,mm])=>{
+ initGL(a,mm,b);initPetals(sh);
  const eyes=$('#eyes'),tilt=$('#tilt'),W=()=>innerWidth,Hh=()=>innerHeight;
  gsap.set(eyes,{xPercent:-50,yPercent:-50,transformOrigin:'50% 50%'});gsap.set(tilt,{transformPerspective:900});
- gsap.to(tilt,{scale:1.015,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ 
  gsap.to(bigMum.querySelector('img'),{rotation:360,duration:140,repeat:-1,ease:'none'});
  gsap.to('#sl',{scaleY:.35,opacity:.4,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
  // mouse
  const qs=[...document.querySelectorAll('.px')].filter(e=>+e.dataset.d).map(e=>({d:+e.dataset.d,x:gsap.quickTo(e,'x',{duration:1.2}),y:gsap.quickTo(e,'y',{duration:1.2})}));
  const rX=gsap.quickTo(tilt,'rotationX',{duration:.8}),rY=gsap.quickTo(tilt,'rotationY',{duration:.8}),sX=gsap.quickTo(tilt,'x',{duration:.9}),sY=gsap.quickTo(tilt,'y',{duration:.9});
- addEventListener('pointermove',e=>{mx=e.clientX/W()*2-1;my=e.clientY/Hh()*2-1;rY(mx*4);rX(-my*4);sX(mx*-8);sY(my*-8);qs.forEach(q=>{q.x(-mx*q.d);q.y(-my*q.d)})});
+ addEventListener('pointermove',e=>{mx=e.clientX/W()*2-1;my=e.clientY/Hh()*2-1;qs.forEach(q=>{q.x(-mx*q.d);q.y(-my*q.d)})});
  // timeline: 0..4, scene n animates in [n-1,n]
  const T=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#scroll',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true,
   snap:{snapTo:v=>{const n=Math.round(v*4)/4;return Math.abs(n-v)<.035?n:v},duration:{min:.25,max:.6},delay:.12,ease:'power2.inOut'},
@@ -115,7 +115,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
   .to(bigMum,{opacity:.16,duration:.3},2.2).to('.cards',{opacity:1,duration:.2},2.1)
   .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)
  // scene 4
-  .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.5,duration:.4},3.05)
+  .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1.1,y:()=>-Hh()*.17,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,duration:.4},3.1)
   .to(bud,{opacity:.6,duration:.2},3.2).to(H,{v:0,duration:.5},3.5).to(bud,{opacity:0,duration:.35},3.55).to(bloom,{opacity:.6,duration:.35},3.55)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).to([cL,cR],{opacity:.55,duration:.25},3.7);
@@ -124,8 +124,8 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
  const R=Math.random;
  tick=(time)=>{lenis.raf(time*1000);if(document.hidden)return;const now=performance.now();
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
-  if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+3000+R()*3000}else if(R()<.2){dbl=true;nextB=now+300}else nextB=now+3000+R()*3000}
-  const p=Math.max(blinkP(now),H.v);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig;if(key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1400/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  const gap=()=>(EYES.gapMin+R()*(EYES.gapMax-EYES.gapMin))*1000,bd=EYES.closeMs+EYES.holdMs+EYES.openMs;if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+bd+gap()}else if(R()<EYES.doubleChance){dbl=true;nextB=now+bd+120}else nextB=now+bd+gap()}
+  const p=Math.max(blinkB(now),H.v*2);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig;if(key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1400/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
  // ---------- falling figure (WebGL planes, scroll-driven) ----------
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fgc=$('#fig'),fg=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
@@ -147,7 +147,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
    [[fg.TEXTURE_MIN_FILTER,fg.LINEAR],[fg.TEXTURE_MAG_FILTER,fg.LINEAR],[fg.TEXTURE_WRAP_S,fg.CLAMP_TO_EDGE],[fg.TEXTURE_WRAP_T,fg.CLAMP_TO_EDGE]].forEach(([k,v])=>fg.texParameteri(fg.TEXTURE_2D,k,v));return t});
   if(new URLSearchParams(location.search).get('debug')==='1'){DBG=document.createElement('div');DBG.id='dbg';document.body.appendChild(DBG);
    const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.001;r.style.width='260px';r.oninput=()=>lenis.scrollTo(r.value*(document.documentElement.scrollHeight-innerHeight),{immediate:true});DBG.before(r);r.style.cssText+=';position:fixed;left:8px;top:150px;z-index:99';}}
- (window.requestIdleCallback||setTimeout)(loadFig,300); // preload during hero idle time
+ if(FALL.enabled)(window.requestIdleCallback||setTimeout)(loadFig,300); // preload during hero idle time
  function burst(x,y,u,col){if(u<=0||u>=1)return;const k=innerWidth/1440+.3;for(let i=0;i<28;i++){const an=i*2.399,r=(40+(i%7)*18)*sm(u)*k;cx.globalAlpha=Math.sin(u*Math.PI)*.6;cx.fillStyle=col;cx.fillRect(x+Math.cos(an)*r,y+Math.sin(an)*r*.7-u*20,2+i%3,2+i%3)}}
  function figDraw(time){const dt=Math.min(.05,time-lastT);lastT=time;if(!fp||document.hidden)return;const t=TT,w=cw,h=ch;
   if(fgc.width!==Math.round(w*dpr)){fgc.width=Math.round(w*dpr);fgc.height=Math.round(h*dpr)}
@@ -169,7 +169,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
    cx.fillStyle='#d9bf8f';for(let k=0;k<200;k++){const p=TR[k];if(p.l<=0)continue;p.l-=dt*.7;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=Math.max(0,p.l)*.5;cx.fillStyle=k%3?'#d9bf8f':'#8c2f2a';cx.fillRect(p.x,p.y,2,2)}}
   if(DBG)DBG.textContent=`t=${t.toFixed(2)} (progress ${(t/4).toFixed(3)})  fall f=${f.toFixed(3)}\npose ${ii+1}${ib>0?' → '+(ii+2):''}  mix=${ib.toFixed(2)}\nx=${x.toFixed(2)} y=${y.toFixed(2)} scale=${sc.toFixed(2)} blur=${bl.toFixed(1)}\nwaypoints: `+WP.map(q=>q.file+'@'+q.at.toFixed(2)).join(' ')+'\nbg blur '+BG.blur.toFixed(2)+' dim '+BG.dim.toFixed(2)+'\n\n\n'}
  // streaks: world rushes upward past the figure at different speeds (scrubbed)
- {const SR=mul(5);for(let i=0;i<16;i++){const e=document.createElement('div');e.className='L';e.style.cssText=`left:${(SR()*100).toFixed(1)}vw;top:0;width:1px;height:${(18+SR()*26).toFixed(0)}vh;background:linear-gradient(transparent,rgba(217,191,143,.5),transparent);opacity:0`;LY.appendChild(e);
+ {const SR=mul(5);for(let i=0;i<0;i++){const e=document.createElement('div');e.className='L';e.style.cssText=`left:${(SR()*100).toFixed(1)}vw;top:0;width:1px;height:${(18+SR()*26).toFixed(0)}vh;background:linear-gradient(transparent,rgba(217,191,143,.5),transparent);opacity:0`;LY.appendChild(e);
   const d=180+SR()*160;T.fromTo(e,{y:'120vh'},{y:`${-d}vh`,duration:3.3,ease:'none'},.3).to(e,{opacity:.55,duration:.4},.4).to(e,{opacity:0,duration:.4},3.3)}}
  // interactions
  document.querySelectorAll('.card').forEach(c=>{const ry=gsap.quickTo(c,'rotationY',{duration:.4}),rx=gsap.quickTo(c,'rotationX',{duration:.4});gsap.set(c,{transformPerspective:800});
@@ -187,7 +187,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet)]).then(([a,b,sh])=>{
   <div id="scroll"></div>
   <div id="stage">
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1400} height={327}></canvas><div className="frame"></div></div></div>
-   <div id="layers"></div><canvas id="petals"></canvas><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
+   <div id="layers"></div><div id="fade"></div><canvas id="petals"></canvas><div id="layers2"></div><canvas id="fig"></canvas>
    <div className="ui"><div className="about"></div><div className="cards"><div className="track"></div></div><div className="contact"></div></div>
    <div id="sl"></div>
   </div>

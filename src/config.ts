@@ -2,10 +2,11 @@
 export const BGC = {
   bgBlur: 1.2,      // px-equivalent blur of the eyes backdrop (9-tap in the shader)
   bgDim: 0.55,      // brightness multiplier while in background
-  bgScale: 1.6,     // backdrop scale
+  bgScale: 1.3,     // backdrop scale
   bgMode: 'strip' as 'strip' | 'cover', // 'cover' scales up until the strip fills the viewport height
 }
 export const FALL = {
+  enabled: false,         // falling figure OFF for now; set true to bring it back
   t0: 0, t1: 4,           // fall starts/ends at these scroll times (0 = first scroll, 4 = contact)
   heightFrac: 0.5,        // pose height as a fraction of viewport height at scale 1
   fade: 0.2,              // crossfade width as a fraction of one waypoint section
@@ -26,3 +27,8 @@ export const FALL = {
     { file: 9, at: 1.000, x: 0.5,  scale: 0.90, rotationDeg: 0,  blur: 0,   opacity: 1 }, // soft landing
   ],
 }
+
+// Text / UI overlay (About, Projects, Contact). OFF for now: images + animation only.
+export const UI = { showText: false }
+// Eye blink loop: open -> mid-blink -> closed -> mid-blink -> open, repeating by default
+export const EYES = { closeMs: 150, holdMs: 50, openMs: 220, gapMin: 1.2, gapMax: 3, doubleChance: 0.15 }
