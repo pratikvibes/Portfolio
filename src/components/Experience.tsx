@@ -44,13 +44,13 @@ gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
-const A=C.about,SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const A=C.about,STAR='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg>',SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p><h2 class="ln"><span>${C.headline}</span></h2>
 <div class="ab-role ab-a"><em>${C.role}</em><i></i>${SPK}</div><p class="ab-bio ab-a">${A.bio}</p></div>
 <div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onload="this.style.opacity=1" onerror="this.remove()"/></div><img class="ab-rose" src="/img/flower-bl.webp" alt="" draggable="false"/>${SPK}</div>
 <div class="ab-who"><p class="ab-k ab-a">${A.who.k}<i></i>${SPK}</p><h3 class="ab-a">${A.who.h}</h3><p class="ab-p ab-a">${A.who.p}</p>
 <div class="ab-st ab-a">${A.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
-<div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li>${SPK}<span>${x}</span></li>`).join('')}</ul>
+<div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li>${STAR}<span>${x}</span></li>`).join('')}</ul>
 <p class="ab-tag ab-a">${SPK}<span><em>${A.tag[0]}</em> ${A.tag[1]}</span></p></div></div>
 `;
 
