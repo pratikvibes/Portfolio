@@ -25,7 +25,7 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
 const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-14.4);top:calc(var(--u)*12);height:calc(var(--u)*27);z-index:7',6,'nb',L2),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(94vw - 19vh);top:calc(11vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(96.5vw - 19vh);top:calc(8vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
 gsap.set(mum,{rotation:-135});gsap.set(fernL,{scaleX:-1});
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
@@ -243,7 +243,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
   .to({},{duration:0},1)
-  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1,y:'-24vh',duration:.4,ease:'power2.inOut'},.6)
+  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1.06,x:'-2.5vw',y:'-24vh',duration:.4,ease:'power2.inOut'},.6)
   .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.35,ease:'power2.out'},.65)
   .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.35,ease:'power2.out',immediateRender:false},.7)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.2},.7).from('.about .ab-a',{opacity:0,y:16,stagger:.008,duration:.15},.76).from('.about .sk li',{opacity:0,y:10,stagger:.008,duration:.12},.86)
@@ -254,7 +254,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
   // eye drops to the bottom, right eye is blacked out (mirror of page 2, where the left eye is covered by the text)
-  .to(eyes,{y:'24vh',duration:.4,ease:'power2.inOut'},2.05).fromTo('#pcov',{opacity:0},{opacity:1,duration:.3,immediateRender:false},2.05).to('#pcov',{opacity:0,duration:.07},2.98)
+  .to(eyes,{scale:1,x:0,y:'24vh',duration:.4,ease:'power2.inOut'},2.05).fromTo('#pcov',{opacity:0},{opacity:1,duration:.3,immediateRender:false},2.05).to('#pcov',{opacity:0,duration:.07},2.98)
   // flowers: corners + sides
   .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.15)
   .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.2)
