@@ -14,8 +14,6 @@ export default function Experience(){
 const IMG={eyeO:'/img/eyeO.jpg',eyeM:'/img/eyeM.jpg',eyeC:'/img/eyeC.jpg',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',splash:'/img/splash.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg'};
 const $=s=>document.querySelector(s),C=CONTENT;
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
-const CFG={ // per-image alignment correction for the two eye frames; dir = wipe direction (1,0 = closes right→left)
- open:{off:[0,0],scale:1},closed:{off:[0,0],scale:1},dir:[1,0]};
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
@@ -61,7 +59,8 @@ function initGL(a,m,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAl
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v))});
  const U=n=>gl.getUniformLocation(pg,n);gl.uniform1i(U('o'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('c'),2);
  uP=U('p');uBL=U('bl');uDM=U('dm');uVG=U('vig');gl.uniform2f(U('px'),1/1400,1/327)}
-function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;return d<0?0:d<c?2*d/c:d<c+h?2:d<c+h+o?2-2*(d-c-h)/o:0} // 0 open, 1 mid-blink, 2 closed
+const ease=t=>t*t*(3-2*t); // smoothstep: lids accelerate and settle instead of moving at constant speed
+function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;return d<0?0:d<c?2*ease(d/c):d<c+h?2:d<c+h+o?2-2*ease((d-c-h)/o):0} // 0 open, 1 mid-blink, 2 closed
 // ---------- petals + dust (pooled 2D sprites, seeded layout) ----------
 const pc=$('#petals'),cx=pc.getContext('2d');let cw,ch,dpr;
 function rs(){dpr=Math.min(devicePixelRatio||1,1.75);cw=innerWidth;ch=innerHeight;pc.width=cw*dpr;pc.height=ch*dpr}
