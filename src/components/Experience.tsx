@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // always open on page 1: no browser scroll restoration after reload
 try{history.scrollRestoration='manual'}catch(e){}
@@ -17,7 +17,7 @@ const toTop=()=>scrollTo(0,0);toTop();addEventListener('pagehide',toTop);addEven
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---------- loader: bird (CSS flap + bob) + percentage only ----------
-const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct'),sheetP=load(IMG.sheet);let ldHid=0;
+const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
@@ -79,21 +79,15 @@ function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;r
 const pc=$('#petals'),cx=pc.getContext('2d');let cw,ch,dpr;
 function rs(){dpr=Math.min(devicePixelRatio||1,1.75);cw=innerWidth;ch=innerHeight;pc.width=cw*dpr;pc.height=ch*dpr}
 addEventListener('resize',rs);rs();
-const SPR=[],PCS=[],DUST=[],BOK=[];let mx=0,my=0,smx=0,smy=0;
-function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
- for(let r=0;r<4;r++)for(let c=0;c<3;c++){const o=document.createElement('canvas');o.width=96;o.height=Math.round(96*h/w);o.getContext('2d').drawImage(sheet,c*w,r*h,w,h,0,0,o.width,o.height);SPR.push(o)}
- const R=mul(11);for(let n=0;n<4000&&PCS.length<130;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*20;
-  if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
-  PCS.push({x,y,r:rad,s,z,k:PCS.length%12,vy:16+z*38,f:.4+R()*.6,ph:R()*6.3,am:14+R()*30,r0:R()*6.3,vr:(R()-.5)*.9})}
- for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
+const DUST=[];let mx=0,my=0,smx=0,smy=0;
+function initPetals(){const R=mul(11);for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
- for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t*.6)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
-  cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
+}
 // ---------- main ----------
 // ---------- loader: covers the page until the key images + font are ready, then fades out and the intro starts ----------
 const stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;
-const EYE=[IMG.eyeO,IMG.eyeC,IMG.eyeM,IMG.sheet],WARM=[...new Set(Object.values(IMG))].filter(u=>!EYE.includes(u)),
+const EYE=[IMG.eyeO,IMG.eyeC,IMG.eyeM],WARM=[...new Set(Object.values(IMG))].filter(u=>!EYE.includes(u)),
  FONTS=['700 1em "Cinzel Decorative"','600 1em "Cormorant Garamond"','400 1em "IBM Plex Mono"'],ldTotal=EYE.length+WARM.length+FONTS.length;
 const ldUpd=()=>gsap.to(LV,{v:ldDone/ldTotal,duration:.5,ease:'power1.out',overwrite:true,onUpdate:()=>{if(LB)LB.style.transform='scaleX('+LV.v+')';if(LP)LP.textContent=Math.round(LV.v*100)+'%'}});
 const ldTick=x=>{ldDone++;ldUpd();return x},trackP=p=>p.then(ldTick,()=>ldTick(null));
@@ -103,9 +97,9 @@ const imgsReady=Promise.all(stageImgs.map(im=>(im.complete?Promise.resolve():new
 const hideLoader=()=>{if(ldHid||!LD||!LD.isConnected)return;ldHid=1;gsap.killTweensOf(LV);if(LB)LB.style.transform='scaleX(1)';if(LP)LP.textContent='100%';document.body.classList.add('loaded');
  gsap.to(LD,{opacity:0,duration:.7,ease:'power2.inOut',delay:.15,onComplete:()=>LD.remove()})};
 setTimeout(hideLoader,25000); // safety net: a failed asset can never keep the loader up forever
-Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,sh,mm])=>{
+Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,mm])=>{
  try{if(a&&b&&mm)initGL(a,mm,b)}catch(e){console.error('[eyes] WebGL init failed',e);gl=null}
- try{if(sh)initPetals(sh)}catch(e){console.error('[petals] init failed',e)}
+ try{initPetals()}catch(e){console.error('[dust] init failed',e)}
  const eyes=$('#eyes'),tilt=$('#tilt'),W=()=>innerWidth,Hh=()=>innerHeight;
  gsap.set(eyes,{xPercent:-50,yPercent:-50,transformOrigin:'50% 50%'});gsap.set(tilt,{transformPerspective:900});
  // ---- landing intro: name / role letters rise in, leaves grow in from their corners, then sway forever ----
@@ -169,21 +163,6 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
    .fromTo(e,{x:0,y:0,rotation:0,scale:1,opacity:1},{x:dx,opacity:0,rotation:(RB()-.5)*30,duration:.3,ease:'power2.in',immediateRender:false},3.05+k*.03)});
  T.fromTo(b3T,{y:0,opacity:1},{y:'-34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(b3B,{y:0,opacity:1},{y:'34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05)
   .fromTo(w3,{x:0,opacity:1},{x:'-22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(r3,{x:0,opacity:1},{x:'22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05);
- // ---- birds: a flock and a lone bird glide across on their own clocks (plain GSAP timelines, never tied to scroll) ----
- const BD=$('#birds');
- if(BD&&!RMo){BD.innerHTML='';
-  const mk=(w,op,blur)=>{const e=document.createElement('div');e.className='bd';e.style.cssText=`width:${w}vw;opacity:${op};filter:blur(${blur}px)`;e.innerHTML='<img src=\"/img/bird.webp\" alt=\"\" draggable=\"false\">';BD.appendChild(e);return e};
-  const flap=(e,ph)=>{const im=e.querySelector('img');gsap.set(im,{rotation:30}); // bird art points up-right: tilt it level, nose slightly up
-   gsap.to(im,{scaleY:.86,rotation:27,duration:.55+Math.random()*.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:ph,transformOrigin:'50% 50%'});
-   gsap.to(e,{y:'+=1.6vh',duration:1.7+Math.random()*.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:ph})};
-  // single bird: left to right, repeats forever
-  const one=mk(6.5,.9,0);gsap.set(one,{left:0,top:'26vh',x:'-14vw'});flap(one,0);
-  gsap.timeline({repeat:-1,repeatDelay:7,delay:3}).to(one,{x:'118vw',duration:19,ease:'none'},0).to(one,{top:'40vh',duration:9.5,ease:'sine.inOut',yoyo:true,repeat:1},0);
-  // group: seven birds in a loose V, right to left (mirrored), a little smaller so they read as further away
-  const grp=document.createElement('div');grp.className='bgrp';BD.appendChild(grp);
-  [[0,0,3.6],[3.2,-2.6,3.2],[3.2,2.6,3.2],[6.4,-5.2,2.8],[6.4,5.2,2.8],[9.6,-7.8,2.5],[9.6,7.8,2.5]].forEach(([dx,dy,w],i)=>{const e=mk(w,.8,.4);grp.appendChild(e);gsap.set(e,{left:dx+'vw',top:dy+'vh'});flap(e,i*.13)});
-  gsap.set(grp,{left:0,top:'68vh',x:'118vw',scaleX:-1});
-  gsap.timeline({repeat:-1,repeatDelay:9,delay:10}).to(grp,{x:'-24vw',duration:30,ease:'none'},0).to(grp,{top:'56vh',duration:15,ease:'sine.inOut',yoyo:true,repeat:1},0)}
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  const R=Math.random;
@@ -191,7 +170,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const gap=()=>(EYES.gapMin+R()*(EYES.gapMax-EYES.gapMin))*1000,bd=EYES.closeMs+EYES.holdMs+EYES.openMs;if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+bd+gap()}else if(R()<EYES.doubleChance){dbl=true;nextB=now+bd+120}else nextB=now+bd+gap()}
   const p=Math.max(blinkB(now),H.v*2);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig+'|'+BG.edge;if(gl&&key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1920/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.uniform1f(uED,BG.edge);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-  if(SPR.length)paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
+  paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
  // ---------- falling figure (WebGL planes, scroll-driven) ----------
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fgc=$('#fig'),fg=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
  let fp,FT=[],FI=[],WP=[],fU={},fX=0,fY=0,fVis=0,lastT=0,tri=0,DBG=null;const TR=Array.from({length:200},()=>({l:0,x:0,y:0,vx:0,vy:0}));
@@ -264,6 +243,6 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
    <div className="ui"><div className="about"></div><div className="cards"><div className="track"></div></div><div className="contact"></div></div>
    <div id="sl"></div>
   </div>
-  <div id="vig"></div><div id="grain"></div><div id="birds"></div>
+  <div id="vig"></div><div id="grain"></div>
  </>)
 }
