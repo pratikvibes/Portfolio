@@ -27,8 +27,8 @@ const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[h
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('bloom','left:-3.5vw;top:-3.5vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2),cR=L('bloom','right:-3.5vw;bottom:-3.5vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2); // corner clusters are cut out of bloom.jpg (see .cc in globals.css)
-gsap.set(cR,{rotation:180});[cL,cR].forEach(e=>gsap.set(e.querySelector('img'),{rotation:14,transformOrigin:'22% 42%'})); // tilt: top of each cluster leans toward the centre
+ cL=L('bud','left:-13.08vw;top:-3.96vw;width:37.36vw;opacity:0',0,'w',L2),cR=L('bud','right:-12.11vw;bottom:-4.88vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg, BR rot -49.7deg)
+gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-49.7});
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---- scene 3 (projects): bloom clusters top/bottom, wildflower left, chrysanthemum right, 10 parchment boxes (5 left / 5 right) ----
 const b3T=L('bloom','left:50%;top:calc(18.5vh - 31vw);width:55vw;margin-left:-27.5vw',0,'w flip'),b3B=L('bloom','left:50%;top:78.7vh;width:55vw;margin-left:-27.5vw',0,'w'),
@@ -98,7 +98,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
  $('.hero .nm').innerHTML=`<span class="msk">${chars(C.hero.name)}</span>`;$('.hero .rl').innerHTML=`<span class="msk">${chars(C.hero.role)}</span>`;
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
- if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:18,x:'.6vw',y:'.5vw',transformOrigin:'22% 42%',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:18,x:'-.6vw',y:'-.5vw',transformOrigin:'22% 42%',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:-2,x:'-.5vw',y:'-.4vw',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
  // name flies in from the left window edge, role from the right; afterwards every letter floats up and down in a slow wave
  gsap.from('.hero .nm .ch',{x:'-70vw',opacity:0,stagger:.07,duration:1.5,ease:'power3.out',delay:.35});
  gsap.from('.hero .rl .ch',{x:'70vw',opacity:0,stagger:.05,duration:1.5,ease:'power3.out',delay:.8});
@@ -140,7 +140,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,edge:.004,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
-  .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-45,yPercent:-45,rotation:-10,opacity:0},{xPercent:0,yPercent:0,rotation:0,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:45,yPercent:45,rotation:170,opacity:0},{xPercent:0,yPercent:0,rotation:180,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
+  .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:30,rotation:-60,opacity:0},{xPercent:0,yPercent:0,rotation:-49.7,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
  // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
  T.fromTo(b3T,{y:'-34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05).fromTo(b3B,{y:'34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05)
   .fromTo(w3,{x:'-22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12).fromTo(r3,{x:'22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12);

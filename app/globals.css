@@ -104,7 +104,3 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 
 /* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
 #petals{opacity:1;filter:none}
-
-/* ---- last-scene corner clusters: a cropped, edge-faded piece of bloom.jpg (no extra image). Crop = left flower + ferns of the picture ---- */
-.L.cc{overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 70%,transparent 100%)}
-.L.cc img{width:278.7%;max-width:none;height:auto;margin-top:-21.7%}
