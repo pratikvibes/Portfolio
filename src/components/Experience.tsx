@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
@@ -24,10 +24,10 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
-const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fern','left:-1vw;top:29vh;height:71vh',6),fernBR=L('fern','right:-3vw;bottom:0;height:100vh',10),
+const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-15);top:calc(var(--u)*13.5);height:calc(var(--u)*25);z-index:7',6,'nb',L2),flBL=L('flBL','left:calc(var(--L) - var(--u)*5.7);bottom:calc(var(--u)*3);height:calc(var(--u)*14);z-index:7',10,'nb',L2),
  leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(90.6vw - 19vh);top:calc(21.3vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
-gsap.set(fernBR,{rotation:180});gsap.set(mum,{rotation:-135});
+gsap.set(mum,{rotation:-135});
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
 function HL(k,cls,d){const e=document.createElement('div');e.className='L hl '+cls;e.innerHTML=`<div class="in"><img class="px" data-d="${d}" src="${IMG[k]}" alt=""></div>`;LY.appendChild(e);return e}
 const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[hLeaf.querySelector('.in'),hFern.querySelector('.in')];
@@ -37,18 +37,18 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
  cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1}); // bottom corners = top ones flipped vertically
-[leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
+[leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 const A=C.about,SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p><h2 class="ln"><span>${C.headline}</span></h2>
 <div class="ab-role ab-a"><em>${C.role}</em><i></i>${SPK}</div><p class="ab-bio ab-a">${A.bio}</p><button class="ab-btn ab-a" type="button">${A.btn}${ARW}</button></div>
-<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="${C.headline}" onerror="this.remove()"/>${SPK}</div></div>
+<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onerror="this.remove()"/></div>${SPK}</div>
 <div class="ab-who"><p class="ab-k ab-a">${A.who.k}<i></i>${SPK}</p><h3 class="ab-a">${A.who.h}</h3><p class="ab-p ab-a">${A.who.p}</p>
 <div class="ab-st ab-a">${A.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
 <div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li><b style="color:${x[2]}${x[3]?';background:'+x[2]+';color:#0b0805':''}">${x[1]}</b>${x[0]}</li>`).join('')}</ul>
 <p class="ab-tag ab-a">${SPK}<span><em>${A.tag[0]}</em> ${A.tag[1]}</span></p></div></div>
-<div class="ab-scroll ab-a"><svg viewBox="0 0 24 34"><rect x="3" y="2" width="18" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 8v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>${A.scroll}</div>`;
+`;
 $('.ab-btn').onclick=()=>window.__goProjects&&window.__goProjects();
 const SV=(d,x='')=>`<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`,
  IC={mail:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),gh:SV('<path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" fill="currentColor" stroke="none"/>'),
@@ -233,14 +233,15 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
   .to('.hero .nm',{xPercent:-130,opacity:0,duration:.45,ease:'power2.in'},0).to('.hero .rl',{xPercent:130,opacity:0,duration:.45,ease:'power2.in'},.05)
   .to('#sl',{opacity:0,duration:.12},0).to(eyes,{scale:()=>BGC.bgMode==='cover'?Math.max(BGC.bgScale,Hh()/eyes.offsetHeight):BGC.bgScale,duration:.6,ease:'power1.inOut'},0).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.03,duration:.6},0)
-  .from(fernTL,{xPercent:-60,yPercent:-40,opacity:0,duration:.8,ease:'power2.out'},.05).from(fernBR,{xPercent:70,yPercent:50,opacity:0,duration:.9,ease:'power2.out'},.1)
-  .from(fernL,{xPercent:-80,opacity:0,duration:.7,ease:'power2.out'},.2).from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
+  .from(fernTL,{xPercent:-60,yPercent:-40,opacity:0,duration:.8,ease:'power2.out'},.05)
+  .from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
   .from(mum,{xPercent:70,yPercent:-70,scale:.6,rotation:-50,opacity:0,transformOrigin:'50% 50%',duration:.8,ease:'power2.out'},.3).from(red,{scale:0,rotation:40,opacity:0,transformOrigin:'50% 70%',duration:.5,ease:'back.out(1.4)'},.55)
   .from(wild,{scale:0,opacity:0,transformOrigin:'50% 100%',duration:.4},.65)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
   .to({},{duration:0},1)
-  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(fernL,{x:'-3vw',y:'-3vh',duration:1},1).to(fernBR,{x:'6vw',y:'-18vh',duration:1},1).to(leaf,{x:'9vw',y:'-12vh',duration:1},1).to(mum,{y:'-3vh',duration:1},1)
+  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-6vw',y:'6vh',duration:1},1).to(eyes,{scale:1,y:'-18vh',duration:.4,ease:'power2.inOut'},1.05)
+  .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.5,ease:'power2.out'},1.2).fromTo(flBL,{opacity:0,xPercent:-30,yPercent:20},{opacity:1,xPercent:0,yPercent:0,duration:.5,ease:'power2.out'},1.25)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.2},1.25).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ab-a',{opacity:0,y:16,stagger:.03,duration:.18},1.4).from('.about .sk li',{opacity:0,y:10,stagger:.03,duration:.15},1.7)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
@@ -248,8 +249,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
   // leaves stay on screen for the whole Projects scene (gentle drift) and only leave with it
-  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(fernL,{y:'-7vh',duration:.9},2.1).to(fernBR,{y:'-22vh',duration:.9},2.1).to(leaf,{y:'-16vh',duration:.9},2.1).to(mum,{y:'-6vh',duration:.9},2.1)
-  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(fernBR,{xPercent:120,yPercent:90,duration:.5},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
+  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{y:'4vh',duration:.9},2.1)
+  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(flBL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
   .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
   .from('.pj-v i',{opacity:0,y:-16,stagger:.03,duration:.15},2.15).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.2},2.3)
   .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.9,ease:'none',onUpdate:render},2.1)
@@ -260,7 +261,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .ct-a',{opacity:0,y:16,stagger:.018,duration:.15},3.6).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:-30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25)
   .fromTo(cBL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.3)
   .fromTo(cBR,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.35)
-  .to('#water',{opacity:.8,duration:.35,ease:'power1.out'},1.3).to('#water',{opacity:1,duration:.4,ease:'power1.out'},3.4);
+  .to('#water',{opacity:1,duration:.4,ease:'power1.out'},3.4);
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  window.__goProjects=()=>lenis.scrollTo((SB[2]+(SB[3]-SB[2])*.25)*(document.documentElement.scrollHeight-innerHeight),{duration:1.8});
@@ -270,7 +271,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const gap=()=>(EYES.gapMin+R()*(EYES.gapMax-EYES.gapMin))*1000,bd=EYES.closeMs+EYES.holdMs+EYES.openMs;if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+bd+gap()}else if(R()<EYES.doubleChance){dbl=true;nextB=now+bd+120}else nextB=now+bd+gap()}
   const p=Math.max(blinkB(now),H.v*2);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig+'|'+BG.edge;if(gl&&key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1920/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.uniform1f(uED,BG.edge);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-  paint(time);if(TT>1.2)waterPaint(WRM?6:time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{removeEventListener('resize',onRW);removeEventListener('resize',wsz);gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
+  paint(time);if(TT>3.15)waterPaint(WRM?6:time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{removeEventListener('resize',onRW);removeEventListener('resize',wsz);gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
  // ---------- falling figure (WebGL planes, scroll-driven) ----------
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fgc=$('#fig'),fg=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
  let fp,FT=[],FI=[],WP=[],fU={},fX=0,fY=0,fVis=0,lastT=0,tri=0,DBG=null;const TR=Array.from({length:200},()=>({l:0,x:0,y:0,vx:0,vy:0}));
