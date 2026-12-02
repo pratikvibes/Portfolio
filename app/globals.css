@@ -83,7 +83,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .hero .nm{left:6vw;top:calc(50vh - 22.2vw);font-size:4.6vw;letter-spacing:.24em}
 .hero .rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:4.4vw;letter-spacing:.05em}
 .hl img{width:100%;height:auto}.hl .in{height:auto}
-.hl-leaf{right:0;top:calc(50vh - 24.2vw);width:32.3vw;height:auto}
+.hl-leaf{right:0;top:calc(50vh - 19.8vw);width:26vw;height:auto}
 .hl-fern{left:0;bottom:-.3vw;top:auto;width:21vw;height:auto}
 }
 
