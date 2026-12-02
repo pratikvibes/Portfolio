@@ -11,6 +11,9 @@ export default function Experience(){
   let tick,cleanup;
 const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
 const $=s=>document.querySelector(s),C=CONTENT;
+// always open on page 1: no browser scroll restoration after reload
+try{history.scrollRestoration='manual'}catch(e){}
+const toTop=()=>scrollTo(0,0);toTop();addEventListener('pagehide',toTop);addEventListener('beforeunload',toTop);
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---------- loader fx (starts instantly): flapping bird, drifting feathers, petals cut from the sheet ----------
@@ -264,10 +267,11 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
  mg.addEventListener('click',()=>{bs=performance.now()});
  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(C.contact.email);e.target.textContent='Copied'}catch(_){e.target.textContent='Press Ctrl+C on the address'}setTimeout(()=>e.target.textContent='Copy',1800)};
  $('.eyeicon').onclick=()=>lenis.scrollTo(0,{duration:2.2});
+ toTop();lenis.scrollTo(0,{immediate:true,force:true});ScrollTrigger.clearScrollMemory&&ScrollTrigger.clearScrollMemory();ScrollTrigger.update();
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // eyes, petals and leaves have drawn at least once
  hideLoader();
 }).catch(e=>{console.error('[init]',e);hideLoader()});
-  return ()=>{ldAlive=0;cancelAnimationFrame(ldRaf);clearInterval(ldFt);removeEventListener('resize',ldFit);cleanup&&cleanup()}
+  return ()=>{removeEventListener('pagehide',toTop);removeEventListener('beforeunload',toTop);ldAlive=0;cancelAnimationFrame(ldRaf);clearInterval(ldFt);removeEventListener('resize',ldFit);cleanup&&cleanup()}
  },[])
  return (<>
   <div id="loader"><div className="ld-glow"></div><canvas id="ldpetals"></canvas><div id="ldfx"></div>
