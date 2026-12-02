@@ -74,14 +74,16 @@ function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;r
 const pc=$('#petals'),cx=pc.getContext('2d');let cw,ch,dpr;
 function rs(){dpr=Math.min(devicePixelRatio||1,1.75);cw=innerWidth;ch=innerHeight;pc.width=cw*dpr;pc.height=ch*dpr}
 addEventListener('resize',rs);rs();
-const SPR=[],PCS=[],DUST=[];let mx=0,my=0,smx=0,smy=0;
+const SPR=[],PCS=[],DUST=[],BOK=[];let mx=0,my=0,smx=0,smy=0;
 function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const o=document.createElement('canvas');o.width=96;o.height=Math.round(96*h/w);o.getContext('2d').drawImage(sheet,c*w,r*h,w,h,0,0,o.width,o.height);SPR.push(o)}
  const R=mul(11);for(let n=0;n<4000&&PCS.length<130;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*20;
   if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
   PCS.push({x,y,r:rad,s,z,k:PCS.length%12,vy:16+z*38,f:.4+R()*.6,ph:R()*6.3,am:14+R()*30,r0:R()*6.3,vr:(R()-.5)*.9})}
+ for(let i=0;i<14;i++)BOK.push({x:R()*1600,y:R()*900,r:50+R()*110,a:.05+R()*.08,v:3+R()*6,f:.12+R()*.2,ph:R()*6.3});
  for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
+ for(const o of BOK){const x=(o.x+Math.sin(t*o.f+o.ph)*40)*k,y=(((o.y-t*o.v)%900)+900)%900*ch/900,r=o.r*k,g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(217,191,143,'+o.a*(.65+.35*Math.sin(t*.5+o.ph))+')');g.addColorStop(1,'rgba(217,191,143,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2)}
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
  for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t*.6)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}

@@ -103,7 +103,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #birds .bd img{width:100%;height:auto;display:block;will-change:transform}
 
 /* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
-#petals{opacity:.5;filter:blur(1.4px)}
+#petals{opacity:1;filter:none}
 
 /* ---- last-scene corner clusters: a cropped, edge-faded piece of bloom.jpg (no extra image). Crop = left flower + ferns of the picture ---- */
 .L.cc{overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 70%,transparent 100%)}
