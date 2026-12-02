@@ -88,27 +88,64 @@ function initPetals(){const R=mul(11);for(let i=0;i<36;i++)DUST.push({x:R()*1600
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
 }
-// ---------- night water (Contact scene): moonlit shimmer, ripples, floating red petals ----------
-const wc=$('#water'),wx=wc.getContext('2d'),GL=[],RP=[],PT=[],WRM=matchMedia('(prefers-reduced-motion: reduce)').matches;let ww=1,wh=1,wd=1,nextRP=0;
-function wsz(){wd=Math.min(devicePixelRatio||1,1.5);ww=Math.round((wc.clientWidth||innerWidth)*wd);wh=Math.round((wc.clientHeight||innerHeight*.17)*wd);wc.width=ww;wc.height=wh}
-{const R=mul(23);for(let i=0;i<150;i++)GL.push({x:R(),r:R(),ph:R()*6.28,sp:.6+R()*1.6,dr:(R()-.5)*.012,l:.5+R()});
- [[.17,.62,1],[.92,.78,.85],[.55,.9,.7]].forEach((q,i)=>PT.push({x:q[0],y:q[1],s:q[2],ph:R()*6.28,v:[.004,-.003,.0025][i],a:R()*6.28}))}
+// ---------- night water (Contact scene): realistic moonlit water shader (WebGL) ----------
+const wc=$('#water'),WRM=matchMedia('(prefers-reduced-motion: reduce)').matches;let ww=1,wh=1,wd=1,wgl=null,wUT=null,wUR=null;
+const WFS=`precision highp float;
+uniform float uTime;uniform vec2 uRes;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+7.1;a*=0.5;}return v;}
+vec2 waveGrad(vec2 p,float t){
+  vec2 g=vec2(0.0);
+  for(int i=0;i<7;i++){
+    float fi=float(i);float a=0.6+fi*0.83+sin(fi*1.7)*0.3;vec2 d=vec2(cos(a),sin(a));
+    float k=0.9*pow(1.55,fi);float amp=0.055*pow(0.62,fi);float sp=sqrt(9.8*k)*0.35;
+    g+=d*k*amp*cos(dot(d,p)*k+t*sp+fi*2.3);
+  }
+  vec2 q=p*5.0+vec2(t*0.25,-t*0.18);float e=0.02;float n0=fbm(q);
+  g+=0.22*vec2(fbm(q+vec2(e,0.0))-n0,fbm(q+vec2(0.0,e))-n0)/e*0.12;
+  return g;
+}
+void main(){
+  vec2 r=gl_FragCoord.xy/uRes;
+  vec2 uv=vec2((r.x-0.5)*1.8,-0.58+r.y*0.5);
+  vec3 ro=vec3(0.0,1.6,0.0);
+  vec3 rd=normalize(vec3(uv.x,uv.y-0.02,-1.0));
+  float t=-ro.y/rd.y;
+  vec2 p=(ro+rd*t).xz;
+  vec2 g=waveGrad(p,uTime);
+  float fade=1.0/(1.0+t*0.035);
+  vec3 n=normalize(vec3(-g.x*fade*1.4,1.0,-g.y*fade*1.4));
+  vec3 rf=reflect(rd,n);rf.y=abs(rf.y);
+  vec3 md=normalize(vec3(0.0,0.32,-1.0));
+  float s=max(dot(rf,md),0.0);
+  float sparkle=0.65+0.35*noise(p*30.0+uTime*2.0);
+  float band=exp(-pow((uv.y+0.30)/0.15,2.0));
+  float edge=smoothstep(1.3,0.2,abs(uv.x));
+  float mask=band*mix(0.45,1.0,edge);
+  float glitter=pow(s,1800.0)*14.0+pow(s,300.0)*1.6+pow(s,40.0)*0.18;
+  vec3 col=vec3(0.004,0.004,0.005);
+  col+=vec3(1.0,0.95,0.82)*glitter*sparkle*mask;
+  for(int i=0;i<5;i++){
+    float fi=float(i);
+    vec3 ld=normalize(vec3(sin(fi*2.4)*1.6,0.25+0.12*fi,-1.0-0.5*cos(fi*1.9)));
+    float s2=max(dot(rf,ld),0.0);
+    float tw=0.5+0.5*noise(p*vec2(6.0,40.0)+uTime*1.5+fi*10.0);
+    col+=vec3(0.9,0.93,1.0)*(pow(s2,1500.0)*5.0+pow(s2,200.0)*0.5)*tw*mask*1.6;
+  }
+  col+=vec3(0.8)*pow(noise(p*vec2(9.0,70.0)+vec2(uTime*0.4,uTime*0.8)),12.0)*0.7*fade*mask;
+  col=1.0-exp(-col*1.25);col=pow(col,vec3(0.92));
+  float a=smoothstep(1.0,0.5,r.y)*0.96;
+  gl_FragColor=vec4(col*a,a);
+}`;
+function wsz(){wd=Math.min(devicePixelRatio||1,1.25);ww=Math.round((wc.clientWidth||innerWidth)*wd);wh=Math.round((wc.clientHeight||innerHeight*.24)*wd);wc.width=ww;wc.height=wh;if(wgl)wgl.viewport(0,0,ww,wh)}
+{wgl=wc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
+ if(wgl){const mk=(ty,src)=>{const s=wgl.createShader(ty);wgl.shaderSource(s,src);wgl.compileShader(s);return s},pr=wgl.createProgram();
+  wgl.attachShader(pr,mk(wgl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}'));wgl.attachShader(pr,mk(wgl.FRAGMENT_SHADER,WFS));wgl.linkProgram(pr);
+  if(wgl.getProgramParameter(pr,wgl.LINK_STATUS)){wgl.useProgram(pr);const b=wgl.createBuffer();wgl.bindBuffer(wgl.ARRAY_BUFFER,b);wgl.bufferData(wgl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),wgl.STATIC_DRAW);
+   const la=wgl.getAttribLocation(pr,'a');wgl.enableVertexAttribArray(la);wgl.vertexAttribPointer(la,2,wgl.FLOAT,false,0,0);wUT=wgl.getUniformLocation(pr,'uTime');wUR=wgl.getUniformLocation(pr,'uRes')}else wgl=null}}
 wsz();addEventListener('resize',wsz);
-function waterPaint(t){const W=ww,H=wh,k=wd;wx.setTransform(1,0,0,1,0,0);wx.clearRect(0,0,W,H);wx.globalCompositeOperation='lighter';
- for(const g of GL){const x=(((g.x+g.dr*t)%1)+1)%1*W,y=H*(.1+.88*Math.pow(g.r,1.25));
-  const m=.3+.7*Math.exp(-Math.pow((x/W-.5)/.24,2)),tw=Math.pow(Math.max(0,Math.sin(t*g.sp+g.ph)),3),len=(5+46*g.r)*g.l*k;
-  wx.globalAlpha=Math.min(1,(.12+.8*tw)*(.25+.75*g.r)*m);wx.fillStyle=tw>.55?'#fff1d2':'#d9bf8f';wx.fillRect(x-len/2,y,len,Math.max(1,(.6+1.6*g.r)*k))}
- if(t>=nextRP){nextRP=t+1.1+Math.random()*1.8;if(RP.length<6)RP.push({x:.08+Math.random()*.84,y:.35+Math.random()*.55,t0:t})}
- for(let i=RP.length-1;i>=0;i--){const p=RP[i],u=(t-p.t0)/4.2;if(u>=1||u<0){RP.splice(i,1);continue}
-  const rx=(10+110*u)*k*(.5+p.y),ry=rx*.2;wx.globalAlpha=(1-u)*(1-u)*.5;wx.strokeStyle='#e8d3a8';wx.lineWidth=k;wx.beginPath();wx.ellipse(p.x*W,p.y*H,rx,ry,0,0,6.283);wx.stroke();
-  if(u>.12){wx.globalAlpha*=.5;wx.beginPath();wx.ellipse(p.x*W,p.y*H,rx*.62,ry*.62,0,0,6.283);wx.stroke()}}
- wx.globalCompositeOperation='source-over';
- for(const p of PT){const px=(((p.x+p.v*t*.5)%1)+1)%1*W,py=(p.y+.02*Math.sin(t*.7+p.ph))*H,sc=p.s*k*(.8+.4*p.y);
-  wx.globalAlpha=.18;wx.fillStyle='#b9352e';wx.beginPath();wx.ellipse(px,py+9*k*p.s,12*sc,2.2*sc,0,0,6.283);wx.fill();
-  wx.save();wx.translate(px,py);wx.rotate(p.a+.15*Math.sin(t*.5+p.ph));wx.scale(1,.42);
-  wx.globalAlpha=.92;wx.fillStyle='#8c2227';wx.beginPath();wx.moveTo(-14*sc,0);wx.bezierCurveTo(-8*sc,-13*sc,10*sc,-12*sc,16*sc,0);wx.bezierCurveTo(10*sc,11*sc,-8*sc,12*sc,-14*sc,0);wx.fill();
-  wx.globalAlpha=.55;wx.fillStyle='#d23a32';wx.beginPath();wx.ellipse(-3*sc,-2*sc,8*sc,3.5*sc,0,0,6.283);wx.fill();wx.restore()}
- wx.globalAlpha=1}
+function waterPaint(t){if(!wgl||!wUT)return;wgl.clearColor(0,0,0,0);wgl.clear(wgl.COLOR_BUFFER_BIT);wgl.uniform1f(wUT,t);wgl.uniform2f(wUR,ww,wh);wgl.drawArrays(wgl.TRIANGLE_STRIP,0,4)}
 // ---------- main ----------
 // ---------- loader: covers the page until the key images + font are ready, then fades out and the intro starts ----------
 const stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;
