@@ -227,10 +227,10 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const SW=[1,.5,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
+ const syncT=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m<=0)return;const t=mapT(Math.min(1,Math.max(0,scrollY/m)));T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1};
+ ScrollTrigger.addEventListener('refresh',syncT);addEventListener('visibilitychange',()=>{if(!document.hidden)syncT()});
  ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
-  snap:{snapTo:v=>{const n=SB.reduce((x,y)=>Math.abs(y-v)<Math.abs(x-v)?y:x);return Math.abs(n-v)<.035?n:v},duration:{min:.25,max:.6},delay:.12,ease:'power2.inOut'},
   onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1}});
- ScrollTrigger.addEventListener('refreshInit',()=>T.invalidate());
  T.to({},{duration:4},0);
  // scene 1
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
@@ -245,8 +245,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to({},{duration:0},1)
   .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1.06,x:'-2.5vw',y:'-24vh',duration:.4,ease:'power2.inOut'},.6)
   .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.35,ease:'power2.out'},.65)
-  .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.35,ease:'power2.out',immediateRender:false},.7)
-  .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.2},.7).from('.about .ab-a',{opacity:0,y:16,stagger:.008,duration:.15},.76).from('.about .sk li',{opacity:0,y:10,stagger:.008,duration:.12},.86)
+  .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.35,ease:'power2.out'},.7)
+  .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).fromTo('.about .ln>span',{yPercent:115},{yPercent:0,stagger:.05,duration:.2},.7).fromTo('.about .ab-a',{opacity:0,y:16},{opacity:1,y:0,stagger:.008,duration:.15},.76).fromTo('.about .sk li',{opacity:0,y:10},{opacity:1,y:0,stagger:.008,duration:.12},.86)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.12},2)
   .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
@@ -272,12 +272,21 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:'-24vh',duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
-  .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .ct-a',{opacity:0,y:16,stagger:.018,duration:.15},3.6).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:-30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25)
+  .fromTo('.contact .ln>span',{yPercent:115},{yPercent:0,stagger:.05,duration:.25},3.6).fromTo('.contact .ct-a',{opacity:0,y:16},{opacity:1,y:0,stagger:.018,duration:.15},3.6).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:-30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25)
   .fromTo(cBL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.3)
   .fromTo(cBR,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.35)
   .to('#water',{opacity:1,duration:.4,ease:'power1.out'},3.4);
  // ambient blink + render loop (single ticker = single rAF)
- const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
+ const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
+ // Lenis-aware snap: boundaries stick when close, and Contact never rests half-revealed (empty black + water)
+ {let snT=0,dir=1,lastY=scrollY;const maxS=()=>document.documentElement.scrollHeight-innerHeight;
+  lenis.on('scroll',e=>{const y=e.scroll;if(Math.abs(y-lastY)>.5)dir=y>lastY?1:-1;lastY=y;clearTimeout(snT);snT=setTimeout(()=>{
+   if(!window.__ready||lenis.isScrolling&&Math.abs(lenis.velocity)>.15){return}
+   const m=maxS();if(m<=0)return;const v=lenis.scroll/m,t=mapT(v);let to=null;
+   if(t>3.02&&t<3.9)to=dir>0?SB[4]:SB[3]; // inside the contact reveal: finish it (down) or go back to projects (up)
+   else{const n=SB.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);if(Math.abs(n-v)<.035&&Math.abs(n-v)>.0005)to=n}
+   if(to!==null)lenis.scrollTo(to*m,{duration:.6,force:true})},160)});}
+gsap.ticker.lagSmoothing(0);
  window.__goProjects=()=>lenis.scrollTo((SB[2]+(SB[3]-SB[2])*.25)*(document.documentElement.scrollHeight-innerHeight),{duration:1.8});
  if(savedP>0){const goP=()=>{const m=document.documentElement.scrollHeight-innerHeight;lenis.scrollTo(savedP*m,{immediate:true,force:true});ScrollTrigger.update()};goP();requestAnimationFrame(goP);addEventListener('load',goP,{once:true})}
  const R=Math.random;
@@ -337,7 +346,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  $('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#cfs'),bs2=f.querySelectorAll('button');const d=Object.fromEntries(new FormData(f));st.textContent='Sending...';bs2.forEach(x=>x.disabled=true);try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Failed');st.textContent='Thanks! Your message was sent.';f.reset()}catch(err){st.textContent='Could not send. Please email '+C.contact.email}bs2.forEach(x=>x.disabled=false)});
  toTop();lenis.scrollTo(0,{immediate:true,force:true});ScrollTrigger.clearScrollMemory&&ScrollTrigger.clearScrollMemory();ScrollTrigger.update();
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // eyes, petals and leaves have drawn at least once
- hideLoader();
+ window.__ready=1;hideLoader();
 }).catch(e=>{console.error('[init]',e);hideLoader()});
   return ()=>{removeEventListener('pagehide',toTop);removeEventListener('beforeunload',toTop);cleanup&&cleanup()}
  },[])
