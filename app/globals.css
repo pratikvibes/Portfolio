@@ -34,7 +34,7 @@ html,body{background:var(--ink);color:var(--cream);font-family:var(--serif)}
 .card:after{content:"";position:absolute;left:13%;right:13%;bottom:11%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s}
 .card:hover:after{transform:scaleX(1)}
 .brush{flex:none;width:12px;height:46vh;opacity:.55;background:linear-gradient(var(--tan),transparent);clip-path:polygon(30% 0,100% 8%,60% 30%,100% 52%,40% 74%,90% 100%,0 90%,50% 60%,0 36%,60% 18%)}
-.contact{position:absolute;left:0;right:0;top:55%;text-align:center;padding:0 6vw}
+.contact{position:absolute;left:0;right:0;top:42%;text-align:center;padding:0 6vw}
 .contact h2{font-size:clamp(2.2rem,5vw,4.4rem);font-weight:600;line-height:1.05}
 .row{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.2rem 0;flex-wrap:wrap;opacity:1}
 .row *{pointer-events:none}[data-s="4"] .row *,[data-s="4"] .eyeicon{pointer-events:auto}
@@ -150,3 +150,12 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
  .pj-head #pjcount{display:inline;font:.72rem var(--mono);margin:0}
  .pj-track{right:auto;left:5vw;width:90vw;padding-top:11vh}
 }
+/* contact form */
+.cf{max-width:760px;margin-inline:auto}
+.cf input,.cf textarea{font:inherit;font-size:.95rem;color:var(--cream);background:rgba(0,0,0,.55);border:1px solid rgba(217,191,143,.55);border-radius:14px;padding:.55rem .9rem;flex:1 1 150px;min-width:0;outline:none;resize:none;transition:border-color .3s,box-shadow .3s}
+.cf textarea{flex:2 1 240px}
+.cf input:focus,.cf textarea:focus{border-color:var(--tan);box-shadow:0 0 18px rgba(217,191,143,.25)}
+.cf ::placeholder{color:rgba(239,227,200,.55)}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;flex:none}
+.cf button:disabled{opacity:.5;cursor:wait}
+.cfs{flex-basis:100%;font:.75rem var(--mono);color:var(--tan);min-height:1em}

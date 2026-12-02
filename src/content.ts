@@ -1,8 +1,8 @@
-// Edit all [PLACEHOLDER] copy here.
+// Edit all copy here.
 export const CONTENT={
- initials:'YN',hero:{name:'PRATIK',role:'DEVELOPER'},role:'[ROLE] — [CITY]',headline:'[Your Name]',
- bio:['[Bio line one: what you make and for whom.]','[Bio line two: what drives the work.]'],
- skills:['[Skill A]','[Skill B]','[Skill C]','[Skill D]'],
- contact:{headline:['[Wake something','new together.]'],email:'hello@example.com',
-  socials:[{label:'[Instagram]',href:'#'},{label:'[LinkedIn]',href:'#'},{label:'[GitHub]',href:'#'}],cta:'Send an email'}
+ initials:'PV',hero:{name:'PRATIK',role:'DEVELOPER'},role:'Developer & Designer',headline:'Pratik',
+ bio:['I design and build apps, games and websites, from the first idea to the last animation.','I ship fast, then polish until it feels right.'],
+ skills:['Web & Apps','UI/UX','Branding','Games','Video'],
+ contact:{headline:['Wake something','new together.'],email:'pratikisvibing@gmail.com',
+  socials:[{label:'GitHub',href:'https://github.com/pratikvibes'},{label:'Email',href:'mailto:pratikisvibing@gmail.com'}],cta:'Send an email'}
 };

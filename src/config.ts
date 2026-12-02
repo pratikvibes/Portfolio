@@ -31,8 +31,8 @@ export const FALL = {
   ],
 }
 
-// Text / UI overlay (About, Projects, Contact). OFF for now: images + animation only.
-export const UI = { showText: false }
+// Text / UI overlay (About, Projects, Contact). ON: About, Projects and Contact text is shown.
+export const UI = { showText: true }
 // Eye blink loop: open -> mid-blink -> closed -> mid-blink -> open, repeating by default
 // Endless close/open loop (also runs while the eyes are the dimmed backdrop). Lower gapMin/gapMax = faster loop.
 export const EYES = { closeMs: 240, holdMs: 140, openMs: 360, gapMin: 1.2, gapMax: 2.4, doubleChance: 0.12 }

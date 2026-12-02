@@ -19,3 +19,9 @@ npm run build && npm start
 ## Projects (scene 3)
 - Edit `public/projects.json` (no rebuild needed): each entry has `name`, `icon`, `thumbnail`, `description`, `tags` (optional), `visit` (live link), `github` (repo link). Leave `visit` or `github` empty to hide that button; a missing `icon` shows the first letter.
 - Put images in `public/img/projects/`. Thumbnails: 16:9 (e.g. 1280x720). The page length grows with the number of projects automatically.
+
+## Contact form (Resend)
+- `cp .env.example .env.local`, then fill in `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+- The form posts to `app/api/contact/route.ts`, which sends the email through the Resend REST API (no extra package).
+- On Vercel/Netlify add the same three variables in the project's Environment Variables settings, then redeploy.
+- Text copy (About + Contact) lives in `src/content.ts`; `UI.showText` in `src/config.ts` turns the text overlay on.

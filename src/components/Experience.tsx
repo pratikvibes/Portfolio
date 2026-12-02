@@ -40,7 +40,7 @@ $('.about').innerHTML=`${ln(`<p class="role">${C.role}</p>`)}<h2 class="ln"><spa
 <svg class="ul" viewBox="0 0 400 20"><path pathLength="1" d="M2 12C80 2 160 20 260 8S380 6 398 11"/></svg>
 <div class="bio">${C.bio.map(ln).join('')}</div><ul class="tags">${C.skills.map(s=>`<li>${s}</li>`).join('')}</ul><div class="seal">${C.initials}</div>`;
 $('.contact').innerHTML=`<h2>${C.contact.headline.map(ln).join('')}</h2><div class="row"><span class="email">${C.contact.email}</span><button id="cp">Copy</button></div>
-<div class="row">${C.contact.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join('')}</div><div class="row"><a class="btn" id="mg" href="mailto:${C.contact.email}">${C.contact.cta}</a></div>
+<div class="row">${C.contact.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join('')}</div><form class="row cf" id="cf"><input name="name" placeholder="Name" required maxlength="80" autocomplete="name"><input name="email" type="email" placeholder="Email" required maxlength="120" autocomplete="email"><textarea name="message" placeholder="Message" rows="2" required maxlength="2000"></textarea><input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" id="cfb">Send</button><span class="cfs" id="cfs" role="status"></span></form><div class="row"><a class="btn" id="mg" href="mailto:${C.contact.email}">${C.contact.cta}</a></div>
 <button class="eyeicon" aria-label="Back to top"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M1 6C4 1 16 1 19 6 16 11 4 11 1 6Z"/><circle cx="10" cy="6" r="2.3"/></svg></button>`;
 // ---------- eyes (WebGL blink) ----------
 const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0,edge:.15},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,uED,TT=0;
@@ -212,6 +212,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  mg.addEventListener('pointermove',e=>{const r=mg.getBoundingClientRect();mxq((e.clientX-r.left-r.width/2)*.35);myq((e.clientY-r.top-r.height/2)*.5)});mg.addEventListener('pointerleave',()=>{mxq(0);myq(0)});
  mg.addEventListener('click',()=>{bs=performance.now()});
  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(C.contact.email);e.target.textContent='Copied'}catch(_){e.target.textContent='Press Ctrl+C on the address'}setTimeout(()=>e.target.textContent='Copy',1800)};
+ $('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#cfs'),b=$('#cfb');const d=Object.fromEntries(new FormData(f));st.textContent='Sending...';b.disabled=true;try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Failed');st.textContent='Thanks! Message sent.';f.reset()}catch(err){st.textContent='Could not send. Please email '+C.contact.email}b.disabled=false});
  $('.eyeicon').onclick=()=>lenis.scrollTo(0,{duration:2.2});
  toTop();lenis.scrollTo(0,{immediate:true,force:true});ScrollTrigger.clearScrollMemory&&ScrollTrigger.clearScrollMemory();ScrollTrigger.update();
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // eyes, petals and leaves have drawn at least once
