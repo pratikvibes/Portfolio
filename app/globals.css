@@ -93,3 +93,6 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .hero .ch:nth-child(1){background-position:0 0,30% 42%}.hero .ch:nth-child(2){background-position:0 0,38% 52%}.hero .ch:nth-child(3){background-position:0 0,46% 44%}
 .hero .ch:nth-child(4){background-position:0 0,54% 55%}.hero .ch:nth-child(5){background-position:0 0,62% 46%}.hero .ch:nth-child(6){background-position:0 0,70% 50%}
 .hero .ch:nth-child(7){background-position:0 0,34% 58%}.hero .ch:nth-child(8){background-position:0 0,50% 40%}.hero .ch:nth-child(9){background-position:0 0,66% 56%}
+
+/* letters are no longer revealed through a mask, so let them float freely */
+.hero .msk{overflow:visible}

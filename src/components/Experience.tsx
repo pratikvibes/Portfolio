@@ -97,8 +97,10 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
  if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2.2,x:'.6vw',y:'.5vw',transformOrigin:'0% 0%',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2.2,x:'-.6vw',y:'-.5vw',transformOrigin:'100% 100%',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
- gsap.from('.hero .nm .ch',{yPercent:120,opacity:0,stagger:.08,duration:1.1,ease:'power3.out',delay:.35});
- gsap.from('.hero .rl .ch',{yPercent:-120,opacity:0,stagger:.05,duration:1,ease:'power3.out',delay:.8});
+ // name flies in from the left window edge, role from the right; afterwards every letter floats up and down in a slow wave
+ gsap.from('.hero .nm .ch',{x:'-70vw',opacity:0,stagger:.07,duration:1.5,ease:'power3.out',delay:.35});
+ gsap.from('.hero .rl .ch',{x:'70vw',opacity:0,stagger:.05,duration:1.5,ease:'power3.out',delay:.8});
+ if(!RMo){gsap.to('.hero .nm .ch',{y:'-.7vw',duration:1.9,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.18,delay:2.3});gsap.to('.hero .rl .ch',{y:'.7vw',duration:2.1,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.14,delay:3})}
  gsap.fromTo(hIn[0],{xPercent:55,yPercent:-45,rotation:16,scale:.7,opacity:0},{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.8,ease:'power3.out',delay:.5,onComplete:()=>{if(!RMo)gsap.to(hIn[0],{rotation:3,x:'-.8vw',y:'.7vh',duration:3.6,yoyo:true,repeat:-1,ease:'sine.inOut'})}});
  gsap.fromTo(hIn[1],{xPercent:-55,yPercent:45,rotation:-16,scale:.7,opacity:0},{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.8,ease:'power3.out',delay:.7,onComplete:()=>{if(!RMo)gsap.to(hIn[1],{rotation:-3,x:'.8vw',y:'-.7vh',duration:4.1,yoyo:true,repeat:-1,ease:'sine.inOut'})}});
  gsap.to(bigMum.querySelector('img'),{rotation:360,duration:140,repeat:-1,ease:'none'});
@@ -114,7 +116,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
  T.to({},{duration:4},0);
  // scene 1
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
-  .to('.hero .nm',{yPercent:-170,opacity:0,duration:.45,ease:'power2.in'},0).to('.hero .rl',{yPercent:170,opacity:0,duration:.45,ease:'power2.in'},.05)
+  .to('.hero .nm',{xPercent:-130,opacity:0,duration:.45,ease:'power2.in'},0).to('.hero .rl',{xPercent:130,opacity:0,duration:.45,ease:'power2.in'},.05)
   .to('#sl',{opacity:0,duration:.12},0).to(eyes,{scale:()=>BGC.bgMode==='cover'?Math.max(BGC.bgScale,Hh()/eyes.offsetHeight):BGC.bgScale,duration:.6,ease:'power1.inOut'},0).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.03,duration:.6},0)
   .from(fernTL,{xPercent:-60,yPercent:-40,opacity:0,duration:.8,ease:'power2.out'},.05).from(fernBR,{xPercent:70,yPercent:50,opacity:0,duration:.9,ease:'power2.out'},.1)
   .from(fernL,{xPercent:-80,opacity:0,duration:.7,ease:'power2.out'},.2).from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
