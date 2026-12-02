@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',redA:'/img/red-a.webp',brn:'/img/leaf-branch.webp',frn:'/img/fern-frond.webp',lfL:'/img/leaf-large.webp',bush:'/img/bush-corner.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',budA:'/img/bud-a.webp',mumA:'/img/mum-a.webp',redA:'/img/red-a.webp',brn:'/img/leaf-branch.webp',frn:'/img/fern-frond.webp',lfL:'/img/leaf-large.webp',bush:'/img/bush-corner.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
@@ -221,7 +221,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   cards.forEach((c,i)=>{const u=i-o,au=Math.abs(u);if(au>2.7){c.style.display='none';return}
    const s=au<=1?1-(1-G.sm)*au:G.sm*(1-(au-1)*.08),op=au<=1?1-.3*au:Math.max(0,.7*(1-(au-1)/1.7)),a=Math.max(0,1-au*1.8),r=0;
    c.style.display='block';c.style.transform=`translate3d(${px(u).toFixed(1)}px,${py(u).toFixed(1)}px,0) translate(-50%,-50%) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
-   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(100-au*40);c.style.setProperty('--a',a.toFixed(3));c.classList.toggle('on',a>.7)});
+   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(100-au*40);c.style.setProperty('--a',a.toFixed(3));c.classList.toggle('on',a>.05)});
   pjc.textContent=N?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):'';pjb.style.transform=`scaleY(${pr})`;pjl.forEach((e,i)=>{e.classList.toggle('lit',i<=li);e.classList.toggle('cur',i===li)})};
  const onRW=()=>{layout();render()};addEventListener('resize',onRW);layout();render();
  const W3=Math.max(1.5,(((N-1)*.85+.4))/(1.75*.8/.9)); // ~85vh of scroll per project
