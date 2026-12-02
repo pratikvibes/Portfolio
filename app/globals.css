@@ -72,17 +72,24 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #petals{z-index:0;mix-blend-mode:normal}
 #eyes{mix-blend-mode:normal}
 /* ---- hero text: plain, simple sans-serif ---- */
-.hero .nm,.hero .rl{font-family:'Cinzel','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase}
+.hero .nm,.hero .rl{font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;text-transform:uppercase}
 .hero .nm{font-size:clamp(1.4rem,3.4vw,4.2rem);letter-spacing:.32em}
 .hero .rl{font-size:clamp(1.5rem,3.8vw,4.8rem);letter-spacing:.14em}
-@media (max-width:760px){.hero .nm{font-size:6vw}.hero .rl{font-size:6.5vw}}
+@media (max-width:760px){.hero .nm{font-size:5.6vw}.hero .rl{font-size:5.8vw}}
 
 /* ---- landing layout matched to the mockup (1920x1080 reference, anchored to the screen centre so it stays aligned with the eye strip) ---- */
 @media (min-width:761px){
-.hero .nm,.hero .rl{font-weight:600}
-.hero .nm{left:6vw;top:calc(50vh - 22.2vw);font-size:5.4vw;letter-spacing:.3em}
-.hero .rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:5.2vw;letter-spacing:.08em}
+.hero .nm,.hero .rl{font-weight:700}
+.hero .nm{left:6vw;top:calc(50vh - 22.2vw);font-size:4.6vw;letter-spacing:.24em}
+.hero .rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:4.4vw;letter-spacing:.05em}
 .hl img{width:100%;height:auto}.hl .in{height:auto}
 .hl-leaf{right:0;top:calc(50vh - 24.2vw);width:32.3vw;height:auto}
 .hl-fern{left:0;bottom:-.3vw;top:auto;width:21vw;height:auto}
 }
+
+/* ---- hero text filled with the weathered parchment texture (public/img/ismain.png); each letter shows a different light patch ---- */
+.hero .nm,.hero .rl{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.7))}
+.hero .ch{background-image:linear-gradient(rgba(217,191,143,.22),rgba(217,191,143,.22)),url(/img/ismain.png);background-size:100% 100%,900px auto;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .ch:nth-child(1){background-position:0 0,30% 42%}.hero .ch:nth-child(2){background-position:0 0,38% 52%}.hero .ch:nth-child(3){background-position:0 0,46% 44%}
+.hero .ch:nth-child(4){background-position:0 0,54% 55%}.hero .ch:nth-child(5){background-position:0 0,62% 46%}.hero .ch:nth-child(6){background-position:0 0,70% 50%}
+.hero .ch:nth-child(7){background-position:0 0,34% 58%}.hero .ch:nth-child(8){background-position:0 0,50% 40%}.hero .ch:nth-child(9){background-position:0 0,66% 56%}
