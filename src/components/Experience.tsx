@@ -17,10 +17,10 @@ const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
 const bigMum=L('mum','left:50%;top:50%;height:110vh;margin:-55vh 0 0 -55vh;opacity:0');
-const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fern','left:-3vw;top:0;height:100vh',6),fernBR=L('fern','right:-3vw;bottom:0;height:100vh',10),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:-9vw;bottom:-14vh;height:52vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
+const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fern','left:-1vw;top:29vh;height:71vh',6),fernBR=L('fern','right:-3vw;bottom:0;height:100vh',10),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(90.6vw - 19vh);top:calc(21.3vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
-gsap.set(fernBR,{rotation:180});
+gsap.set(fernBR,{rotation:180});gsap.set(mum,{rotation:-135});
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
 function HL(k,cls,d){const e=document.createElement('div');e.className='L hl '+cls;e.innerHTML=`<div class="in"><img class="px" data-d="${d}" src="${IMG[k]}" alt=""></div>`;LY.appendChild(e);return e}
 const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[hLeaf.querySelector('.in'),hFern.querySelector('.in')];
@@ -28,7 +28,7 @@ gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
  cL=L('fern','left:-4vw;bottom:-4vh;height:62vh;opacity:0',6,'',L2),cR=L('leaf','right:-4vw;bottom:-6vh;height:62vh;opacity:0',6,'',L2);
 gsap.set(cR,{scaleX:-1});
-[leaf,wild,fernL,scr,cL,cR].forEach(e=>e.style.display='none'); // keep landing sparse
+[leaf,wild,scr,cL,cR,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 $('.about').innerHTML=`${ln(`<p class="role">${C.role}</p>`)}<h2 class="ln"><span>${C.headline}</span></h2>
@@ -84,6 +84,8 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM),load(I
  const chars=t=>[...t].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
  $('.hero .nm').innerHTML=`<span class="msk">${chars(C.hero.name)}</span>`;$('.hero .rl').innerHTML=`<span class="msk">${chars(C.hero.role)}</span>`;
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
+ if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
  gsap.from('.hero .nm .ch',{yPercent:120,opacity:0,stagger:.08,duration:1.1,ease:'power3.out',delay:.35});
  gsap.from('.hero .rl .ch',{yPercent:-120,opacity:0,stagger:.05,duration:1,ease:'power3.out',delay:.8});
  gsap.fromTo(hIn[0],{xPercent:55,yPercent:-45,rotation:16,scale:.7,opacity:0},{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.8,ease:'power3.out',delay:.5,onComplete:()=>{if(!RMo)gsap.to(hIn[0],{rotation:3,x:'-.8vw',y:'.7vh',duration:3.6,yoyo:true,repeat:-1,ease:'sine.inOut'})}});
@@ -102,15 +104,15 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM),load(I
  // scene 1
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
   .to('.hero .nm',{yPercent:-170,opacity:0,duration:.45,ease:'power2.in'},0).to('.hero .rl',{yPercent:170,opacity:0,duration:.45,ease:'power2.in'},.05)
-  .to('#sl',{opacity:0,duration:.12},0).to(eyes,{scale:()=>BGC.bgMode==='cover'?Math.max(BGC.bgScale,Hh()/eyes.offsetHeight):BGC.bgScale,duration:.6,ease:'power1.inOut'},0).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.8,edge:.07,duration:.6},0)
+  .to('#sl',{opacity:0,duration:.12},0).to(eyes,{scale:()=>BGC.bgMode==='cover'?Math.max(BGC.bgScale,Hh()/eyes.offsetHeight):BGC.bgScale,duration:.6,ease:'power1.inOut'},0).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.03,duration:.6},0)
   .from(fernTL,{xPercent:-60,yPercent:-40,opacity:0,duration:.8,ease:'power2.out'},.05).from(fernBR,{xPercent:70,yPercent:50,opacity:0,duration:.9,ease:'power2.out'},.1)
-  .from(fernL,{xPercent:-80,duration:.7,ease:'power2.out'},.2).from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
-  .from(mum,{scale:0,rotation:-50,opacity:0,transformOrigin:'50% 80%',duration:.5,ease:'back.out(1.4)'},.45).from(red,{scale:0,rotation:40,opacity:0,transformOrigin:'50% 70%',duration:.5,ease:'back.out(1.4)'},.55)
+  .from(fernL,{xPercent:-80,opacity:0,duration:.7,ease:'power2.out'},.2).from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
+  .from(mum,{scale:0,rotation:-50,opacity:0,transformOrigin:'50% 50%',duration:.7,ease:'back.out(1.4)'},.3).from(red,{scale:0,rotation:40,opacity:0,transformOrigin:'50% 70%',duration:.5,ease:'back.out(1.4)'},.55)
   .from(wild,{scale:0,opacity:0,transformOrigin:'50% 100%',duration:.4},.65)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
   .to({},{duration:0},1)
-  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(fernL,{x:'-9vw',y:'-9vh',duration:1},1).to(fernBR,{x:'6vw',y:'-18vh',duration:1},1).to(leaf,{x:'9vw',y:'-12vh',duration:1},1).to([mum,red],{y:'-22vh',duration:1},1)
+  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(fernL,{x:'-3vw',y:'-3vh',duration:1},1).to(fernBR,{x:'6vw',y:'-18vh',duration:1},1).to(leaf,{x:'9vw',y:'-12vh',duration:1},1).to(mum,{y:'-3vh',duration:1},1)
   .from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ul path',{strokeDasharray:1,strokeDashoffset:1,duration:.3},1.6).from('.about .tags li',{opacity:0,y:10,stagger:.04,duration:.15},1.7).from('.seal',{scale:0,rotation:-90,duration:.25},1.8)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)

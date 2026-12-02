@@ -1,8 +1,8 @@
 // All tunables for the eyes background and the falling figure. Scroll time t runs 0..4 (scene n = t in [n-1,n]).
 export const BGC = {
-  bgBlur: 1.2,      // px-equivalent blur of the eyes backdrop (9-tap in the shader)
-  bgDim: 0.55,      // brightness multiplier while in background
-  bgScale: 1.3,     // backdrop scale
+  bgBlur: 2.4,      // px-equivalent blur of the eyes backdrop (9-tap in the shader)
+  bgDim: 0.78,      // brightness multiplier while in background
+  bgScale: 1.06,     // backdrop scale
   bgMode: 'strip' as 'strip' | 'cover', // 'cover' scales up until the strip fills the viewport height
 }
 export const FALL = {
