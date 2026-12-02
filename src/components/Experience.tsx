@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
@@ -37,7 +37,9 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
  cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
-const cB2=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners // bottom corners = top ones flipped vertically
+const cB2=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners
+const p3TL=L('roseC','left:-1.5vw;top:-1vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('red','right:-5.5vw;top:calc(50vh - 9.5vw);width:19vw;z-index:5;opacity:0',6,'w',L2),p3BL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);
+gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:-141.2,scaleY:-1}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
@@ -183,7 +185,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  $('.hero .nm').innerHTML=`<span class="msk">${chars(C.hero.name)}</span>`;$('.hero .rl').innerHTML=`<span class="msk">${chars(C.hero.role)}</span>`;
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
- if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBL.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.1,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBR.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cB2.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.4,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBL.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.1,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBR.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cB2.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.4,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(p3TL.querySelector('img'),{rotation:2.2,transformOrigin:'0% 0%',duration:5.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(p3R.querySelector('img'),{rotation:4,transformOrigin:'50% 50%',duration:5,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(p3BL.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
  // name flies in from the left window edge, role from the right; afterwards every letter floats up and down in a slow wave
  gsap.from('.hero .nm .ch',{x:'-70vw',opacity:0,stagger:.07,duration:1.5,ease:'power3.out',delay:.35});
  gsap.from('.hero .rl .ch',{x:'70vw',opacity:0,stagger:.05,duration:1.5,ease:'power3.out',delay:.8});
@@ -207,16 +209,16 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  // ---- wheel carousel: cards ride a curve from bottom-left up to top-left; the card at the apex is the big "main" one ----
  const cards=[...tr.children],N=cards.length,WH={o:0},pth=$('#pjpath'),pjc=$('#pjcount'),pjl=[...document.querySelectorAll('#pjv i')],pjb=$('#pjbar');
  let G={};
- const detent=o=>{const f=Math.floor(o),x=o-f;return f+(x<.5?.5*Math.pow(2*x,2.4):1-.5*Math.pow(2*(1-x),2.4))}; // dwell on each project, quick turn between
- const px=u=>G.ax-G.k*u*u,py=u=>G.h/2+G.dy*u;
+ const detent=o=>{const f=Math.floor(o),x=o-f;return f+(x<.5?.5*Math.pow(2*x,1.8):1-.5*Math.pow(2*(1-x),1.8))}; // dwell on each project, quick turn between
+ const px=u=>G.x0-u*G.p,py=u=>G.yc; // train: one straight row; as o grows every card moves left -> right and the next project enters from the left
  const layout=()=>{const w=W(),h=Hh(),m=w<=760;
-  G={w,h,m,ax:m?w*.5:w*.30,k:m?w*.15:w*.175,dy:m?h*.37:h*.37,sm:m?.55:.42};
-  tr.style.setProperty('--cw',(m?Math.min(w*.8,380):Math.min(w*.36,520))+'px');
-  pth.setAttribute('viewBox',`0 0 ${w} ${h}`);let d='';for(let u=-1.9;u<=1.91;u+=.1)d+=(d?'L':'M')+px(u).toFixed(1)+' '+py(u).toFixed(1);
+  const cw=m?Math.min(w*.8,380):Math.min(w*.3,440);G={w,h,m,x0:m?w*.5:w*.36,p:cw*(m?.95:1.02),yc:h*.4,sm:m?.66:.76};
+  tr.style.setProperty('--cw',cw+'px');
+  pth.setAttribute('viewBox',`0 0 ${w} ${h}`);let d='';for(let u=-2.6;u<=2.61;u+=.1)d+=(d?'L':'M')+px(u).toFixed(1)+' '+py(u).toFixed(1);
   pth.innerHTML=`<path pathLength="1" d="${d}"/>`+[-1,0,1].map(u=>`<circle class="c${Math.abs(u)}" cx="${px(u).toFixed(1)}" cy="${py(u).toFixed(1)}" r="${u?3:5}"/>`).join('')};
  const render=()=>{if(!N)return;const o=detent(WH.o),cur=Math.round(o),pr=N>1?Math.min(1,Math.max(0,WH.o/(N-1))):1,li=Math.min(pjl.length-1,Math.floor(pr*pjl.length));
-  cards.forEach((c,i)=>{const u=i-o,au=Math.abs(u);if(au>1.75){c.style.display='none';return}
-   const s=au<=1?1-(1-G.sm)*au:G.sm*(1-(au-1)*.25),op=au<=1?1-.35*au:.65*(1-(au-1)/.75),a=Math.max(0,1-au*1.8),r=Math.atan2(-2*G.k*u,G.dy)*57.3*.12;
+  cards.forEach((c,i)=>{const u=i-o,au=Math.abs(u);if(au>2.7){c.style.display='none';return}
+   const s=au<=1?1-(1-G.sm)*au:G.sm*(1-(au-1)*.08),op=au<=1?1-.3*au:Math.max(0,.7*(1-(au-1)/1.7)),a=Math.max(0,1-au*1.8),r=0;
    c.style.display='block';c.style.transform=`translate3d(${px(u).toFixed(1)}px,${py(u).toFixed(1)}px,0) translate(-50%,-50%) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
    c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(100-au*40);c.style.setProperty('--a',a.toFixed(3));c.classList.toggle('on',a>.7)});
   pjc.textContent=N?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):'';pjb.style.transform=`scaleY(${pr})`;pjl.forEach((e,i)=>{e.classList.toggle('lit',i<=li);e.classList.toggle('cur',i===li)})};
@@ -247,10 +249,19 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.2},.7).from('.about .ab-a',{opacity:0,y:16,stagger:.008,duration:.15},.76).from('.about .sk li',{opacity:0,y:10,stagger:.008,duration:.12},.86)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
-  .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.35,ease:'power2.in',immediateRender:false},2)
+  .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .to([red,wild,scr],{opacity:0,duration:.35},2)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
+  // eye drops to the bottom, right eye is blacked out (mirror of page 2, where the left eye is covered by the text)
+  .to(eyes,{y:'24vh',duration:.4,ease:'power2.inOut'},2.05).fromTo('#pcov',{opacity:0},{opacity:1,duration:.3,immediateRender:false},2.05).to('#pcov',{opacity:0,duration:.07},2.98)
+  // flowers: corners + sides
+  .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.15)
+  .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.2)
+  .fromTo(p3BL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.25)
+  .fromTo(p3TL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:-30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
+  .fromTo(p3R,{xPercent:0,opacity:1},{xPercent:40,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
+  .fromTo(p3BL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   // leaves stay on screen for the whole Projects scene (gentle drift) and only leave with it
   .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{y:'1vh',duration:.9},2.1)
   .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
@@ -338,7 +349,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   <div id="scroll"></div>
   <div id="stage">
    <canvas id="petals"></canvas>
-   <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
+   <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div><div id="pcov"></div>
    <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas><canvas id="water"></canvas>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
    <div id="projects"><svg id="pjpath" aria-hidden="true"></svg><div id="pjtrack" className="pj-track"></div><div className="pj-vk"><span className="k">SELECTED WORK</span><div className="pj-v" id="pjv">{'PROJECTS'.split('').map((c,i)=><i key={i}>{c}</i>)}</div><p id="pjcount"></p><span className="pj-line"><b id="pjbar"></b></span></div></div>
