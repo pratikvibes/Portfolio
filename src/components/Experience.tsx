@@ -11,9 +11,12 @@ export default function Experience(){
   let tick,cleanup;
 const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png'};
 const $=s=>document.querySelector(s),C=CONTENT;
-// always open on page 1: no browser scroll restoration after reload
+// remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
-const toTop=()=>scrollTo(0,0);toTop();addEventListener('pagehide',toTop);addEventListener('beforeunload',toTop);
+let savedP=0;try{savedP=parseFloat(sessionStorage.getItem('pgScroll'))||0}catch(e){}
+scrollTo(0,0);
+const saveP=()=>{try{const m=document.documentElement.scrollHeight-innerHeight;if(m>0)sessionStorage.setItem('pgScroll',String(Math.min(1,Math.max(0,scrollY/m))))}catch(e){}};
+addEventListener('scroll',saveP,{passive:true});addEventListener('pagehide',saveP);addEventListener('beforeunload',saveP);
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---------- loader: bird (CSS flap + bob) + percentage only ----------
@@ -252,6 +255,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to('#water',{opacity:1,duration:.4,ease:'power1.out'},3.4);
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
+ if(savedP>0){const goP=()=>{const m=document.documentElement.scrollHeight-innerHeight;lenis.scrollTo(savedP*m,{immediate:true,force:true});ScrollTrigger.update()};goP();requestAnimationFrame(goP);addEventListener('load',goP,{once:true})}
  const R=Math.random;
  tick=(time)=>{lenis.raf(time*1000);if(document.hidden)return;const now=performance.now();
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
