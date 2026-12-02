@@ -147,6 +147,21 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
    .fromTo(e,{x:0,y:0,rotation:0,scale:1,opacity:1},{x:dx,opacity:0,rotation:(RB()-.5)*30,duration:.3,ease:'power2.in',immediateRender:false},3.05+k*.03)});
  T.fromTo(b3T,{y:0,opacity:1},{y:'-34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(b3B,{y:0,opacity:1},{y:'34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05)
   .fromTo(w3,{x:0,opacity:1},{x:'-22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(r3,{x:0,opacity:1},{x:'22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05);
+ // ---- birds: a flock and a lone bird glide across on their own clocks (plain GSAP timelines, never tied to scroll) ----
+ const BD=$('#birds');
+ if(BD&&!RMo){BD.innerHTML='';
+  const mk=(w,op,blur)=>{const e=document.createElement('div');e.className='bd';e.style.cssText=`width:${w}vw;opacity:${op};filter:blur(${blur}px)`;e.innerHTML='<img src=\"/img/bird.webp\" alt=\"\" draggable=\"false\">';BD.appendChild(e);return e};
+  const flap=(e,ph)=>{const im=e.querySelector('img');gsap.set(im,{rotation:30}); // bird art points up-right: tilt it level, nose slightly up
+   gsap.to(im,{scaleY:.86,rotation:27,duration:.55+Math.random()*.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:ph,transformOrigin:'50% 50%'});
+   gsap.to(e,{y:'+=1.6vh',duration:1.7+Math.random()*.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:ph})};
+  // single bird: left to right, repeats forever
+  const one=mk(6.5,.9,0);gsap.set(one,{left:0,top:'26vh',x:'-14vw'});flap(one,0);
+  gsap.timeline({repeat:-1,repeatDelay:7,delay:3}).to(one,{x:'118vw',duration:19,ease:'none'},0).to(one,{top:'40vh',duration:9.5,ease:'sine.inOut',yoyo:true,repeat:1},0);
+  // group: seven birds in a loose V, right to left (mirrored), a little smaller so they read as further away
+  const grp=document.createElement('div');grp.className='bgrp';BD.appendChild(grp);
+  [[0,0,3.6],[3.2,-2.6,3.2],[3.2,2.6,3.2],[6.4,-5.2,2.8],[6.4,5.2,2.8],[9.6,-7.8,2.5],[9.6,7.8,2.5]].forEach(([dx,dy,w],i)=>{const e=mk(w,.8,.4);grp.appendChild(e);gsap.set(e,{left:dx+'vw',top:dy+'vh'});flap(e,i*.13)});
+  gsap.set(grp,{left:0,top:'68vh',x:'118vw',scaleX:-1});
+  gsap.timeline({repeat:-1,repeatDelay:9,delay:10}).to(grp,{x:'-24vw',duration:30,ease:'none'},0).to(grp,{top:'56vh',duration:15,ease:'sine.inOut',yoyo:true,repeat:1},0)}
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  const R=Math.random;
@@ -215,7 +230,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   <div id="stage">
    <canvas id="petals"></canvas>
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
-   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
+   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas><div id="birds"></div>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
    <div className="ui"><div className="about"></div><div className="cards"><div className="track"></div></div><div className="contact"></div></div>
    <div id="sl"></div>

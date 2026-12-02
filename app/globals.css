@@ -96,3 +96,8 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 
 /* letters are no longer revealed through a mask, so let them float freely */
 .hero .msk{overflow:visible}
+
+/* ---- birds: flock + single bird, above the eyes and foliage, below the hero text and UI ---- */
+#birds{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#birds .bd,#birds .bgrp{position:absolute;pointer-events:none}
+#birds .bd img{width:100%;height:auto;display:block;will-change:transform}
