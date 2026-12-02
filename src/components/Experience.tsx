@@ -117,11 +117,27 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const PJ=await projP,tr=$('#pjtrack'),esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const I_EXT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   I_GH='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
- tr.innerHTML=PJ.map((p,i)=>`<article class="pj"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
-  <div class="pj-top">${p.icon?`<img class="pj-ic" src="${esc(p.icon)}" alt="">`:`<span class="pj-ic pj-fb">${esc((p.name||'?')[0])}</span>`}<div><h3>${esc(p.name)}</h3>${p.tags&&p.tags.length?`<p class="tg">${esc([].concat(p.tags).join(' · '))}</p>`:''}</div></div>
-  <p class="ds">${esc(p.description)}</p><div class="pj-ac">${p.visit?`<a class="pj-b" href="${esc(p.visit)}" target="_blank" rel="noopener">Visit ${I_EXT}</a>`:''}${p.github?`<a class="pj-b o" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ${I_GH}</a>`:''}</div></article>`).join('');
- $('#pjcount').textContent=PJ.length+(PJ.length===1?' project':' projects');
- const W3=Math.max(1.5,(tr.scrollHeight/Hh()+.45)/1.75); // scene 3 gets as much scroll as the list needs
+ tr.innerHTML=PJ.map((p,i)=>`<article class="pj" data-i="${i}"><div class="pj-fr"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
+  <div class="pj-bd"><div class="pj-top">${p.icon?`<img class="pj-ic" src="${esc(p.icon)}" alt="">`:`<span class="pj-ic pj-fb">${esc((p.name||'?')[0])}</span>`}<div><h3>${esc(p.name)}</h3>${p.tags&&p.tags.length?`<p class="tg">${esc([].concat(p.tags).join(' · '))}</p>`:''}</div></div>
+  <div class="pj-more"><p class="ds">${esc(p.description)}</p><div class="pj-ac">${p.visit?`<a class="pj-b" href="${esc(p.visit)}" target="_blank" rel="noopener">Visit ${I_EXT}</a>`:''}${p.github?`<a class="pj-b o" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ${I_GH}</a>`:''}</div></div></div></div></article>`).join('');
+ // ---- wheel carousel: cards ride a curve from bottom-left up to top-left; the card at the apex is the big "main" one ----
+ const cards=[...tr.children],N=cards.length,WH={o:0},pth=$('#pjpath'),pjc=$('#pjcount'),pjl=[...document.querySelectorAll('#pjv i')],pjb=$('#pjbar');
+ let G={};
+ const detent=o=>{const f=Math.floor(o),x=o-f;return f+(x<.5?.5*Math.pow(2*x,2.4):1-.5*Math.pow(2*(1-x),2.4))}; // dwell on each project, quick turn between
+ const px=u=>G.ax-G.k*u*u,py=u=>G.h/2+G.dy*u;
+ const layout=()=>{const w=W(),h=Hh(),m=w<=760;
+  G={w,h,m,ax:m?w*.5:w*.30,k:m?w*.15:w*.175,dy:m?h*.37:h*.37,sm:m?.55:.42};
+  tr.style.setProperty('--cw',(m?Math.min(w*.8,380):Math.min(w*.36,520))+'px');
+  pth.setAttribute('viewBox',`0 0 ${w} ${h}`);let d='';for(let u=-1.9;u<=1.91;u+=.1)d+=(d?'L':'M')+px(u).toFixed(1)+' '+py(u).toFixed(1);
+  pth.innerHTML=`<path pathLength="1" d="${d}"/>`+[-1,0,1].map(u=>`<circle class="c${Math.abs(u)}" cx="${px(u).toFixed(1)}" cy="${py(u).toFixed(1)}" r="${u?3:5}"/>`).join('')};
+ const render=()=>{if(!N)return;const o=detent(WH.o),cur=Math.round(o),pr=N>1?Math.min(1,Math.max(0,WH.o/(N-1))):1,li=Math.min(pjl.length-1,Math.floor(pr*pjl.length));
+  cards.forEach((c,i)=>{const u=i-o,au=Math.abs(u);if(au>1.75){c.style.display='none';return}
+   const s=au<=1?1-(1-G.sm)*au:G.sm*(1-(au-1)*.25),op=au<=1?1-.35*au:.65*(1-(au-1)/.75),a=Math.max(0,1-au*1.8),r=Math.atan2(-2*G.k*u,G.dy)*57.3*.12;
+   c.style.display='block';c.style.transform=`translate3d(${px(u).toFixed(1)}px,${py(u).toFixed(1)}px,0) translate(-50%,-50%) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+   c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(100-au*40);c.style.setProperty('--a',a.toFixed(3));c.classList.toggle('on',a>.7)});
+  pjc.textContent=N?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):'';pjb.style.transform=`scaleY(${pr})`;pjl.forEach((e,i)=>{e.classList.toggle('lit',i<=li);e.classList.toggle('cur',i===li)})};
+ const onRW=()=>{layout();render()};addEventListener('resize',onRW);layout();render();
+ const W3=Math.max(1.5,(((N-1)*.85+.4))/1.75); // ~85vh of scroll per project
  const SW=[1,.5,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
@@ -145,11 +161,15 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ul path',{strokeDasharray:1,strokeDashoffset:1,duration:.3},1.6).from('.about .tags li',{opacity:0,y:10,stagger:.04,duration:.15},1.7).from('.seal',{scale:0,rotation:-90,duration:.25},1.8)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
-  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},2).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},2).to(fernBR,{xPercent:120,yPercent:90,duration:.5},2).to(leaf,{xPercent:120,duration:.5},2)
-  .to([red,wild,scr],{opacity:0,duration:.35},2).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},2)
+  .to([red,wild,scr],{opacity:0,duration:.35},2)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
-  .fromTo(tr,{y:()=>Hh()*.97},{y:()=>-(tr.scrollHeight-Hh()*.6),duration:.9,ease:'none'},2.1)
+  // leaves stay on screen for the whole Projects scene (gentle drift) and only leave with it
+  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(fernL,{y:'-7vh',duration:.9},2.1).to(fernBR,{y:'-22vh',duration:.9},2.1).to(leaf,{y:'-16vh',duration:.9},2.1).to(mum,{y:'-6vh',duration:.9},2.1)
+  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(fernBR,{xPercent:120,yPercent:90,duration:.5},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
+  .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
+  .from('.pj-v i',{opacity:0,y:-16,stagger:.03,duration:.15},2.15).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.2},2.3)
+  .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.9,ease:'none',onUpdate:render},2.1)
  // scene 4
   .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
@@ -162,7 +182,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const gap=()=>(EYES.gapMin+R()*(EYES.gapMax-EYES.gapMin))*1000,bd=EYES.closeMs+EYES.holdMs+EYES.openMs;if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+bd+gap()}else if(R()<EYES.doubleChance){dbl=true;nextB=now+bd+120}else nextB=now+bd+gap()}
   const p=Math.max(blinkB(now),H.v*2);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig+'|'+BG.edge;if(gl&&key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1920/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.uniform1f(uED,BG.edge);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-  paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
+  paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{removeEventListener('resize',onRW);gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
  // ---------- falling figure (WebGL planes, scroll-driven) ----------
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fgc=$('#fig'),fg=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
  let fp,FT=[],FI=[],WP=[],fU={},fX=0,fY=0,fVis=0,lastT=0,tri=0,DBG=null;const TR=Array.from({length:200},()=>({l:0,x:0,y:0,vx:0,vy:0}));
@@ -231,7 +251,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
    <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
-   <div id="projects"><div id="pjtrack" className="pj-track"></div><div className="pj-head"><span className="k">SELECTED WORK</span><h2>Projects</h2><svg className="ul" viewBox="0 0 400 20"><path pathLength="1" d="M2 12C80 2 160 20 260 8S380 6 398 11"/></svg><p id="pjcount"></p><p className="hint">Scroll to browse</p></div></div>
+   <div id="projects"><svg id="pjpath" aria-hidden="true"></svg><div id="pjtrack" className="pj-track"></div><div className="pj-vk"><span className="k">SELECTED WORK</span><div className="pj-v" id="pjv">{'PROJECTS'.split('').map((c,i)=><i key={i}>{c}</i>)}</div><p id="pjcount"></p><span className="pj-line"><b id="pjbar"></b></span></div></div>
    <div className="ui"><div className="about"></div><div className="contact"></div></div>
    <div id="sl"></div>
   </div>
