@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/hero-fern.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/hero-fern.webp',box:'/img/box.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -29,6 +29,13 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cL=L('fern','left:-4vw;bottom:-4vh;height:62vh;opacity:0',6,'',L2),cR=L('leaf','right:-4vw;bottom:-6vh;height:62vh;opacity:0',6,'',L2);
 gsap.set(cR,{scaleX:-1});
 [leaf,wild,scr,cL,cR,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
+// ---- scene 3 (projects): bloom clusters top/bottom, wildflower left, chrysanthemum right, 10 parchment boxes (5 left / 5 right) ----
+const b3T=L('bloom','left:50%;top:calc(18.5vh - 31vw);width:55vw;margin-left:-27.5vw',0,'w flip'),b3B=L('bloom','left:50%;top:78.7vh;width:55vw;margin-left:-27.5vw',0,'w'),
+ w3=L('wild','left:-6.4vw;top:34vh;height:34vh',0,''),r3=L('red','left:86vw;top:33vh;height:40vh',0,'');
+gsap.set(w3,{rotation:90});
+const BX=[[8.85,.7],[17.2,25.2],[25.6,50],[17.2,74.5],[8.85,102.3],[91.6,-.9],[82.7,25.2],[75.4,50],[82.7,74.5],[91.6,100.7]]; // box centres (vw,vh): left column then right column
+const RB=mul(23),boxes=BX.map(([x,y])=>L('box',`left:calc(${x}vw - 6.95vw);top:calc(${y}vh - 6.19vw);width:13.9vw`,0,'w bx'));
+[b3T,b3B,w3,r3,...boxes].forEach(e=>gsap.set(e,{opacity:0}));
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 $('.about').innerHTML=`${ln(`<p class="role">${C.role}</p>`)}<h2 class="ln"><span>${C.headline}</span></h2>
@@ -126,6 +133,14 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM),load(I
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1.1,y:()=>-Hh()*.17,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,duration:.4},3.1)
   .to(bud,{opacity:.6,duration:.2},3.2).to(H,{v:0,duration:.5},3.5).to(bud,{opacity:0,duration:.35},3.55).to(bloom,{opacity:.6,duration:.35},3.55)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).to([cL,cR],{opacity:.55,duration:.25},3.7);
+ // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
+ T.fromTo(b3T,{y:'-34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05).fromTo(b3B,{y:'34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05)
+  .fromTo(w3,{x:'-22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12).fromTo(r3,{x:'22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12);
+ boxes.forEach((e,i)=>{const lf=i<5,k=i%5,st=2.1+k*.09+(lf?0:.045),dx=lf?'-42vw':'42vw';
+  T.fromTo(e,{x:dx,y:k<2?'-20vh':'20vh',rotation:(RB()-.5)*44,scale:.7,opacity:0},{x:0,y:0,rotation:0,scale:1,opacity:1,duration:.45,ease:'power2.out'},st)
+   .fromTo(e,{x:0,y:0,rotation:0,scale:1,opacity:1},{x:dx,opacity:0,rotation:(RB()-.5)*30,duration:.3,ease:'power2.in',immediateRender:false},3.05+k*.03)});
+ T.fromTo(b3T,{y:0,opacity:1},{y:'-34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(b3B,{y:0,opacity:1},{y:'34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05)
+  .fromTo(w3,{x:0,opacity:1},{x:'-22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(r3,{x:0,opacity:1},{x:'22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05);
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  const R=Math.random;

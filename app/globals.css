@@ -64,3 +64,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .hl-leaf{right:-1vw;top:6vh;height:42vh}
 .hl-fern{left:-2vw;bottom:-4vh;height:50vh}
 @media (max-width:760px){.hero .nm{font-size:9vw;top:calc(28vh - .5em)}.hero .rl{font-size:10vw;bottom:calc(28vh - .5em);right:5vw}.hl-leaf{height:24vh;top:16vh}.hl-fern{height:28vh;bottom:12vh}}
+
+/* ---- scene 3: torn parchment boxes + flipped top bloom cluster ---- */
+.L.bx{mix-blend-mode:normal;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+.L.flip img{transform:scaleY(-1)}
