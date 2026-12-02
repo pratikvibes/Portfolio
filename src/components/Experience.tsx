@@ -38,7 +38,7 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cBL=L('budA','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2),cBR=L('budA','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2); // bottom corners on Contact use a transparent-background copy (bud-a.webp) in normal blend so they sit solidly on top of the lake glitter // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
 const cB2=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners
-const p3TL=L('roseC','left:-1.5vw;top:-1vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('red','right:-5.5vw;top:calc(50vh - 9.5vw);width:19vw;z-index:5;opacity:0',6,'w',L2),p3BL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);
+const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('red','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:5;opacity:0',6,'w',L2),p3BL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);
 gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:-141.2,scaleY:-1}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
@@ -212,7 +212,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const detent=o=>{const f=Math.floor(o),x=o-f;return f+(x<.5?.5*Math.pow(2*x,1.8):1-.5*Math.pow(2*(1-x),1.8))}; // dwell on each project, quick turn between
  const px=u=>G.x0-u*G.p,py=u=>G.yc; // train: one straight row; as o grows every card moves left -> right and the next project enters from the left
  const layout=()=>{const w=W(),h=Hh(),m=w<=760;
-  const cw=m?Math.min(w*.8,380):Math.min(w*.3,440);G={w,h,m,x0:m?w*.5:w*.36,p:cw*(m?.95:1.02),yc:h*.4,sm:m?.66:.76};
+  const cw=m?Math.min(w*.8,380):Math.min(w*.3,440);G={w,h,m,x0:m?w*.5:w*.36,p:cw*(m?.95:1.02),yc:h*.34,sm:m?.66:.76};
   tr.style.setProperty('--cw',cw+'px');
   pth.setAttribute('viewBox',`0 0 ${w} ${h}`);let d='';for(let u=-2.6;u<=2.61;u+=.1)d+=(d?'L':'M')+px(u).toFixed(1)+' '+py(u).toFixed(1);
   pth.innerHTML=`<path pathLength="1" d="${d}"/>`+[-1,0,1].map(u=>`<circle class="c${Math.abs(u)}" cx="${px(u).toFixed(1)}" cy="${py(u).toFixed(1)}" r="${u?3:5}"/>`).join('')};
@@ -263,7 +263,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .fromTo(p3R,{xPercent:0,opacity:1},{xPercent:40,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .fromTo(p3BL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   // leaves stay on screen for the whole Projects scene (gentle drift) and only leave with it
-  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{y:'1vh',duration:.9},2.1)
+  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{x:'1.5vw',y:'-2vh',duration:.9},2.1).to(fernL,{x:'-2vw',duration:.9},2.1).to(cB2,{x:'2vw',y:'1.5vw',duration:.9},2.1)
   .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
   .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
   .from('.pj-v i',{opacity:0,y:-16,stagger:.03,duration:.15},2.15).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.2},2.3)
