@@ -1,6 +1,6 @@
 import './globals.css'
 import type {Metadata,Viewport} from 'next'
-export const metadata:Metadata={title:'Eyes in the Foliage — Portfolio',description:'Scroll portfolio'}
+export const metadata:Metadata={title:'P R A T I K',description:'Scroll portfolio'}
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'}
 export default function RootLayout({children}:{children:React.ReactNode}){
  return(<html lang="en"><head>
