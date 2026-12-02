@@ -31,8 +31,8 @@ const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[h
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;opacity:0',0,'w',L2),
- cBL=L('bud','left:-15.58vw;bottom:-6.46vw;width:37.36vw;opacity:0',0,'w',L2),cBR=L('bud','right:-15.58vw;bottom:-6.46vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
+ cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
+ cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1}); // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
