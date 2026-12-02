@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',corner:'/img/corner.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -27,7 +27,7 @@ const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[h
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('corner','left:-1vw;top:-1vw;width:21vw;opacity:0',0,'w',L2),cR=L('corner','right:-1vw;bottom:-1vw;width:21vw;opacity:0',0,'w',L2);
+ cL=L('bloom','left:-1vw;top:-1vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2),cR=L('bloom','right:-1vw;bottom:-1vw;width:32vw;height:27.2vw;opacity:0',0,'w cc',L2); // corner clusters are cut out of bloom.jpg (see .cc in globals.css)
 gsap.set(cR,{rotation:180});
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---- scene 3 (projects): bloom clusters top/bottom, wildflower left, chrysanthemum right, 10 parchment boxes (5 left / 5 right) ----
