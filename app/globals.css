@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--ink:#0a0807;--cream:#efe3c8;--tan:#d9bf8f;--red:#8c2f2a;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{color-scheme:dark;--ink:#000000;--cream:#efe3c8;--tan:#d9bf8f;--red:#8c2f2a;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--ink);color:var(--cream);font-family:var(--serif)}
 #scroll{height:700vh}
@@ -13,7 +13,7 @@ html,body{background:var(--ink);color:var(--cream);font-family:var(--serif)}
 .frame{position:absolute;inset:-16px;border:1px solid var(--tan);outline:1px solid rgba(217,191,143,.35);outline-offset:6px;opacity:0}
 .ui{position:absolute;inset:0;pointer-events:none;z-index:5}
 .ln{display:block;overflow:hidden;padding-bottom:.12em}.ln>span{display:block}
-.about{position:absolute;right:7vw;top:50%;width:min(40vw,560px);transform:translateY(-50%);padding:2.2rem;background:radial-gradient(closest-side,rgba(10,8,7,.82),rgba(10,8,7,.55) 70%,transparent)}
+.about{position:absolute;right:7vw;top:50%;width:min(40vw,560px);transform:translateY(-50%);padding:2.2rem;background:radial-gradient(closest-side,rgba(0,0,0,.82),rgba(0,0,0,.55) 70%,transparent)}
 .about h2{font-size:clamp(2.6rem,5vw,4.6rem);font-weight:600;line-height:1.02}
 .about .role{font-family:var(--mono);font-size:.8rem;color:var(--tan);margin-bottom:.8rem}
 .about .bio{font-size:1.3rem;line-height:1.5;margin:1.2rem 0}
