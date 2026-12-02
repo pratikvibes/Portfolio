@@ -31,8 +31,8 @@ const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[h
 gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-left; flip it so it rises from the bottom-left corner
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
- cL=L('bud','left:-15.58vw;top:-6.46vw;width:37.36vw;opacity:0',0,'w',L2),cR=L('bud','right:-15.58vw;top:-6.46vw;width:37.36vw;opacity:0',0,'w',L2),
- cBL=L('bud','left:-10.6vw;bottom:-1.5vw;width:37.36vw;opacity:0',0,'w',L2),cBR=L('bud','right:-10.6vw;bottom:-1.5vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
+ cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;opacity:0',0,'w',L2),
+ cBL=L('bud','left:-15.58vw;bottom:-6.46vw;width:37.36vw;opacity:0',0,'w',L2),cBR=L('bud','right:-15.58vw;bottom:-6.46vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1}); // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
@@ -52,9 +52,9 @@ $('.contact').innerHTML=`<div class="ct-head">${SP}<p class="ct-k ct-a">${K.kick
  <a class="ct-card ct-a" href="${K.github.href}" target="_blank" rel="noopener">${IC.gh}<span><b>GitHub</b>${K.github.label}</span>${IC.ext}</a>
  <div class="ct-card ct-loc ct-a">${IC.pin}<span><b>${K.place.t}</b>${K.place.v}</span></div>
  <p class="ct-q ct-a"><i></i><span>${K.quote.join('<br>')}</span><i></i></p></div>
-<div class="ct-form ct-a"><form id="cf" class="in"><div class="ct-f2"><label class="ct-fld">${IC.user}<input name="name" placeholder="Name" required maxlength="80" autocomplete="name"></label><label class="ct-fld">${IC.mail}<input name="email" type="email" placeholder="Email" required maxlength="120" autocomplete="email"></label></div>
+<div class="ct-fw"><div class="ct-form ct-a"><form id="cf" class="in"><div class="ct-f2"><label class="ct-fld">${IC.user}<input name="name" placeholder="Name" required maxlength="80" autocomplete="name"></label><label class="ct-fld">${IC.mail}<input name="email" type="email" placeholder="Email" required maxlength="120" autocomplete="email"></label></div>
  <label class="ct-fld ct-ta">${IC.chat}<textarea name="message" placeholder="Message..." required maxlength="2000"></textarea></label><input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
- <div class="ct-ft"><button type="submit" class="ct-send"><i></i>${IC.plane}<span>${K.cta}</span></button><button type="submit" class="ct-go" id="mg" aria-label="${K.cta}">${IC.arrow}</button></div><p class="cfs" id="cfs" role="status"></p></form></div>
+ <div class="ct-ft"><button type="submit" class="ct-send"><i></i>${IC.plane}<span>${K.cta}</span></button><button type="submit" class="ct-go" id="mg" aria-label="${K.cta}">${IC.arrow}</button></div><p class="cfs" id="cfs" role="status"></p></form></div><img class="ct-rose ct-a" src="/img/rose-corner.webp" alt="" draggable="false"></div>
 <div class="ct-r ct-a"><i class="ct-vl"></i><span class="ct-vs"><svg viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg></span><i class="ct-vl"></i><p>${K.side[0]}<br>${K.side[1]}</p><p>${K.side[2]}</p><em></em></div></div>`;
 // ---------- eyes (WebGL blink) ----------
 const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0,edge:.15},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,uED,TT=0;
