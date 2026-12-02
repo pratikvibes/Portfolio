@@ -171,7 +171,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .pj .tg{font:.68rem var(--mono);letter-spacing:.08em;color:var(--tan);margin-top:.3rem}
 .pj-more{opacity:var(--a,0);max-height:calc(14rem*var(--a,0));overflow:hidden}
 .pj .ds{font-size:1.12rem;line-height:1.4;margin-top:.85rem;color:rgba(239,227,200,.88)}
-.pj-ac{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.pj-ac{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-top:1rem;flex-wrap:wrap}.pj-ac .pj-b.o{margin-left:auto}
 .pj-b{display:inline-flex;align-items:center;gap:.45rem;font:.78rem var(--mono);padding:.55rem 1.05rem;border-radius:99px;border:1px solid var(--tan);background:var(--tan);color:#120d08;text-decoration:none;transition:box-shadow .35s,border-color .35s,background .35s,color .35s;pointer-events:none}
 .pj-b.o{background:none;color:var(--cream)}
 .pj-b:hover{border-color:var(--red);box-shadow:0 0 22px 2px rgba(140,47,42,.65)}.pj-b.o:hover{background:rgba(140,47,42,.35)}
