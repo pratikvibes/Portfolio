@@ -48,7 +48,7 @@ $('.contact').innerHTML=`<h2>${C.contact.headline.map(ln).join('')}</h2><div cla
 <div class="row">${C.contact.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join('')}</div><div class="row"><a class="btn" id="mg" href="mailto:${C.contact.email}">${C.contact.cta}</a></div>
 <button class="eyeicon" aria-label="Back to top"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M1 6C4 1 16 1 19 6 16 11 4 11 1 6Z"/><circle cx="10" cy="6" r="2.3"/></svg></button>`;
 // ---------- eyes (WebGL blink) ----------
-const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0,edge:.012},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,uED,TT=0;
+const H={v:0},P={v:0},BG={blur:0,dim:1,vig:0,edge:.15},PR={v:0};let bs=-1e9,nextB=performance.now()+1600,dbl=false,lastP=-1,gl,uP,uBL,uDM,uVG,uED,TT=0;
 function load(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{console.warn('[img] failed to load',u);r(null)};i.src=u})}
 function initGL(a,m,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAlpha:true});
  const pg=gl.createProgram(),sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(pg,x)};
@@ -138,7 +138,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)
  // scene 4
   .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
-  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,edge:.004,duration:.4},3.1)
+  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:0,dim:1,vig:0,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:30,rotation:-60,opacity:0},{xPercent:0,yPercent:0,rotation:-49.7,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
  // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
