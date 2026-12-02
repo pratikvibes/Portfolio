@@ -15,3 +15,7 @@ npm run build && npm start
 - Waypoints: edit `FALL.poses` in `src/config.ts` (`file`, `at` 0-1, `x`, `scale`, `rotationDeg`, `blur`, `opacity`). With a different pose count, waypoints are reused and spaced evenly.
 - Debug: open `/?debug=1` for a scrub slider, scroll progress, current pose pair and waypoints.
 - Reduced motion: only the landing pose is shown, static, at Contact.
+
+## Projects (scene 3)
+- Edit `public/projects.json` (no rebuild needed): each entry has `name`, `icon`, `thumbnail`, `description`, `tags` (optional), `visit` (live link), `github` (repo link). Leave `visit` or `github` empty to hide that button; a missing `icon` shows the first letter.
+- Put images in `public/img/projects/`. Thumbnails: 16:9 (e.g. 1280x720). The page length grows with the number of projects automatically.

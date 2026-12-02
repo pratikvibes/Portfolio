@@ -21,7 +21,6 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
-const bigMum=L('mum','left:50%;top:50%;height:110vh;margin:-55vh 0 0 -55vh;opacity:0');
 const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fern','left:-1vw;top:29vh;height:71vh',6),fernBR=L('fern','right:-3vw;bottom:0;height:100vh',10),
  leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(90.6vw - 19vh);top:calc(21.3vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
@@ -35,20 +34,11 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cL=L('bud','left:-13.08vw;top:-3.96vw;width:37.36vw;opacity:0',0,'w',L2),cR=L('bud','right:-12.11vw;bottom:-4.88vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg, BR rot -49.7deg)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-49.7});
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
-// ---- scene 3 (projects): bloom clusters top/bottom, wildflower left, chrysanthemum right, 10 parchment boxes (5 left / 5 right) ----
-const b3T=L('bloom','left:50%;top:calc(18.5vh - 31vw);width:55vw;margin-left:-27.5vw',0,'w flip'),b3B=L('bloom','left:50%;top:78.7vh;width:55vw;margin-left:-27.5vw',0,'w'),
- w3=L('wild','left:-6.4vw;top:34vh;height:34vh',0,''),r3=L('red','left:86vw;top:33vh;height:40vh',0,'');
-gsap.set(w3,{rotation:90});
-const BX=[[8.85,.7],[17.2,25.2],[25.6,50],[17.2,74.5],[8.85,102.3],[91.6,-.9],[82.7,25.2],[75.4,50],[82.7,74.5],[91.6,100.7]]; // box centres (vw,vh): left column then right column
-const RB=mul(23),boxes=BX.map(([x,y])=>L('box',`left:calc(${x}vw - 6.95vw);top:calc(${y}vh - 6.19vw);width:13.9vw`,0,'w bx'));
-[b3T,b3B,w3,r3,...boxes].forEach(e=>gsap.set(e,{opacity:0}));
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 $('.about').innerHTML=`${ln(`<p class="role">${C.role}</p>`)}<h2 class="ln"><span>${C.headline}</span></h2>
 <svg class="ul" viewBox="0 0 400 20"><path pathLength="1" d="M2 12C80 2 160 20 260 8S380 6 398 11"/></svg>
 <div class="bio">${C.bio.map(ln).join('')}</div><ul class="tags">${C.skills.map(s=>`<li>${s}</li>`).join('')}</ul><div class="seal">${C.initials}</div>`;
-const tr=$('.track');
-tr.innerHTML=C.projects.map((p,i)=>`<article class="card"><div class="num">0${i+1}</div><h3>${p.title}</h3><p class="tg">${p.tags}</p><div class="pic" style="background-image:url(${IMG[p.img]})"></div><a href="${p.link}">View project →</a></article>`).join('<i class="brush"></i>');
 $('.contact').innerHTML=`<h2>${C.contact.headline.map(ln).join('')}</h2><div class="row"><span class="email">${C.contact.email}</span><button id="cp">Copy</button></div>
 <div class="row">${C.contact.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join('')}</div><div class="row"><a class="btn" id="mg" href="mailto:${C.contact.email}">${C.contact.cta}</a></div>
 <button class="eyeicon" aria-label="Back to top"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M1 6C4 1 16 1 19 6 16 11 4 11 1 6Z"/><circle cx="10" cy="6" r="2.3"/></svg></button>`;
@@ -88,16 +78,18 @@ function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.gl
 // ---------- loader: covers the page until the key images + font are ready, then fades out and the intro starts ----------
 const stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;
 const EYE=[IMG.eyeO,IMG.eyeC,IMG.eyeM],WARM=[...new Set(Object.values(IMG))].filter(u=>!EYE.includes(u)),
- FONTS=['700 1em "Cinzel Decorative"','600 1em "Cormorant Garamond"','400 1em "IBM Plex Mono"'],ldTotal=EYE.length+WARM.length+FONTS.length;
+ FONTS=['700 1em "Cinzel Decorative"','600 1em "Cormorant Garamond"','400 1em "IBM Plex Mono"'],ldTotal=EYE.length+WARM.length+FONTS.length+1;
 const ldUpd=()=>gsap.to(LV,{v:ldDone/ldTotal,duration:.5,ease:'power1.out',overwrite:true,onUpdate:()=>{if(LB)LB.style.transform='scaleX('+LV.v+')';if(LP)LP.textContent=Math.round(LV.v*100)+'%'}});
 const ldTick=x=>{ldDone++;ldUpd();return x},trackP=p=>p.then(ldTick,()=>ldTick(null));
 const warm=u=>load(u).then(im=>im&&im.decode?im.decode().catch(()=>{}):0); // fetch + decode now, so nothing decodes (and stutters) after landing
 const fontP=f=>Promise.race([document.fonts?document.fonts.load(f).catch(()=>{}):Promise.resolve(),new Promise(z=>setTimeout(z,4000))]);
+const projP=fetch('/projects.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>Array.isArray(j)?j:(j.projects||[])).catch(e=>{console.warn('[projects] projects.json failed',e);return[]});
+const projWarm=projP.then(l=>Promise.all(l.flatMap(p=>[p.thumbnail,p.icon]).filter(Boolean).map(warm)));
 const imgsReady=Promise.all(stageImgs.map(im=>(im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r})).then(()=>im.decode?im.decode().catch(()=>{}):0)));
 const hideLoader=()=>{if(ldHid||!LD||!LD.isConnected)return;ldHid=1;gsap.killTweensOf(LV);if(LB)LB.style.transform='scaleX(1)';if(LP)LP.textContent='100%';document.body.classList.add('loaded');
  gsap.to(LD,{opacity:0,duration:.7,ease:'power2.inOut',delay:.15,onComplete:()=>LD.remove()})};
 setTimeout(hideLoader,25000); // safety net: a failed asset can never keep the loader up forever
-Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,mm])=>{
+Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),trackP(projWarm),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,mm])=>{
  try{if(a&&b&&mm)initGL(a,mm,b)}catch(e){console.error('[eyes] WebGL init failed',e);gl=null}
  try{initPetals()}catch(e){console.error('[dust] init failed',e)}
  const eyes=$('#eyes'),tilt=$('#tilt'),W=()=>innerWidth,Hh=()=>innerHeight;
@@ -114,7 +106,6 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  if(!RMo){gsap.to('.hero .nm .ch',{y:'-.7vw',duration:1.9,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.18,delay:2.3});gsap.to('.hero .rl .ch',{y:'.7vw',duration:2.1,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.14,delay:3})}
  gsap.fromTo(hIn[0],{xPercent:55,yPercent:-45,rotation:16,scale:.7,opacity:0},{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.8,ease:'power3.out',delay:.5,onComplete:()=>{if(!RMo)gsap.to(hIn[0],{rotation:3,x:'-.8vw',y:'.7vh',duration:3.6,yoyo:true,repeat:-1,ease:'sine.inOut'})}});
  gsap.fromTo(hIn[1],{xPercent:-55,yPercent:45,rotation:-16,scale:.7,opacity:0},{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.8,ease:'power3.out',delay:.7,onComplete:()=>{if(!RMo)gsap.to(hIn[1],{rotation:-3,x:'.8vw',y:'-.7vh',duration:4.1,yoyo:true,repeat:-1,ease:'sine.inOut'})}});
- gsap.to(bigMum.querySelector('img'),{rotation:360,duration:140,repeat:-1,ease:'none'});
  gsap.to('#sl',{scaleY:.35,opacity:.4,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
  // mouse
  const qs=[...document.querySelectorAll('.px')].filter(e=>+e.dataset.d).map(e=>({d:+e.dataset.d,x:gsap.quickTo(e,'x',{duration:1.2}),y:gsap.quickTo(e,'y',{duration:1.2})}));
@@ -122,12 +113,21 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  addEventListener('pointermove',e=>{mx=e.clientX/W()*2-1;my=e.clientY/Hh()*2-1;qs.forEach(q=>{q.x(-mx*q.d);q.y(-my*q.d)})});
  // timeline: 0..4, scene n animates in [n-1,n]
  // scroll length per scene (weights): scene 1, scene 2 (short), scene 3 (long), scene 4. Progress is mapped piecewise onto timeline time 0..4
- const SW=[1,.5,1.5,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));
+ // ---- projects (public/projects.json): icon, name, thumbnail, description, tags, visit link, github repo ----
+ const PJ=await projP,tr=$('#pjtrack'),esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const I_EXT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  I_GH='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+ tr.innerHTML=PJ.map((p,i)=>`<article class="pj"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
+  <div class="pj-top">${p.icon?`<img class="pj-ic" src="${esc(p.icon)}" alt="">`:`<span class="pj-ic pj-fb">${esc((p.name||'?')[0])}</span>`}<div><h3>${esc(p.name)}</h3>${p.tags&&p.tags.length?`<p class="tg">${esc([].concat(p.tags).join(' · '))}</p>`:''}</div></div>
+  <p class="ds">${esc(p.description)}</p><div class="pj-ac">${p.visit?`<a class="pj-b" href="${esc(p.visit)}" target="_blank" rel="noopener">Visit ${I_EXT}</a>`:''}${p.github?`<a class="pj-b o" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ${I_GH}</a>`:''}</div></article>`).join('');
+ $('#pjcount').textContent=PJ.length+(PJ.length===1?' project':' projects');
+ const W3=Math.max(1.5,(tr.scrollHeight/Hh()+.45)/1.75); // scene 3 gets as much scroll as the list needs
+ const SW=[1,.5,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
  ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
   snap:{snapTo:v=>{const n=SB.reduce((x,y)=>Math.abs(y-v)<Math.abs(x-v)?y:x);return Math.abs(n-v)<.035?n:v},duration:{min:.25,max:.6},delay:.12,ease:'power2.inOut'},
-  onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.5&&t<3.1)?3:t>1.5&&t<2.1?2:t<1?0:1}});
+  onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1}});
  ScrollTrigger.addEventListener('refreshInit',()=>T.invalidate());
  T.to({},{duration:4},0);
  // scene 1
@@ -148,21 +148,13 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},2).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},2).to(fernBR,{xPercent:120,yPercent:90,duration:.5},2).to(leaf,{xPercent:120,duration:.5},2)
   .to([red,wild,scr],{opacity:0,duration:.35},2).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},2)
   .to({},{duration:0},2)
-  .to(bigMum,{opacity:.16,duration:.3},2.2).to('.cards',{opacity:1,duration:.2},2.1)
-  .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)
+  .to('#projects',{opacity:1,duration:.2},2.1)
+  .fromTo(tr,{y:()=>Hh()*.97},{y:()=>-(tr.scrollHeight-Hh()*.6),duration:.9,ease:'none'},2.1)
  // scene 4
-  .to('.cards',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(bigMum,{opacity:0,duration:.2},3.05).to(P,{v:.85,duration:.4},3.05)
+  .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:0,duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .row,.eyeicon',{opacity:0,y:14,stagger:.06,duration:.2},3.72).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:30,rotation:-60,opacity:0},{xPercent:0,yPercent:0,rotation:-49.7,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25);
- // scene 3: foliage slides in, then the 10 boxes travel in one after another until 5 sit left and 5 right (all settled by t=2.95), and leave again at the start of scene 4
- T.fromTo(b3T,{y:'-34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05).fromTo(b3B,{y:'34vh',opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},2.05)
-  .fromTo(w3,{x:'-22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12).fromTo(r3,{x:'22vw',opacity:0},{x:0,opacity:1,duration:.6,ease:'power2.out'},2.12);
- boxes.forEach((e,i)=>{const lf=i<5,k=i%5,st=2.1+k*.09+(lf?0:.045),dx=lf?'-42vw':'42vw';
-  T.fromTo(e,{x:dx,y:k<2?'-20vh':'20vh',rotation:(RB()-.5)*44,scale:.7,opacity:0},{x:0,y:0,rotation:0,scale:1,opacity:1,duration:.45,ease:'power2.out'},st)
-   .fromTo(e,{x:0,y:0,rotation:0,scale:1,opacity:1},{x:dx,opacity:0,rotation:(RB()-.5)*30,duration:.3,ease:'power2.in',immediateRender:false},3.05+k*.03)});
- T.fromTo(b3T,{y:0,opacity:1},{y:'-34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(b3B,{y:0,opacity:1},{y:'34vh',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05)
-  .fromTo(w3,{x:0,opacity:1},{x:'-22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05).fromTo(r3,{x:0,opacity:1},{x:'22vw',opacity:0,duration:.3,ease:'power2.in',immediateRender:false},3.05);
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  const R=Math.random;
@@ -216,8 +208,6 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  {const SR=mul(5);for(let i=0;i<0;i++){const e=document.createElement('div');e.className='L';e.style.cssText=`left:${(SR()*100).toFixed(1)}vw;top:0;width:1px;height:${(18+SR()*26).toFixed(0)}vh;background:linear-gradient(transparent,rgba(217,191,143,.5),transparent);opacity:0`;LY.appendChild(e);
   const d=180+SR()*160;T.fromTo(e,{y:'120vh'},{y:`${-d}vh`,duration:3.3,ease:'none'},.3).to(e,{opacity:.55,duration:.4},.4).to(e,{opacity:0,duration:.4},3.3)}}
  // interactions
- document.querySelectorAll('.card').forEach(c=>{const ry=gsap.quickTo(c,'rotationY',{duration:.4}),rx=gsap.quickTo(c,'rotationX',{duration:.4});gsap.set(c,{transformPerspective:800});
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*14);rx(-((e.clientY-r.top)/r.height-.5)*14)});c.addEventListener('pointerleave',()=>{ry(0);rx(0)})});
  const mg=$('#mg'),mxq=gsap.quickTo(mg,'x',{duration:.4,ease:'power3'}),myq=gsap.quickTo(mg,'y',{duration:.4,ease:'power3'});
  mg.addEventListener('pointermove',e=>{const r=mg.getBoundingClientRect();mxq((e.clientX-r.left-r.width/2)*.35);myq((e.clientY-r.top-r.height/2)*.5)});mg.addEventListener('pointerleave',()=>{mxq(0);myq(0)});
  mg.addEventListener('click',()=>{bs=performance.now()});
@@ -240,7 +230,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
    <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
-   <div className="ui"><div className="about"></div><div className="cards"><div className="track"></div></div><div className="contact"></div></div>
+   <div id="projects"><div id="pjtrack" className="pj-track"></div><div className="pj-head"><span className="k">SELECTED WORK</span><h2>Projects</h2><svg className="ul" viewBox="0 0 400 20"><path pathLength="1" d="M2 12C80 2 160 20 260 8S380 6 398 11"/></svg><p id="pjcount"></p><p className="hint">Scroll to browse</p></div></div>
+   <div className="ui"><div className="about"></div><div className="contact"></div></div>
    <div id="sl"></div>
   </div>
   <div id="vig"></div><div id="grain"></div>
