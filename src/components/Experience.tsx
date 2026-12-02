@@ -223,7 +223,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
    c.style.opacity=op.toFixed(3);c.style.zIndex=Math.round(100-au*40);c.style.setProperty('--a',a.toFixed(3));c.classList.toggle('on',a>.7)});
   pjc.textContent=N?String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'):'';pjb.style.transform=`scaleY(${pr})`;pjl.forEach((e,i)=>{e.classList.toggle('lit',i<=li);e.classList.toggle('cur',i===li)})};
  const onRW=()=>{layout();render()};addEventListener('resize',onRW);layout();render();
- const W3=Math.max(1.5,(((N-1)*.85+.4))/1.75); // ~85vh of scroll per project
+ const W3=Math.max(1.5,(((N-1)*.85+.4))/(1.75*.8/.9)); // ~85vh of scroll per project
  const SW=[1,.5,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
@@ -248,17 +248,17 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.35,ease:'power2.out',immediateRender:false},.7)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.2},.7).from('.about .ab-a',{opacity:0,y:16,stagger:.008,duration:.15},.76).from('.about .sk li',{opacity:0,y:10,stagger:.008,duration:.12},.86)
  // scene 3
-  .to('.about',{y:-90,opacity:0,duration:.3},2)
+  .to('.about',{y:-90,opacity:0,duration:.12},2)
   .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .to([red,wild,scr],{opacity:0,duration:.35},2)
   .to({},{duration:0},2)
-  .to('#projects',{opacity:1,duration:.2},2.1)
+  .to('#projects',{opacity:1,duration:.1},2.02)
   // eye drops to the bottom, right eye is blacked out (mirror of page 2, where the left eye is covered by the text)
-  .to(eyes,{scale:1,x:0,y:'24vh',duration:.4,ease:'power2.inOut'},2.05).fromTo('#pcov',{opacity:0},{opacity:1,duration:.3,immediateRender:false},2.05).to('#pcov',{opacity:0,duration:.07},2.98)
+  .to(eyes,{scale:1,x:0,y:'24vh',duration:.12,ease:'power2.inOut'},2).fromTo('#pcov',{opacity:0},{opacity:1,duration:.12,immediateRender:false},2).to('#pcov',{opacity:0,duration:.07},2.98)
   // flowers: corners + sides
-  .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.15)
-  .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.2)
-  .fromTo(p3BL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.4,ease:'power2.out',immediateRender:false},2.25)
+  .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2)
+  .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.02)
+  .fromTo(p3BL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.04)
   .fromTo(p3TL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:-30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .fromTo(p3R,{xPercent:0,opacity:1},{xPercent:40,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .fromTo(p3BL,{xPercent:0,yPercent:0,opacity:1},{xPercent:-30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
@@ -266,8 +266,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{x:'1.5vw',y:'-2vh',duration:.9},2.1).to(fernL,{x:'-2vw',duration:.9},2.1).to(cB2,{x:'2vw',y:'1.5vw',duration:.9},2.1)
   .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
   .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
-  .from('.pj-v i',{opacity:0,y:-16,stagger:.03,duration:.15},2.15).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.2},2.3)
-  .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.9,ease:'none',onUpdate:render},2.1)
+  .from('.pj-v i',{opacity:0,y:-16,stagger:.008,duration:.08},2.04).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.08},2.06)
+  .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.8,ease:'none',onUpdate:render},2.12)
  // scene 4
   .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:'-24vh',duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
