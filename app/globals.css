@@ -101,3 +101,6 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #birds{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #birds .bd,#birds .bgrp{position:absolute;pointer-events:none}
 #birds .bd img{width:100%;height:auto;display:block;will-change:transform}
+
+/* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
+#petals{opacity:.5;filter:blur(1.4px)}
