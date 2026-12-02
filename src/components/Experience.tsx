@@ -82,7 +82,7 @@ function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
  for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
- for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t-PR.v*700*(.3+p.z))%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
+ for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
 // ---------- main ----------
 Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then(([a,b,sh,mm])=>{

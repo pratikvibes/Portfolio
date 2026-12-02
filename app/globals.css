@@ -68,3 +68,11 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 /* ---- scene 3: torn parchment boxes + flipped top bloom cluster ---- */
 .L.bx{mix-blend-mode:normal;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
 .L.flip img{transform:scaleY(-1)}
+/* ---- petals: bottom-most layer, behind the eyes; constant drift (no scroll speed-up) ---- */
+#petals{z-index:-1;mix-blend-mode:normal}
+#eyes{mix-blend-mode:normal}
+/* ---- hero text: plain, simple sans-serif ---- */
+.hero .nm,.hero .rl{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase}
+.hero .nm{font-size:clamp(1.4rem,3.4vw,4.2rem);letter-spacing:.32em}
+.hero .rl{font-size:clamp(1.5rem,3.8vw,4.8rem);letter-spacing:.14em}
+@media (max-width:760px){.hero .nm{font-size:6vw}.hero .rl{font-size:6.5vw}}
