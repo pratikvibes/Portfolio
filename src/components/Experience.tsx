@@ -52,8 +52,8 @@ function load(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.
 function initGL(a,m,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAlpha:true});
  const pg=gl.createProgram(),sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(pg,x)};
  sh(gl.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0,1);}');
- sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D o,m,c;uniform float p,bl,dm,vig,ed;uniform vec2 px;
- vec3 S(vec2 v){vec3 a=texture2D(o,v).rgb,b=texture2D(m,v).rgb,d=texture2D(c,v).rgb;return p<1.?mix(a,b,p):mix(b,d,p-1.);}
+ sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D o,m,c;uniform float p,bl,dm,vig,ed;uniform vec2 px;uniform vec4 am,ac;
+ vec3 S(vec2 v){vec3 a=texture2D(o,v).rgb,b=texture2D(m,(v-.5)*am.xy+.5+am.zw).rgb,d=texture2D(c,(v-.5)*ac.xy+.5+ac.zw).rgb;return p<1.?mix(a,b,p):mix(b,d,p-1.);}
  void main(){vec3 col=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)col+=S(u+vec2(float(i),float(j))*px*bl);col/=9.;
  float f=smoothstep(0.,ed,u.y)*smoothstep(1.,1.-ed,u.y);
  col*=dm*(1.-vig*smoothstep(.2,.75,length((u-.5)*vec2(1.,1.7))));gl_FragColor=vec4(col*f,f);}`);
@@ -64,7 +64,9 @@ function initGL(a,m,b){const c=$('#ec');gl=c.getContext('webgl',{premultipliedAl
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v))});
  const U=n=>gl.getUniformLocation(pg,n);gl.uniform1i(U('o'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('c'),2);
- uP=U('p');uBL=U('bl');uDM=U('dm');uVG=U('vig');uED=U('ed');gl.uniform2f(U('px'),1/1920,1/578)}
+ uP=U('p');uBL=U('bl');uDM=U('dm');uVG=U('vig');uED=U('ed');gl.uniform2f(U('px'),1/1920,1/578);
+ // the mid-blink and closed photos are not pixel-registered with the open one (mid sits ~34px left and ~5% smaller), which made the blink jump sideways: map them onto the open frame (sx,sy,tx,ty)
+ gl.uniform4f(U('am'),.9494,.9439,-33.8/1920,-1.8/578);gl.uniform4f(U('ac'),.9751,.9833,-3/1920,8/578)}
 const ease=t=>t*t*(3-2*t); // smoothstep: lids accelerate and settle instead of moving at constant speed
 function blinkB(now){const d=now-bs,c=EYES.closeMs,h=EYES.holdMs,o=EYES.openMs;return d<0?0:d<c?2*ease(d/c):d<c+h?2:d<c+h+o?2-2*ease((d-c-h)/o):0} // 0 open, 1 mid-blink, 2 closed
 // ---------- petals + dust (pooled 2D sprites, seeded layout) ----------
