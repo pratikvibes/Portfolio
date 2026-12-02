@@ -261,11 +261,11 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
   <div id="stage">
    <canvas id="petals"></canvas>
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
-   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas><div id="birds"></div>
+   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
    <div className="ui"><div className="about"></div><div className="cards"><div className="track"></div></div><div className="contact"></div></div>
    <div id="sl"></div>
   </div>
-  <div id="vig"></div><div id="grain"></div>
+  <div id="vig"></div><div id="grain"></div><div id="birds"></div>
  </>)
 }
