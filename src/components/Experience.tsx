@@ -24,10 +24,10 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
-const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-15);top:calc(var(--u)*13.5);height:calc(var(--u)*25);z-index:7',6,'nb',L2),flBL=L('flBL','left:calc(var(--L) - var(--u)*5.7);bottom:calc(var(--u)*3);height:calc(var(--u)*14);z-index:7',10,'nb',L2),
+const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-14.4);top:calc(var(--u)*12);height:calc(var(--u)*27);z-index:7',6,'nb',L2),
  leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(90.6vw - 19vh);top:calc(21.3vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
-gsap.set(mum,{rotation:-135});
+gsap.set(mum,{rotation:-135});gsap.set(fernL,{scaleX:-1});
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
 function HL(k,cls,d){const e=document.createElement('div');e.className='L hl '+cls;e.innerHTML=`<div class="in"><img class="px" data-d="${d}" src="${IMG[k]}" alt=""></div>`;LY.appendChild(e);return e}
 const hLeaf=HL('heroLeaf','hl-leaf',12),hFern=HL('heroFern','hl-fern',16),hIn=[hLeaf.querySelector('.in'),hFern.querySelector('.in')];
@@ -43,7 +43,7 @@ const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 const A=C.about,SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p><h2 class="ln"><span>${C.headline}</span></h2>
 <div class="ab-role ab-a"><em>${C.role}</em><i></i>${SPK}</div><p class="ab-bio ab-a">${A.bio}</p><button class="ab-btn ab-a" type="button">${A.btn}${ARW}</button></div>
-<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onerror="this.remove()"/></div>${SPK}</div>
+<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onload="this.style.opacity=1" onerror="this.remove()"/></div><img class="ab-rose" src="/img/flower-bl.webp" alt="" draggable="false"/>${SPK}</div>
 <div class="ab-who"><p class="ab-k ab-a">${A.who.k}<i></i>${SPK}</p><h3 class="ab-a">${A.who.h}</h3><p class="ab-p ab-a">${A.who.p}</p>
 <div class="ab-st ab-a">${A.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
 <div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li><b style="color:${x[2]}${x[3]?';background:'+x[2]+';color:#0b0805':''}">${x[1]}</b>${x[0]}</li>`).join('')}</ul>
@@ -240,8 +240,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
   .to({},{duration:0},1)
-  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-6vw',y:'6vh',duration:1},1).to(eyes,{scale:1,y:'-18vh',duration:.4,ease:'power2.inOut'},1.05)
-  .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.5,ease:'power2.out'},1.2).fromTo(flBL,{opacity:0,xPercent:-30,yPercent:20},{opacity:1,xPercent:0,yPercent:0,duration:.5,ease:'power2.out'},1.25)
+  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1,y:'-18vh',duration:.4,ease:'power2.inOut'},1.05)
+  .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.5,ease:'power2.out'},1.2)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.2},1.25).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ab-a',{opacity:0,y:16,stagger:.03,duration:.18},1.4).from('.about .sk li',{opacity:0,y:10,stagger:.03,duration:.15},1.7)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
@@ -249,8 +249,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
   // leaves stay on screen for the whole Projects scene (gentle drift) and only leave with it
-  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{y:'4vh',duration:.9},2.1)
-  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(flBL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
+  .to(fernTL,{y:'-18vh',duration:.9},2.1).to(leaf,{y:'0vh',duration:.9},2.1).to(mum,{y:'1vh',duration:.9},2.1)
+  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
   .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
   .from('.pj-v i',{opacity:0,y:-16,stagger:.03,duration:.15},2.15).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.2},2.3)
   .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.9,ease:'none',onUpdate:render},2.1)
