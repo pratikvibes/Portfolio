@@ -25,7 +25,7 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
 const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('fernNew','left:calc(var(--u)*-14.4);top:calc(var(--u)*12);height:calc(var(--u)*27);z-index:7',6,'nb',L2),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(98vw - 19vh);top:calc(15vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('mum','left:calc(94vw - 19vh);top:calc(11vh - 19vh);height:38vh',9),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
 gsap.set(mum,{rotation:-135});gsap.set(fernL,{scaleX:-1});
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
