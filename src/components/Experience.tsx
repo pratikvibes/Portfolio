@@ -36,7 +36,8 @@ gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
  cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
  cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
-gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1}); // bottom corners = top ones flipped vertically
+gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
+const cB2=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
 const ln=t=>`<span class="ln"><span>${t}</span></span>`;
@@ -182,7 +183,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  $('.hero .nm').innerHTML=`<span class="msk">${chars(C.hero.name)}</span>`;$('.hero .rl').innerHTML=`<span class="msk">${chars(C.hero.role)}</span>`;
  const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // idle in/out sway of the scene-2 foliage (inner img, so it never fights the scroll timeline)
- if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBL.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.1,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBR.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(!RMo){gsap.to(fernL.querySelector('img'),{rotation:2.4,transformOrigin:'0% 50%',duration:4.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cL.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:4.8,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cR.querySelector('img'),{rotation:2,x:'.5vw',y:'.4vw',duration:5.3,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBL.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.1,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cBR.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(cB2.querySelector('img'),{rotation:2,x:'.5vw',y:'-.4vw',duration:5.4,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to(mum.querySelector('img'),{rotation:5,transformOrigin:'50% 50%',duration:5.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}
  // name flies in from the left window edge, role from the right; afterwards every letter floats up and down in a slow wave
  gsap.from('.hero .nm .ch',{x:'-70vw',opacity:0,stagger:.07,duration:1.5,ease:'power3.out',delay:.35});
  gsap.from('.hero .rl .ch',{x:'70vw',opacity:0,stagger:.05,duration:1.5,ease:'power3.out',delay:.8});
@@ -242,9 +243,11 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to({},{duration:0},1)
   .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1,y:'-24vh',duration:.4,ease:'power2.inOut'},1.05)
   .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.5,ease:'power2.out'},1.2)
+  .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},1.3)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.2},1.25).from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ab-a',{opacity:0,y:16,stagger:.03,duration:.18},1.4).from('.about .sk li',{opacity:0,y:10,stagger:.03,duration:.15},1.7)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
+  .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.35,ease:'power2.in',immediateRender:false},2)
   .to([red,wild,scr],{opacity:0,duration:.35},2)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.2},2.1)
