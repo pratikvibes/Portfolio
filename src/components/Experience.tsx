@@ -85,10 +85,8 @@ function initPetals(sheet){const w=sheet.width/3,h=sheet.height/4;
  const R=mul(11);for(let n=0;n<4000&&PCS.length<130;n++){const s=.45+R()*.8,z=R(),x=R()*1600,y=R()*1140-120,rad=s*20;
   if(PCS.some(q=>Math.hypot(q.x-x,q.y-y)<(q.r+rad)*.95))continue;
   PCS.push({x,y,r:rad,s,z,k:PCS.length%12,vy:16+z*38,f:.4+R()*.6,ph:R()*6.3,am:14+R()*30,r0:R()*6.3,vr:(R()-.5)*.9})}
- for(let i=0;i<10;i++){const top=i%2===0;BOK.push({x:R()*1600,y:top?20+R()*150:730+R()*150,r:110+R()*190,a:.17+R()*.15,v:6+R()*14,f:.1+R()*.15,ph:R()*6.3,f2:.08+R()*.1})}
  for(let i=0;i<36;i++)DUST.push({x:R()*1600,y:R()*900,v:4+R()*9,a:.2+R()*.5,s:.6+R()*1.4})}
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
- for(const o of BOK){const x=(o.x+Math.sin(t*o.f+o.ph)*90)*k,y=(o.y+Math.sin(t*o.f2+o.ph)*o.v*3)*ch/900,r=o.r*k,g=cx.createRadialGradient(x,y,0,x,y,r),al=o.a*(.55+.45*Math.sin(t*.45+o.ph));g.addColorStop(0,'rgba(236,206,150,'+al+')');g.addColorStop(.5,'rgba(217,170,110,'+al*.4+')');g.addColorStop(1,'rgba(217,160,100,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2)}
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
  for(const p of PCS){const sz=p.s*30*k*(.55+p.z*.6),y=((((p.y+120+p.vy*t*.6)%1140)+1140)%1140)-120,x=p.x+Math.sin(t*p.f+p.ph)*p.am+smx*p.z*30;
   cx.save();cx.globalAlpha=.8*(.35+p.z*.55);cx.translate(x*k,y*ch/900);cx.rotate(p.r0+t*p.vr);const s=SPR[p.k];cx.drawImage(s,-sz/2,-sz*s.height/s.width/2,sz,sz*s.height/s.width);cx.restore()}}
