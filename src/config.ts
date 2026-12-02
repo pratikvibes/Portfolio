@@ -4,9 +4,9 @@ export const BGC = {
   bgDim: 0.78,      // brightness multiplier while in background
   bgScale: 1.06,     // backdrop scale
   bgMode: 'strip' as 'strip' | 'cover', // 'cover' scales up until the strip fills the viewport height
-  contactBlur: 0,   // eyes blur on the Contact page (0 = sharp)
-  contactDim: 1,    // eyes brightness on the Contact page (1 = full)
-  contactVig: 0,    // shader vignette on the Contact page
+  contactBlur: 2.4, // eyes blur on the Contact page (same as bgBlur; 0 = sharp)
+  contactDim: 0.78, // eyes brightness on the Contact page (same as bgDim; 1 = full)
+  contactVig: 0.45, // shader vignette on the Contact page (same as pages 2-3; 0 = none)
 }
 export const FALL = {
   enabled: false,         // falling figure OFF for now; set true to bring it back

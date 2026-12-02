@@ -105,14 +105,22 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 /* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
 #petals{opacity:1;filter:none}
 
-/* ---- loader: shown on first open until images + font are ready ---- */
-#loader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;color:var(--tan)}
+/* ---- loader: bird (flap + bob + feathers) over drifting petals; shown until every asset is fetched and decoded ---- */
+#loader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;color:var(--tan);overflow:hidden}
 #loader .ld-glow{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;background:radial-gradient(closest-side,rgba(217,191,143,.16),rgba(217,160,100,.05) 60%,transparent);animation:ldg 3.2s ease-in-out infinite}
-#ldbird{position:relative;width:min(30vw,210px);min-width:120px;margin-bottom:2.6rem;height:auto;display:block;opacity:.92;transform:rotate(30deg);animation:ldfly 3.6s ease-in-out infinite}
+#ldpetals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ldfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ld-feather{position:absolute;width:8px;height:22px;border-radius:100% 0 100% 0;background:linear-gradient(160deg,rgba(239,227,200,.85),rgba(217,191,143,.12));pointer-events:none}
+.ld-ring{position:absolute;border:1px solid rgba(217,191,143,.5);border-radius:50%;pointer-events:none}
+#ldwrap{position:relative;margin-bottom:2.6rem;will-change:transform,opacity}
+#ldbird{display:block;width:min(30vw,210px);min-width:120px;animation:ldbob 2.2s ease-in-out infinite}
+.ld-flap{display:block;animation:ldflap .32s ease-in-out infinite alternate}
+#ldbird img{display:block;width:100%;height:auto;opacity:.95}
 .ld-name{position:relative;font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.5em;text-indent:.5em;font-size:clamp(.8rem,1.5vw,1.1rem);opacity:.85}
 .ld-track{position:relative;width:min(46vw,240px);height:1px;background:rgba(217,191,143,.22);overflow:hidden}
 .ld-track i{display:block;height:100%;background:var(--tan);transform:scaleX(0);transform-origin:0 50%}
 #ldpct{position:relative;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;opacity:.7}
-@keyframes ldfly{0%,100%{transform:translateY(0) rotate(30deg) scaleY(1)}25%{transform:translateY(-12px) rotate(26deg) scaleY(.9)}50%{transform:translateY(-4px) rotate(31deg) scaleY(1)}75%{transform:translateY(-14px) rotate(27deg) scaleY(.92)}}
+@keyframes ldflap{from{transform:rotate(45deg) scaleX(1) rotate(-45deg)}to{transform:rotate(45deg) scaleX(.55) rotate(-45deg) translateY(-2%)}}
+@keyframes ldbob{0%,100%{transform:translateY(0) rotate(30deg)}50%{transform:translateY(-12px) rotate(27deg)}}
 @keyframes ldg{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){#ldbird,#loader .ld-glow{animation:none}}
+@media (prefers-reduced-motion:reduce){#ldbird,.ld-flap,#loader .ld-glow{animation:none}#ldbird{transform:rotate(30deg)}}
