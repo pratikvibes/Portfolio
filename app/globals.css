@@ -4,6 +4,7 @@ html,body{background:var(--ink);color:var(--cream);font-family:var(--serif)}
 #scroll{height:700vh}
 #stage{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
 .L{position:absolute;pointer-events:none;mix-blend-mode:screen}.L.nb{mix-blend-mode:normal;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.L.nm{mix-blend-mode:normal}
 .L img{height:100%;width:auto;display:block}
 .L.w img{width:100%;height:auto}.L.c img{width:100%;height:100%;object-fit:cover}
 #petals{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}

@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',budA:'/img/bud-a.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
@@ -35,7 +35,7 @@ gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-le
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
  cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
- cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
+ cBL=L('budA','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2),cBR=L('budA','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L2); // bottom corners on Contact use a transparent-background copy (bud-a.webp) in normal blend so they sit solidly on top of the lake glitter // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
 const cB2=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1}); // page 2 bottom-right: same bloom cluster as the Contact page corners
 const p3TL=L('roseC','left:-1.5vw;top:-1vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('red','right:-5.5vw;top:calc(50vh - 9.5vw);width:19vw;z-index:5;opacity:0',6,'w',L2),p3BL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2);
