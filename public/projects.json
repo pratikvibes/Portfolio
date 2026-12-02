@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Notaforge",
+    "icon": "/img/projects/notaforge-icon.png",
+    "thumbnail": "/img/projects/notaforge-thumb.png",
+    "description": "Notes app for capturing, organising and forging ideas.",
+    "tags": [
+      "App",
+      "Productivity"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Nest",
+    "icon": "/img/projects/nest-icon.png",
+    "thumbnail": "/img/projects/nest-thumb.png",
+    "description": "Photo app with a fresh set of new features.",
+    "tags": [
+      "App",
+      "Photos"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Nico",
+    "icon": "/img/projects/nico-icon.png",
+    "thumbnail": "/img/projects/nico-thumb.png",
+    "description": "Nest chat reborn: new name, new features and a new logo.",
+    "tags": [
+      "App",
+      "Chat",
+      "Branding"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Inkore",
+    "icon": "/img/projects/inkore-icon.png",
+    "thumbnail": "/img/projects/inkore-thumb.png",
+    "description": "New features, a new logo and a redesigned UI/UX.",
+    "tags": [
+      "Web",
+      "UI/UX",
+      "Branding"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Video Editor Portfolio",
+    "icon": "/img/projects/video-editor-portfolio-icon.png",
+    "thumbnail": "/img/projects/video-editor-portfolio-thumb.png",
+    "description": "Portfolio site showcasing a video editor's work.",
+    "tags": [
+      "Web",
+      "Portfolio"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Flappy Bird Game",
+    "icon": "/img/projects/flappy-bird-game-icon.png",
+    "thumbnail": "/img/projects/flappy-bird-game-thumb.png",
+    "description": "A playable Flappy Bird take with smooth animation.",
+    "tags": [
+      "Game",
+      "JavaScript"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Devtri Seczone Private Limited",
+    "icon": "/img/projects/devtri-seczone-private-limited-icon.png",
+    "thumbnail": "/img/projects/devtri-seczone-private-limited-thumb.png",
+    "description": "Company website for a security-focused business.",
+    "tags": [
+      "Web",
+      "Company"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Ceyx",
+    "icon": "/img/projects/ceyx-icon.png",
+    "thumbnail": "/img/projects/ceyx-thumb.png",
+    "description": "A refreshed interface with a new UI/UX.",
+    "tags": [
+      "Web",
+      "UI/UX"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "SweetTooth",
+    "icon": "/img/projects/sweettooth-icon.png",
+    "thumbnail": "/img/projects/sweettooth-thumb.png",
+    "description": "A sweet, playful brand and storefront.",
+    "tags": [
+      "Web",
+      "Brand"
+    ],
+    "visit": "",
+    "github": ""
+  },
+  {
+    "name": "Window active",
+    "icon": "/img/projects/window-active-icon.png",
+    "thumbnail": "/img/projects/window-active-thumb.png",
+    "description": "Window management utility with a new UI/UX.",
+    "tags": [
+      "App",
+      "UI/UX"
+    ],
+    "visit": "",
+    "github": ""
+  }
+]
