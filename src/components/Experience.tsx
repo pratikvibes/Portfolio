@@ -11,7 +11,7 @@ export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
 
-const IMG={eyeO:'/img/eyeO.jpg',eyeM:'/img/eyeM.jpg',eyeC:'/img/eyeC.jpg',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',splash:'/img/splash.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg'};
+const IMG={eyeO:'/img/eyeO.jpg?v=2',eyeM:'/img/eyeM.jpg?v=2',eyeC:'/img/eyeC.jpg?v=2',fern:'/img/fern.jpg',fern2:'/img/fern2.png',leaf:'/img/leaf.jpg',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',splash:'/img/splash.jpg',sheet:'/img/sheet.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg'};
 const $=s=>document.querySelector(s),C=CONTENT;
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
