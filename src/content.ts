@@ -1,6 +1,6 @@
 // Edit all [PLACEHOLDER] copy here.
 export const CONTENT={
- initials:'YN',role:'[ROLE] — [CITY]',headline:'[Your Name]',
+ initials:'YN',hero:{name:'PRATIK',role:'DEVELOPER'},role:'[ROLE] — [CITY]',headline:'[Your Name]',
  bio:['[Bio line one: what you make and for whom.]','[Bio line two: what drives the work.]'],
  skills:['[Skill A]','[Skill B]','[Skill C]','[Skill D]'],
  projects:[

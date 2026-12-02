@@ -8,7 +8,7 @@ html,body{background:var(--ink);color:var(--cream);font-family:var(--serif)}
 .L.w img{width:100%;height:auto}.L.c img{width:100%;height:100%;object-fit:cover}
 #petals{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-#eyes{position:absolute;left:50%;top:50%;width:100vw;aspect-ratio:1400/327;z-index:0;mix-blend-mode:screen;will-change:filter,transform}
+#eyes{position:absolute;left:50%;top:50%;width:100vw;aspect-ratio:1920/578;z-index:0;mix-blend-mode:screen;will-change:filter,transform}
 #tilt{position:relative;width:100%;height:100%}#ec{width:100%;height:100%;display:block}
 .frame{position:absolute;inset:-16px;border:1px solid var(--tan);outline:1px solid rgba(217,191,143,.35);outline-offset:6px;opacity:0}
 .ui{position:absolute;inset:0;pointer-events:none;z-index:5}
@@ -53,3 +53,14 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #dbg{position:fixed;left:8px;top:8px;z-index:99;font:11px/1.35 ui-monospace,monospace;color:#d9bf8f;background:rgba(0,0,0,.7);padding:8px;pointer-events:auto;white-space:pre}
 
 .ui{display:none}.ui-on .ui{display:block}#sl{display:none}
+/* ---- landing hero: name top-left, role bottom-right, leaves overlapping the eye strip ---- */
+.hero{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero .nm,.hero .rl{position:absolute;font-family:var(--serif);font-weight:600;color:var(--tan);line-height:1;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.hero .nm{left:6vw;top:calc(16vh - .5em);font-size:clamp(2.2rem,6.2vw,8rem);letter-spacing:.42em}
+.hero .rl{right:7.5vw;bottom:calc(15vh - .5em);font-size:clamp(2.4rem,6.8vw,8.6rem);letter-spacing:.03em}
+.hero .msk{display:block;overflow:hidden;padding:.08em .1em .14em}
+.hero .ch{display:inline-block;will-change:transform}
+.L.hl{mix-blend-mode:normal}.hl .in{display:block;height:100%}
+.hl-leaf{right:-1vw;top:6vh;height:42vh}
+.hl-fern{left:-2vw;bottom:-4vh;height:50vh}
+@media (max-width:760px){.hero .nm{font-size:9vw;top:calc(28vh - .5em)}.hero .rl{font-size:10vw;bottom:calc(28vh - .5em);right:5vw}.hl-leaf{height:24vh;top:16vh}.hl-fern{height:28vh;bottom:12vh}}
