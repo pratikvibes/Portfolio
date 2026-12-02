@@ -118,7 +118,7 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   .to('#sl',{opacity:0,duration:.12},0).to(eyes,{scale:()=>BGC.bgMode==='cover'?Math.max(BGC.bgScale,Hh()/eyes.offsetHeight):BGC.bgScale,duration:.6,ease:'power1.inOut'},0).to(BG,{blur:BGC.bgBlur,dim:BGC.bgDim,vig:.45,edge:.03,duration:.6},0)
   .from(fernTL,{xPercent:-60,yPercent:-40,opacity:0,duration:.8,ease:'power2.out'},.05).from(fernBR,{xPercent:70,yPercent:50,opacity:0,duration:.9,ease:'power2.out'},.1)
   .from(fernL,{xPercent:-80,opacity:0,duration:.7,ease:'power2.out'},.2).from(leaf,{xPercent:60,duration:.7,ease:'power2.out'},.25)
-  .from(mum,{scale:0,rotation:-50,opacity:0,transformOrigin:'50% 50%',duration:.7,ease:'back.out(1.4)'},.3).from(red,{scale:0,rotation:40,opacity:0,transformOrigin:'50% 70%',duration:.5,ease:'back.out(1.4)'},.55)
+  .from(mum,{xPercent:70,yPercent:-70,scale:.6,rotation:-50,opacity:0,transformOrigin:'50% 50%',duration:.8,ease:'power2.out'},.3).from(red,{scale:0,rotation:40,opacity:0,transformOrigin:'50% 70%',duration:.5,ease:'back.out(1.4)'},.55)
   .from(wild,{scale:0,opacity:0,transformOrigin:'50% 100%',duration:.4},.65)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
@@ -127,8 +127,8 @@ Promise.all([load(IMG.eyeO),load(IMG.eyeC),load(IMG.sheet),load(IMG.eyeM)]).then
   .from('.about .ln>span',{yPercent:115,stagger:.05,duration:.22},1.3).from('.about .ul path',{strokeDasharray:1,strokeDashoffset:1,duration:.3},1.6).from('.about .tags li',{opacity:0,y:10,stagger:.04,duration:.15},1.7).from('.seal',{scale:0,rotation:-90,duration:.25},1.8)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.3},2)
-  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},2).to(fernL,{xPercent:-120,duration:.5},2).to(fernBR,{xPercent:120,yPercent:90,duration:.5},2).to(leaf,{xPercent:120,duration:.5},2)
-  .to([mum,red,wild,scr],{opacity:0,duration:.35},2)
+  .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},2).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},2).to(fernBR,{xPercent:120,yPercent:90,duration:.5},2).to(leaf,{xPercent:120,duration:.5},2)
+  .to([red,wild,scr],{opacity:0,duration:.35},2).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},2)
   .to({},{duration:0},2)
   .to(bigMum,{opacity:.16,duration:.3},2.2).to('.cards',{opacity:1,duration:.2},2.1)
   .fromTo(tr,{x:()=>W()*1.02,yPercent:-50},{x:()=>-(tr.scrollWidth-W()*.88),yPercent:-50,duration:.85},2.1)

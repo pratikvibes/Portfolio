@@ -72,16 +72,16 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #petals{z-index:0;mix-blend-mode:normal}
 #eyes{mix-blend-mode:normal}
 /* ---- hero text: plain, simple sans-serif ---- */
-.hero .nm,.hero .rl{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase}
+.hero .nm,.hero .rl{font-family:'Cinzel','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase}
 .hero .nm{font-size:clamp(1.4rem,3.4vw,4.2rem);letter-spacing:.32em}
 .hero .rl{font-size:clamp(1.5rem,3.8vw,4.8rem);letter-spacing:.14em}
 @media (max-width:760px){.hero .nm{font-size:6vw}.hero .rl{font-size:6.5vw}}
 
 /* ---- landing layout matched to the mockup (1920x1080 reference, anchored to the screen centre so it stays aligned with the eye strip) ---- */
 @media (min-width:761px){
-.hero .nm,.hero .rl{font-weight:700}
-.hero .nm{left:6vw;top:calc(50vh - 22.2vw);font-size:6.2vw;letter-spacing:.34em}
-.hero .rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:6.2vw;letter-spacing:.02em}
+.hero .nm,.hero .rl{font-weight:600}
+.hero .nm{left:6vw;top:calc(50vh - 22.2vw);font-size:5.4vw;letter-spacing:.3em}
+.hero .rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:5.2vw;letter-spacing:.08em}
 .hl img{width:100%;height:auto}.hl .in{height:auto}
 .hl-leaf{right:0;top:calc(50vh - 24.2vw);width:32.3vw;height:auto}
 .hl-fern{left:0;bottom:-.3vw;top:auto;width:21vw;height:auto}
