@@ -32,7 +32,7 @@ gsap.set(hFern.querySelector('img'),{scaleY:-1}); // fern2 hangs from the top-le
 gsap.set(hIn,{opacity:0});gsap.set(hIn[0],{transformOrigin:'100% 0%'});gsap.set(hIn[1],{transformOrigin:'0% 100%'});
 const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),bloom=L('bloom','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w',L2),
  cL=L('bud','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),cR=L('bud','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w',L2),
- cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
+ cBL=L('bud','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2),cBR=L('bud','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:5;opacity:0',0,'w',L2); // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1}); // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,fernBR,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
@@ -88,6 +88,27 @@ function initPetals(){const R=mul(11);for(let i=0;i<36;i++)DUST.push({x:R()*1600
 function paint(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);cx.globalCompositeOperation='lighter';const k=cw/1600;
  for(const d of DUST){cx.globalAlpha=d.a*(.6+.4*Math.sin(t+d.x));cx.fillStyle='#d9bf8f';const x=((d.x+t*d.v*.3)%1600)*k,y=((d.y-t*d.v)%900+900)%900*ch/900;cx.fillRect(x,y,d.s,d.s)}
 }
+// ---------- night water (Contact scene): moonlit shimmer, ripples, floating red petals ----------
+const wc=$('#water'),wx=wc.getContext('2d'),GL=[],RP=[],PT=[],WRM=matchMedia('(prefers-reduced-motion: reduce)').matches;let ww=1,wh=1,wd=1,nextRP=0;
+function wsz(){wd=Math.min(devicePixelRatio||1,1.5);ww=Math.round((wc.clientWidth||innerWidth)*wd);wh=Math.round((wc.clientHeight||innerHeight*.17)*wd);wc.width=ww;wc.height=wh}
+{const R=mul(23);for(let i=0;i<150;i++)GL.push({x:R(),r:R(),ph:R()*6.28,sp:.6+R()*1.6,dr:(R()-.5)*.012,l:.5+R()});
+ [[.17,.62,1],[.92,.78,.85],[.55,.9,.7]].forEach((q,i)=>PT.push({x:q[0],y:q[1],s:q[2],ph:R()*6.28,v:[.004,-.003,.0025][i],a:R()*6.28}))}
+wsz();addEventListener('resize',wsz);
+function waterPaint(t){const W=ww,H=wh,k=wd;wx.setTransform(1,0,0,1,0,0);wx.clearRect(0,0,W,H);wx.globalCompositeOperation='lighter';
+ for(const g of GL){const x=(((g.x+g.dr*t)%1)+1)%1*W,y=H*(.1+.88*Math.pow(g.r,1.25));
+  const m=.3+.7*Math.exp(-Math.pow((x/W-.5)/.24,2)),tw=Math.pow(Math.max(0,Math.sin(t*g.sp+g.ph)),3),len=(5+46*g.r)*g.l*k;
+  wx.globalAlpha=Math.min(1,(.12+.8*tw)*(.25+.75*g.r)*m);wx.fillStyle=tw>.55?'#fff1d2':'#d9bf8f';wx.fillRect(x-len/2,y,len,Math.max(1,(.6+1.6*g.r)*k))}
+ if(t>=nextRP){nextRP=t+1.1+Math.random()*1.8;if(RP.length<6)RP.push({x:.08+Math.random()*.84,y:.35+Math.random()*.55,t0:t})}
+ for(let i=RP.length-1;i>=0;i--){const p=RP[i],u=(t-p.t0)/4.2;if(u>=1||u<0){RP.splice(i,1);continue}
+  const rx=(10+110*u)*k*(.5+p.y),ry=rx*.2;wx.globalAlpha=(1-u)*(1-u)*.5;wx.strokeStyle='#e8d3a8';wx.lineWidth=k;wx.beginPath();wx.ellipse(p.x*W,p.y*H,rx,ry,0,0,6.283);wx.stroke();
+  if(u>.12){wx.globalAlpha*=.5;wx.beginPath();wx.ellipse(p.x*W,p.y*H,rx*.62,ry*.62,0,0,6.283);wx.stroke()}}
+ wx.globalCompositeOperation='source-over';
+ for(const p of PT){const px=(((p.x+p.v*t*.5)%1)+1)%1*W,py=(p.y+.02*Math.sin(t*.7+p.ph))*H,sc=p.s*k*(.8+.4*p.y);
+  wx.globalAlpha=.18;wx.fillStyle='#b9352e';wx.beginPath();wx.ellipse(px,py+9*k*p.s,12*sc,2.2*sc,0,0,6.283);wx.fill();
+  wx.save();wx.translate(px,py);wx.rotate(p.a+.15*Math.sin(t*.5+p.ph));wx.scale(1,.42);
+  wx.globalAlpha=.92;wx.fillStyle='#8c2227';wx.beginPath();wx.moveTo(-14*sc,0);wx.bezierCurveTo(-8*sc,-13*sc,10*sc,-12*sc,16*sc,0);wx.bezierCurveTo(10*sc,11*sc,-8*sc,12*sc,-14*sc,0);wx.fill();
+  wx.globalAlpha=.55;wx.fillStyle='#d23a32';wx.beginPath();wx.ellipse(-3*sc,-2*sc,8*sc,3.5*sc,0,0,6.283);wx.fill();wx.restore()}
+ wx.globalAlpha=1}
 // ---------- main ----------
 // ---------- loader: covers the page until the key images + font are ready, then fades out and the intro starts ----------
 const stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;
@@ -190,7 +211,8 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to(H,{v:0,duration:.5},3.5)
   .from('.contact .ln>span',{yPercent:115,stagger:.05,duration:.25},3.6).from('.contact .ct-a',{opacity:0,y:16,stagger:.018,duration:.15},3.6).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:-30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25)
   .fromTo(cBL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.3)
-  .fromTo(cBR,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.35);
+  .fromTo(cBR,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.35)
+  .to('#water',{opacity:1,duration:.4,ease:'power1.out'},3.4);
  // ambient blink + render loop (single ticker = single rAF)
  const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0);
  const R=Math.random;
@@ -198,7 +220,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const gap=()=>(EYES.gapMin+R()*(EYES.gapMax-EYES.gapMin))*1000,bd=EYES.closeMs+EYES.holdMs+EYES.openMs;if(now>=nextB&&H.v<.02){bs=now;if(dbl){dbl=false;nextB=now+bd+gap()}else if(R()<EYES.doubleChance){dbl=true;nextB=now+bd+120}else nextB=now+bd+gap()}
   const p=Math.max(blinkB(now),H.v*2);const key=p+'|'+BG.blur+'|'+BG.dim+'|'+BG.vig+'|'+BG.edge;if(gl&&key!==lastP){lastP=key;gl.uniform1f(uP,p);gl.uniform1f(uBL,BG.blur*1920/(eyes.offsetWidth*gsap.getProperty(eyes,'scale')));gl.uniform1f(uDM,BG.dim);gl.uniform1f(uVG,BG.vig);gl.uniform1f(uED,BG.edge);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-  paint(time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{removeEventListener('resize',onRW);gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
+  paint(time);if(TT>3.15)waterPaint(WRM?6:time);figDraw(time)};gsap.ticker.add(tick);cleanup=()=>{removeEventListener('resize',onRW);removeEventListener('resize',wsz);gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(k=>k.kill());gsap.killTweensOf('*')};
  // ---------- falling figure (WebGL planes, scroll-driven) ----------
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fgc=$('#fig'),fg=fgc.getContext('webgl',{premultipliedAlpha:true,alpha:true});
  let fp,FT=[],FI=[],WP=[],fU={},fX=0,fY=0,fVis=0,lastT=0,tri=0,DBG=null;const TR=Array.from({length:200},()=>({l:0,x:0,y:0,vx:0,vy:0}));
@@ -263,7 +285,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   <div id="stage">
    <canvas id="petals"></canvas>
    <div id="eyes"><div id="tilt"><canvas id="ec" width={1920} height={578}></canvas><div className="frame"></div></div></div>
-   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas>
+   <div id="layers"></div><div id="fade"></div><div id="layers2"></div><canvas id="fig"></canvas><canvas id="water"></canvas>
    <div className="hero"><div className="nm"></div><div className="rl"></div></div>
    <div id="projects"><svg id="pjpath" aria-hidden="true"></svg><div id="pjtrack" className="pj-track"></div><div className="pj-vk"><span className="k">SELECTED WORK</span><div className="pj-v" id="pjv">{'PROJECTS'.split('').map((c,i)=><i key={i}>{c}</i>)}</div><p id="pjcount"></p><span className="pj-line"><b id="pjbar"></b></span></div></div>
    <div className="ui"><div className="about"></div><div className="contact"></div></div>

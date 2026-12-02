@@ -154,6 +154,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
  .pj .ds{font-size:1rem}.pj-bd{padding:0 .9rem .9rem}
 }
 /* ---- contact scene ---- */
+#water{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(110px,17vh,200px);z-index:4;pointer-events:none;opacity:0;background:linear-gradient(transparent,rgba(6,4,6,.55) 45%,rgba(3,2,4,.9));-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}
 .contact{position:absolute;inset:0;padding:7vh 5vw 9vh;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--cream)}
 .contact{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 [data-s="4"] .contact{opacity:1;visibility:visible;transition:opacity .2s}
@@ -164,7 +165,7 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 .ct-orn{display:flex;align-items:center;gap:1rem;color:var(--tan)}.ct-orn i{display:block;width:clamp(60px,9vw,150px);height:1px;background:linear-gradient(90deg,transparent,rgba(217,191,143,.6))}.ct-orn i:last-child{transform:scaleX(-1)}
 .ct-orn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.1}
 .ct-k{font:.8rem var(--serif);font-weight:600;letter-spacing:.5em;color:var(--tan);margin:.7rem 0 0;text-shadow:0 2px 12px #000;display:flex;gap:.9rem;align-items:center}.ct-k:before,.ct-k:after{content:"";width:22px;height:1px;background:var(--tan);opacity:.6}
-.contact h2{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.42em;text-indent:.42em;font-size:clamp(2.1rem,min(4.6vw,9vh),5rem);line-height:1.05;margin:.1rem 0 .3rem;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
+.contact h2{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.2em;word-spacing:-.22em;text-indent:.2em;font-size:clamp(2.1rem,min(4.6vw,9vh),5rem);line-height:1.05;margin:.1rem 0 .3rem;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
 .contact h2 .ln:first-child>span{background:linear-gradient(#efe3c8,#b79f7f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact h2 .ln{display:inline-block;padding:0 .04em .12em}
 .contact h2 em{display:inline-block;font-style:normal;background:linear-gradient(#d23a32,#8c1f1b);-webkit-background-clip:text;background-clip:text;color:transparent}
