@@ -9,7 +9,7 @@ import {BGC,FALL,UI,EYES} from '../config'
 export default function Experience(){
  useEffect(()=>{
   let tick,cleanup;
-const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',fernNew:'/img/fern-left.webp',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',mum:'/img/mum.jpg',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',box:'/img/box.webp',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',budA:'/img/bud-a.webp',mumA:'/img/mum-a.webp',redA:'/img/red-a.webp',brn:'/img/leaf-branch.webp',frn:'/img/fern-frond.webp',lfL:'/img/leaf-large.webp',bush:'/img/bush-corner.webp'};
+const IMG={eyeO:'/img/eyeO.jpg?v=3',eyeM:'/img/eyeM.jpg?v=3',eyeC:'/img/eyeC.jpg?v=3',flBL:'/img/flower-bl.webp',fern2:'/img/fern2.png',leaf:'/img/hero-leaf.webp',red:'/img/red.jpg',wild:'/img/wild.jpg',bud:'/img/bud.jpg',bloom:'/img/bloom.jpg',scratch:'/img/scratch.jpg',parch:'/img/parch.jpg',heroLeaf:'/img/hero-leaf.webp',heroFern:'/img/fern2.png',bird:'/img/bird.webp',parch:'/img/parch.jpg',ism:'/img/ismain.png',roseC:'/img/rose-corner.webp',redA:'/img/red-a.webp',brn:'/img/leaf-branch.webp',frn:'/img/fern-frond.webp',lfL:'/img/leaf-large.webp',bush:'/img/bush-corner.webp'};
 const $=s=>document.querySelector(s),C=CONTENT;
 // remember the scroll position (this tab only) so a refresh comes back to the same page
 try{history.scrollRestoration='manual'}catch(e){}
