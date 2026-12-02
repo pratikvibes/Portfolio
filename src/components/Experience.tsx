@@ -16,28 +16,8 @@ try{history.scrollRestoration='manual'}catch(e){}
 const toTop=()=>scrollTo(0,0);toTop();addEventListener('pagehide',toTop);addEventListener('beforeunload',toTop);
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// ---------- loader fx (starts instantly): flapping bird, drifting feathers, petals cut from the sheet ----------
-const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct'),LFX=$('#ldfx'),LC=$('#ldpetals'),LRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sheetP=load(IMG.sheet);let ldAlive=1,ldRaf=0,ldHid=0;
-const ldFeather=(x,y)=>{if(!LFX)return;const f=document.createElement('span');f.className='ld-feather';f.style.cssText=`left:${x}px;top:${y}px`;LFX.appendChild(f);
- const dx=(Math.random()-.5)*90,dy=60+Math.random()*90,r0=Math.random()*360;
- f.animate([{transform:`translate(-50%,-50%) rotate(${r0}deg) scale(${.7+Math.random()*.6})`,opacity:.75},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${r0+(Math.random()-.5)*220}deg) scale(.8)`,opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>f.remove()};
-const ldRing=(x,y,size)=>{if(!LFX)return;const r=document.createElement('span');r.className='ld-ring';r.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px`;LFX.appendChild(r);
- r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:.55},{transform:'translate(-50%,-50%) scale(2.4)',opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>r.remove()};
-const ldPos=()=>{const b=$('#ldbird');if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width}};
-const ldFt=LRM?0:setInterval(()=>{const q=ldPos();if(q&&!document.hidden)ldFeather(q.x+(Math.random()-.5)*q.w*.4,q.y+q.w*.1)},460);
-const ldBurst=()=>{const q=ldPos();if(!q||LRM)return;ldRing(q.x,q.y,q.w*1.4);for(let k=0;k<8;k++)setTimeout(()=>ldFeather(q.x,q.y),k*60)};
-const ldFit=()=>{if(!LC)return;const d=Math.min(devicePixelRatio||1,1.5);LC.width=innerWidth*d;LC.height=innerHeight*d;LC._d=d};ldFit();addEventListener('resize',ldFit);
-sheetP.then(sh=>{const lc=LC&&LC.getContext('2d');if(!sh||!lc||!ldAlive)return;
- const w=sh.width/3,h=sh.height/4,spr=[];
- for(let r=0;r<4;r++)for(let c=0;c<3;c++){const o=document.createElement('canvas');o.width=72;o.height=Math.round(72*h/w);o.getContext('2d').drawImage(sh,c*w,r*h,w,h,0,0,o.width,o.height);spr.push(o)}
- const R=mul(7),P=[];for(let i=0;i<34;i++)P.push({x:R(),y:R(),s:.5+R()*.9,z:R(),k:i%12,vy:.03+R()*.06,f:.4+R()*.7,ph:R()*6.3,am:.015+R()*.04,r0:R()*6.3,vr:(R()-.5)*1.2});
- let lt=performance.now(),T=0;
- const draw=(dt)=>{const d=LC._d,W=LC.width/d,H=LC.height/d,k=Math.min(1.2,W/900+.3);lc.setTransform(d,0,0,d,0,0);lc.clearRect(0,0,W,H);lc.globalCompositeOperation='lighter';
-  for(const p of P){if(!LRM){p.y+=p.vy*dt*(.5+p.z);if(p.y>1.06)p.y=-.06}
-   const sz=(20+p.s*26)*(.6+.5*p.z)*k,sp=spr[p.k];lc.save();lc.globalAlpha=.25+p.z*.5;lc.translate((p.x+Math.sin(T*p.f+p.ph)*p.am)*W,p.y*H);lc.rotate(p.r0+T*p.vr);lc.drawImage(sp,-sz/2,-sz*sp.height/sp.width/2,sz,sz*sp.height/sp.width);lc.restore()}};
- const loop=t=>{if(!ldAlive)return;ldRaf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;T+=dt;draw(dt)};
- if(LRM)draw(0);else ldRaf=requestAnimationFrame(loop)});
+// ---------- loader: bird (CSS flap + bob) + percentage only ----------
+const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct'),sheetP=load(IMG.sheet);let ldHid=0;
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2');LY.innerHTML='';L2.innerHTML='';
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
@@ -123,8 +103,7 @@ const warm=u=>load(u).then(im=>im&&im.decode?im.decode().catch(()=>{}):0); // fe
 const fontP=f=>Promise.race([document.fonts?document.fonts.load(f).catch(()=>{}):Promise.resolve(),new Promise(z=>setTimeout(z,4000))]);
 const imgsReady=Promise.all(stageImgs.map(im=>(im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r})).then(()=>im.decode?im.decode().catch(()=>{}):0)));
 const hideLoader=()=>{if(ldHid||!LD||!LD.isConnected)return;ldHid=1;gsap.killTweensOf(LV);if(LB)LB.style.transform='scaleX(1)';if(LP)LP.textContent='100%';document.body.classList.add('loaded');
- clearInterval(ldFt);ldBurst();const wr=$('#ldwrap');if(wr&&!LRM)wr.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate(34vw,-46vh) scale(1.35)',opacity:0}],{duration:1000,easing:'cubic-bezier(.55,0,.75,.35)',fill:'forwards'});
- gsap.to(LD,{opacity:0,duration:.8,ease:'power2.inOut',delay:LRM?.2:.55,onComplete:()=>{ldAlive=0;cancelAnimationFrame(ldRaf);removeEventListener('resize',ldFit);LD.remove()}})};
+ gsap.to(LD,{opacity:0,duration:.7,ease:'power2.inOut',delay:.15,onComplete:()=>LD.remove()})};
 setTimeout(hideLoader,25000); // safety net: a failed asset can never keep the loader up forever
 Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,sh,mm])=>{
  try{if(a&&b&&mm)initGL(a,mm,b)}catch(e){console.error('[eyes] WebGL init failed',e);gl=null}
@@ -271,11 +250,11 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(sheetP),trackP
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // eyes, petals and leaves have drawn at least once
  hideLoader();
 }).catch(e=>{console.error('[init]',e);hideLoader()});
-  return ()=>{removeEventListener('pagehide',toTop);removeEventListener('beforeunload',toTop);ldAlive=0;cancelAnimationFrame(ldRaf);clearInterval(ldFt);removeEventListener('resize',ldFit);cleanup&&cleanup()}
+  return ()=>{removeEventListener('pagehide',toTop);removeEventListener('beforeunload',toTop);cleanup&&cleanup()}
  },[])
  return (<>
-  <div id="loader"><div className="ld-glow"></div><canvas id="ldpetals"></canvas><div id="ldfx"></div>
-   <div id="ldwrap"><div id="ldbird"><div className="ld-flap"><img src="/img/bird.webp" alt="" draggable="false" decoding="sync" fetchPriority="high"/></div></div></div>
+  <div id="loader">
+   <div id="ldbird"><div className="ld-flap"><img src="/img/bird.webp" alt="" draggable="false" decoding="sync" fetchPriority="high"/></div></div>
    <div className="ld-name">{CONTENT.hero.name}</div>
    <div className="ld-track"><i id="ldbar"></i></div><div id="ldpct">0%</div></div>
   <div id="scroll"></div>
