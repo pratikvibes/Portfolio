@@ -2,6 +2,7 @@
 export const BGC = {
   bgBlur: 0,        // eyes backdrop blur (0 = sharp, no blur on any page)
   bgDim: 0.78,      // brightness multiplier while in background
+  bgEdge: 0.2,      // black fade at the top AND bottom edge of the eye strip on pages 2-3 (0 = hard edge, higher = longer fade; 0.15 = landing/contact)
   bgScale: 1.06,     // backdrop scale
   bgMode: 'strip' as 'strip' | 'cover', // 'cover' scales up until the strip fills the viewport height
   contactBlur: 0,   // eyes blur on the Contact page (0 = sharp, no blur)
