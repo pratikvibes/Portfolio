@@ -47,7 +47,7 @@ const ln=t=>`<span class="ln"><span>${t}</span></span>`;
 const A=C.about,STAR='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M12 1.5l2 8.5 8.5 2-8.5 2-2 8.5-2-8.5-8.5-2 8.5-2z"/></svg>',SPK='<svg class="ab-sp" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',ARW='<svg class="ab-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('.about').innerHTML=`<div class="ab-top"><p class="ab-lbl ab-a">${A.label}</p><h2 class="ln"><span>${C.headline}</span></h2>
 <div class="ab-role ab-a"><em>${C.role}</em><i></i>${SPK}</div><p class="ab-bio ab-a">${A.bio}</p></div>
-<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-frame"><span>${C.initials}</span><img src="/img/portrait.jpg" alt="" onload="this.style.opacity=1" onerror="this.remove()"/></div><img class="ab-rose" src="/img/flower-bl.webp" alt="" draggable="false"/>${SPK}</div>
+<div class="ab-bot"><div class="ab-pic ab-a"><div class="ab-moon" aria-hidden="true"><span class="mn-m"><u style="left:52%;top:20%;width:22%;height:22%"></u><u style="left:20%;top:48%;width:28%;height:28%"></u><u style="left:60%;top:62%;width:16%;height:16%"></u></span><span class="mn-lt"></span><span class="mn-lr"></span></div></div>
 <div class="ab-who"><p class="ab-k ab-a">${A.who.k}<i></i>${SPK}</p><h3 class="ab-a">${A.who.h}</h3><p class="ab-p ab-a">${A.who.p}</p>
 <div class="ab-st ab-a">${A.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
 <div class="ab-sk"><p class="ab-k ab-sh ab-a">${A.skillsTitle}<i></i>${SPK}</p><ul class="sk">${A.skills.map(x=>`<li>${STAR}<span>${x}</span></li>`).join('')}</ul>
@@ -207,6 +207,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  tr.innerHTML=PJ.map((p,i)=>`<article class="pj" data-i="${i}"><img class="pj-rose r${i%6}" src="/img/ivy-corner.webp" alt="" draggable="false"><div class="pj-fr"><div class="pj-th"><img src="${esc(p.thumbnail)}" alt="" decoding="async"><span class="pj-n">${String(i+1).padStart(2,'0')}</span></div>
   <div class="pj-bd"><div class="pj-top">${p.icon?`<img class="pj-ic" src="${esc(p.icon)}" alt="">`:`<span class="pj-ic pj-fb">${esc((p.name||'?')[0])}</span>`}<div><h3>${esc(p.name)}</h3>${p.tags&&p.tags.length?`<p class="tg">${esc([].concat(p.tags).join(' · '))}</p>`:''}</div></div>
   <div class="pj-more"><p class="ds">${esc(p.description)}</p><div class="pj-ac">${p.visit?`<a class="pj-b" href="${esc(p.visit)}" target="_blank" rel="noopener">Visit ${I_EXT}</a>`:`<a class="pj-b" href="#" onclick="return false" aria-disabled="true" title="Link coming soon">Visit ${I_EXT}</a>`}${p.github?`<a class="pj-b o" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ${I_GH}</a>`:''}</div></div></div></div></article>`).join('');
+
  // ---- wheel carousel: cards ride a curve from bottom-left up to top-left; the card at the apex is the big "main" one ----
  const cards=[...tr.children],N=cards.length,WH={o:0},pth=$('#pjpath'),pjc=$('#pjcount'),pjl=[...document.querySelectorAll('#pjv i')],pjb=$('#pjbar');
  let G={};

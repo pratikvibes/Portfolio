@@ -273,3 +273,11 @@ a.ct-card:hover{background:linear-gradient(135deg,var(--red),rgba(217,191,143,.3
 
 /* extra bottom-left branch on the About page: mobile only (shown in mobile.css) */
 .L.ab-bl{display:none}
+
+/* ---- About: glowing moon (static, soft glow, no lines or extra animation) ---- */
+.ab-moon{position:relative;width:100%;aspect-ratio:22.7/19}
+.mn-m{position:absolute;left:50%;top:54%;width:49.6cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 32%,#fffaf0 0,#f3e2bd 38%,#d9bf8f 72%,#a98a55 100%);box-shadow:0 0 30px 8px rgba(243,226,189,.24),0 0 80px 30px rgba(217,191,143,.12);overflow:hidden}
+.mn-m u{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(169,138,85,.38),rgba(169,138,85,.08) 70%,transparent)}
+/* short line from moon top-center going up, and from moon right-center going right (moon: 49.6cqw wide, centre 50% / 54%) */
+.mn-lt{position:absolute;left:50%;top:calc(.54*.837*100cqw - 24.8cqw - 53cqw);width:1px;height:50.5cqw;transform:translateX(-.5px);background:linear-gradient(0deg,#f3e2bd,rgba(217,191,143,.55) 70%,rgba(217,191,143,.25));box-shadow:0 0 8px rgba(243,226,189,.45)}
+.mn-lr{position:absolute;left:calc(50% + 27.3cqw);top:calc(.54*.837*100cqw);width:29.5cqw;height:1px;transform:translateY(-.5px);background:linear-gradient(90deg,#f3e2bd,rgba(217,191,143,.55) 70%,rgba(217,191,143,.25));box-shadow:0 0 8px rgba(243,226,189,.45)}
