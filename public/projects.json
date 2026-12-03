@@ -3,10 +3,11 @@
     "name": "Notaforge",
     "icon": "/img/projects/notaforge-icon.png",
     "thumbnail": "/img/projects/notaforge-thumb.png",
-    "description": "Notes app to capture and forge ideas.",
+    "description": "Public notes vault with Telegram file storage and realtime sync.",
     "tags": [
-      "App",
-      "Productivity"
+      "Web",
+      "React",
+      "Supabase"
     ],
     "visit": "https://notaforge.qzz.io/",
     "github": "https://github.com/pratikvibes/Notaforge"
@@ -15,9 +16,9 @@
     "name": "Nest",
     "icon": "/img/projects/nest-icon.png",
     "thumbnail": "/img/projects/nest-thumb.png",
-    "description": "Private photo app with new features.",
+    "description": "Private photo space with events, timeline and lobby.",
     "tags": [
-      "App",
+      "Web",
       "Photos"
     ],
     "visit": "https://nest-ox.vercel.app/",
@@ -27,11 +28,10 @@
     "name": "Nico",
     "icon": "/img/projects/nico-icon.png",
     "thumbnail": "/img/projects/nico-thumb.png",
-    "description": "Nest chat reborn with a new name and logo.",
+    "description": "Private messaging app.",
     "tags": [
-      "App",
-      "Chat",
-      "Branding"
+      "Web",
+      "Chat"
     ],
     "visit": "https://nicoo-chat.vercel.app/",
     "github": "https://github.com/pratikvibes/Nico"
@@ -40,11 +40,11 @@
     "name": "Inkore",
     "icon": "/img/projects/inkore-icon.png",
     "thumbnail": "/img/projects/inkore-thumb.png",
-    "description": "New features, logo and UI/UX.",
+    "description": "Private, encrypted workspace for all your Gmail inboxes.",
     "tags": [
       "Web",
-      "UI/UX",
-      "Branding"
+      "Email",
+      "Privacy"
     ],
     "visit": "https://inkore.us.ci",
     "github": "https://github.com/pratikvibes/Inkore"
@@ -53,9 +53,10 @@
     "name": "Vibe hai",
     "icon": "/img/projects/vibe-hai-icon.png",
     "thumbnail": "/img/projects/vibe-hai-thumb.png",
-    "description": "Vibe hai: a fresh vibe-first project.",
+    "description": "Music app with smart queue, synced lyrics and Wrapped.",
     "tags": [
-      "Web"
+      "Web",
+      "Music"
     ],
     "visit": "https://vibehai.us.ci",
     "github": "https://github.com/pratikvibes/vibe-hai"
@@ -64,7 +65,7 @@
     "name": "Video Editor Portfolio",
     "icon": "/img/projects/video-editor-portfolio-icon.png",
     "thumbnail": "/img/projects/video-editor-portfolio-thumb.png",
-    "description": "Portfolio site for a video editor.",
+    "description": "Portfolio site for a freelance video editor.",
     "tags": [
       "Web",
       "Portfolio"
@@ -76,7 +77,7 @@
     "name": "Flappy Bird Game",
     "icon": "/img/projects/flappy-bird-game-icon.png",
     "thumbnail": "/img/projects/flappy-bird-game-thumb.png",
-    "description": "Playable Flappy Bird with smooth animation.",
+    "description": "Flappy-style web game with leaderboard.",
     "tags": [
       "Game",
       "JavaScript"
@@ -88,7 +89,7 @@
     "name": "Devtri Seczone Private Limited",
     "icon": "/img/projects/devtri-seczone-private-limited-icon.png",
     "thumbnail": "/img/projects/devtri-seczone-private-limited-thumb.png",
-    "description": "Company website for a security business.",
+    "description": "Security and manpower services company website.",
     "tags": [
       "Web",
       "Company"
@@ -100,10 +101,11 @@
     "name": "Ceyx",
     "icon": "/img/projects/ceyx-icon.png",
     "thumbnail": "/img/projects/ceyx-thumb.png",
-    "description": "Refreshed interface with new UI/UX.",
+    "description": "AI before/after prompt gallery with copyable prompts.",
     "tags": [
       "Web",
-      "UI/UX"
+      "AI",
+      "Gallery"
     ],
     "visit": "https://ceyx.dpdns.org",
     "github": ""
@@ -112,10 +114,10 @@
     "name": "SweetTooth",
     "icon": "/img/projects/sweettooth-icon.png",
     "thumbnail": "/img/projects/sweettooth-thumb.png",
-    "description": "Playful brand and storefront.",
+    "description": "Home bakery site with menu and WhatsApp ordering.",
     "tags": [
       "Web",
-      "Brand"
+      "Bakery"
     ],
     "visit": "https://sweettooth-alpha.vercel.app/",
     "github": ""
