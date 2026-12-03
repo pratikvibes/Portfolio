@@ -3,122 +3,121 @@
     "name": "Notaforge",
     "icon": "/img/projects/notaforge-icon.png",
     "thumbnail": "/img/projects/notaforge-thumb.png",
-    "description": "Notes app for capturing, organising and forging ideas.",
+    "description": "Notes app to capture and forge ideas.",
     "tags": [
       "App",
       "Productivity"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://notaforge.qzz.io/",
+    "github": "https://github.com/pratikvibes/Notaforge"
   },
   {
     "name": "Nest",
     "icon": "/img/projects/nest-icon.png",
     "thumbnail": "/img/projects/nest-thumb.png",
-    "description": "Photo app with a fresh set of new features.",
+    "description": "Private photo app with new features.",
     "tags": [
       "App",
       "Photos"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://nest-ox.vercel.app/",
+    "github": "https://github.com/pratikvibes/Nest"
   },
   {
     "name": "Nico",
     "icon": "/img/projects/nico-icon.png",
     "thumbnail": "/img/projects/nico-thumb.png",
-    "description": "Nest chat reborn: new name, new features and a new logo.",
+    "description": "Nest chat reborn with a new name and logo.",
     "tags": [
       "App",
       "Chat",
       "Branding"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://nicoo-chat.vercel.app/",
+    "github": "https://github.com/pratikvibes/Nico"
   },
   {
     "name": "Inkore",
     "icon": "/img/projects/inkore-icon.png",
     "thumbnail": "/img/projects/inkore-thumb.png",
-    "description": "New features, a new logo and a redesigned UI/UX.",
+    "description": "New features, logo and UI/UX.",
     "tags": [
       "Web",
       "UI/UX",
       "Branding"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://inkore.us.ci",
+    "github": "https://github.com/pratikvibes/Inkore"
+  },
+  {
+    "name": "Vibe hai",
+    "icon": "/img/projects/vibe-hai-icon.png",
+    "thumbnail": "/img/projects/vibe-hai-thumb.png",
+    "description": "Vibe hai: a fresh vibe-first project.",
+    "tags": [
+      "Web"
+    ],
+    "visit": "https://vibehai.us.ci",
+    "github": "https://github.com/pratikvibes/vibe-hai"
   },
   {
     "name": "Video Editor Portfolio",
     "icon": "/img/projects/video-editor-portfolio-icon.png",
     "thumbnail": "/img/projects/video-editor-portfolio-thumb.png",
-    "description": "Portfolio site showcasing a video editor's work.",
+    "description": "Portfolio site for a video editor.",
     "tags": [
       "Web",
       "Portfolio"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://vxe.vercel.app",
+    "github": "https://github.com/pratikvibes/Video-Editor-Portfolio-Website"
   },
   {
     "name": "Flappy Bird Game",
     "icon": "/img/projects/flappy-bird-game-icon.png",
     "thumbnail": "/img/projects/flappy-bird-game-thumb.png",
-    "description": "A playable Flappy Bird take with smooth animation.",
+    "description": "Playable Flappy Bird with smooth animation.",
     "tags": [
       "Game",
       "JavaScript"
     ],
-    "visit": "",
-    "github": ""
+    "visit": "https://punnet-flapy.vercel.app/",
+    "github": "https://github.com/pratikx150/Flapy-Game"
   },
   {
     "name": "Devtri Seczone Private Limited",
     "icon": "/img/projects/devtri-seczone-private-limited-icon.png",
     "thumbnail": "/img/projects/devtri-seczone-private-limited-thumb.png",
-    "description": "Company website for a security-focused business.",
+    "description": "Company website for a security business.",
     "tags": [
       "Web",
       "Company"
     ],
-    "visit": "",
+    "visit": "https://devtriseczone.in/",
     "github": ""
   },
   {
     "name": "Ceyx",
     "icon": "/img/projects/ceyx-icon.png",
     "thumbnail": "/img/projects/ceyx-thumb.png",
-    "description": "A refreshed interface with a new UI/UX.",
+    "description": "Refreshed interface with new UI/UX.",
     "tags": [
       "Web",
       "UI/UX"
     ],
-    "visit": "",
+    "visit": "https://ceyx.dpdns.org",
     "github": ""
   },
   {
     "name": "SweetTooth",
     "icon": "/img/projects/sweettooth-icon.png",
     "thumbnail": "/img/projects/sweettooth-thumb.png",
-    "description": "A sweet, playful brand and storefront.",
+    "description": "Playful brand and storefront.",
     "tags": [
       "Web",
       "Brand"
     ],
-    "visit": "",
-    "github": ""
-  },
-  {
-    "name": "Window active",
-    "icon": "/img/projects/window-active-icon.png",
-    "thumbnail": "/img/projects/window-active-thumb.png",
-    "description": "Window management utility with a new UI/UX.",
-    "tags": [
-      "App",
-      "UI/UX"
-    ],
-    "visit": "",
+    "visit": "https://sweettooth-alpha.vercel.app/",
     "github": ""
   }
 ]
