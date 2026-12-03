@@ -228,10 +228,10 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
  const SW=[1,1.1,W3,1],SS=SW.reduce((x,y)=>x+y,0),SB=[0];SW.forEach((w,i)=>SB.push(SB[i]+w/SS));$('#scroll').style.height=(SS*175)+'vh';
  const mapT=p=>{for(let i=0;i<4;i++)if(p<=SB[i+1]||i===3)return i+Math.min(1,Math.max(0,(p-SB[i])/(SB[i+1]-SB[i])));return 4};
  const T=gsap.timeline({defaults:{ease:'none'},paused:true});
- const syncT=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m<=0)return;const t=mapT(Math.min(1,Math.max(0,scrollY/m)));T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1};
+ const syncT=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m<=0)return;const t=mapT(Math.min(1,Math.max(0,scrollY/m)));T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.08&&t<3.05)?3:t>1.5&&t<=2.08?2:t<1?0:1};
  ScrollTrigger.addEventListener('refresh',syncT);addEventListener('visibilitychange',()=>{if(!document.hidden)syncT()});
  ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
-  onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.15&&t<3.05)?3:t>1.5&&t<2.1?2:t<1?0:1}});
+  onUpdate:s=>{const t=mapT(s.progress);T.time(t);PR.v=t/4;TT=t;document.body.dataset.s=t>3.6?4:(t>2.08&&t<3.05)?3:t>1.5&&t<=2.08?2:t<1?0:1}});
  T.to({},{duration:4},0);
  // scene 1
  T.to(hLeaf,{xPercent:80,yPercent:-60,rotation:14,opacity:0,duration:.55,ease:'power2.in'},0).to(hFern,{xPercent:-80,yPercent:60,rotation:-14,opacity:0,duration:.55,ease:'power2.in'},0)
@@ -270,7 +270,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .to(fernTL,{xPercent:-120,yPercent:-90,duration:.5},3.02).to(fernL,{xPercent:-120,opacity:0,duration:.5,ease:'power2.in'},3.02).to(leaf,{xPercent:120,duration:.5},3.02).to(mum,{xPercent:80,yPercent:-80,opacity:0,duration:.5,ease:'power2.in'},3.02)
   .from('#pjpath path',{strokeDashoffset:1,duration:.4,ease:'power2.out'},2.1).from('#pjpath circle',{opacity:0,duration:.2},2.3)
   .from('.pj-v i',{opacity:0,y:-16,stagger:.008,duration:.08},2.04).from('.pj-vk .k,#pjcount,.pj-line',{opacity:0,duration:.08},2.06)
-  .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.8,ease:'none',onUpdate:render},2.12)
+  .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.72,ease:'none',onUpdate:render},2.2)
  // scene 4
   .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
   .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:()=>innerWidth<=760?'-41.5vh':'-24vh',duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
