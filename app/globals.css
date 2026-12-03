@@ -262,3 +262,11 @@ a.ct-card:hover{background:linear-gradient(135deg,var(--red),rgba(217,191,143,.3
 .pj-rose.r3{left:calc(var(--cw)*-.03);right:auto;bottom:calc(var(--cw)*-.04);top:auto;transform:scaleY(-1)}
 .pj-rose.r4{right:calc(var(--cw)*-.03);left:auto;top:calc(var(--cw)*-.04);bottom:auto;transform:scaleX(-1);transform-origin:50% 50%;width:calc(var(--cw)*.38)}
 .pj-rose.r5{left:calc(var(--cw)*-.03);right:auto;bottom:calc(var(--cw)*-.04);top:auto;transform:scaleY(-1);width:calc(var(--cw)*.38)}
+/* PC view only: smaller leaf/flower decorations around the Projects page */
+@media (min-width:761px){
+.L.p3-tl{width:13vw!important;left:-2vw!important;top:-1.5vw!important}
+.L.p3-r{width:10vw!important}
+.L.p3-bl{width:12vw!important;left:-2.5vw!important;bottom:-3.5vw!important}
+.pj-rose{width:calc(var(--cw)*.24)!important}
+.pj-rose.r4,.pj-rose.r5{width:calc(var(--cw)*.22)!important}
+}

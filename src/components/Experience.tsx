@@ -39,7 +39,7 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
 const cB2=L('bush','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L3);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1});
 const abLF=L('lfL','left:-3vw;top:-3.5vw;width:12vw;z-index:6;opacity:0',6,'w nm',L3);gsap.set(abLF,{scaleY:-1,rotation:-8}); // page 2 (About) top-left corner leaf: oak leaf hanging from the corner // page 2 bottom-right: same bloom cluster as the Contact page corners
-const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb',L2),p3R=L('redA','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:6;opacity:0',6,'w nm',L3),p3BL=L('lfL','left:-5vw;bottom:-7vw;width:24vw;z-index:5;opacity:0',0,'w nm',L2);
+const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb p3-tl',L2),p3R=L('redA','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:6;opacity:0',6,'w nm p3-r',L3),p3BL=L('lfL','left:-5vw;bottom:-7vw;width:24vw;z-index:5;opacity:0',0,'w nm p3-bl',L2);
 gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:0}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
 // ---------- content DOM ----------
