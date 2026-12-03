@@ -1,4 +1,5 @@
 import './globals.css'
+import './mobile.css'
 import type {Metadata,Viewport} from 'next'
 export const metadata:Metadata={title:'P R A T I K',description:'Scroll portfolio'}
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'}

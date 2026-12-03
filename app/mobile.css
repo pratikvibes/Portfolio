@@ -1,0 +1,16 @@
+/* ==========================================================
+   MOBILE VIEW ONLY  (screens 760px wide and below)
+   All new phone-specific changes go in this file.
+   Desktop styles live in globals.css and are not affected.
+   ========================================================== */
+@media (max-width:760px){
+
+  /* --- Landing / hero --- */
+
+  /* --- About page --- */
+
+  /* --- Projects page --- */
+
+  /* --- Contact page --- */
+
+}
