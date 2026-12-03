@@ -270,3 +270,6 @@ a.ct-card:hover{background:linear-gradient(135deg,var(--red),rgba(217,191,143,.3
 .pj-rose{width:calc(var(--cw)*.24)!important}
 .pj-rose.r4,.pj-rose.r5{width:calc(var(--cw)*.22)!important}
 }
+
+/* extra bottom-left branch on the About page: mobile only (shown in mobile.css) */
+.L.ab-bl{display:none}

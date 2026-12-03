@@ -25,7 +25,7 @@ const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
 const LY=$('#layers'),L2=$('#layers2'),L3=$('#layers3');LY.innerHTML='';L2.innerHTML='';L3.innerHTML=''; // L3 = top flower layer: above the project cards and the text
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
 const fernTL=L('fern2','left:0;top:0;height:82vh',8),fernL=L('frn','left:calc(var(--u)*-10);top:calc(var(--u)*24);height:calc(var(--u)*34);z-index:7',6,'nb',L2),
- leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('brn','right:-5vw;top:-3vw;width:26vw;z-index:6',9,'w nm',L3),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
+ leaf=L('leaf','right:-5vw;top:4vh;height:86vh',7),mum=L('brn','right:-5vw;top:-3vw;width:26vw;z-index:6',9,'w nm ab-mum',L3),red=L('red','right:-8vw;top:-14vh;height:48vh',9),
  wild=L('wild','left:20vw;bottom:-10vh;height:56vh',8),scr=L('scratch','inset:0;opacity:.2','0'*0,'c');
 
 // landing leaves: container = scroll exit, .in = load intro + idle sway, img = mouse parallax
@@ -37,8 +37,8 @@ const bud=L('bud','left:0;top:50%;width:100vw;margin-top:-28.1vw;opacity:0',0,'w
  cL=L('bush','left:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w nm',L2),cR=L('bush','right:-11.6vw;top:-2.5vw;width:37.36vw;z-index:7;opacity:0',0,'w nm',L2),
  cBL=L('bloom','left:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w',L2),cBR=L('bloom','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w',L2); // bottom corners on Contact use a transparent-background copy (bud-a.webp) in normal blend so they sit solidly on top of the lake glitter // corner clusters = the whole bud.jpg scaled/rotated so they land exactly where the mockup shows them (TL rot 141.2deg; TR = the same cluster mirrored)
 gsap.set(cL,{rotation:141.2});gsap.set(cR,{rotation:-141.2,scaleX:-1});gsap.set(cBL,{rotation:-141.2,scaleY:-1});gsap.set(cBR,{rotation:141.2,scaleX:-1,scaleY:-1});
-const cB2=L('bush','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm',L3);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1});
-const abLF=L('lfL','left:-3vw;top:-3.5vw;width:12vw;z-index:6;opacity:0',6,'w nm',L3);gsap.set(abLF,{scaleY:-1,rotation:-8}); // page 2 (About) top-left corner leaf: oak leaf hanging from the corner // page 2 bottom-right: same bloom cluster as the Contact page corners
+const cB2=L('bush','right:-17.8vw;bottom:-7.66vw;width:37.36vw;z-index:6;opacity:0',0,'w nm ab-cb2',L3);gsap.set(cB2,{rotation:141.2,scaleX:-1,scaleY:-1});
+const abLF=L('lfL','left:-3vw;top:-3.5vw;width:12vw;z-index:6;opacity:0',6,'w nm ab-lf',L3);gsap.set(abLF,{scaleY:-1,rotation:-8});const abBL=L('brn','left:-8vw;bottom:-4vw;width:60vw;z-index:6;opacity:0',5,'w nm ab-bl',L3);gsap.set(abBL,{scaleX:-1}); // mobile-only extra branch at the bottom-left of the About page (hidden on desktop by CSS) // page 2 (About) top-left corner leaf: oak leaf hanging from the corner // page 2 bottom-right: same bloom cluster as the Contact page corners
 const p3TL=L('roseC','left:-4vw;top:-3vw;width:25vw;z-index:6;opacity:0',5,'w nb p3-tl',L2),p3R=L('redA','right:-8vw;top:calc(50vh - 9.5vw);width:19vw;z-index:6;opacity:0',6,'w nm p3-r',L3),p3BL=L('lfL','left:-5vw;bottom:-7vw;width:24vw;z-index:5;opacity:0',0,'w nm p3-bl',L2);
 gsap.set(p3TL,{scaleX:-1});gsap.set(p3R,{rotation:-18});gsap.set(p3BL,{rotation:0}); // page 3 (Projects): flowers spread over the corners and sides // bottom corners = top ones flipped vertically
 [leaf,wild,scr,fernTL,red].forEach(e=>e.style.display='none'); // keep landing sparse
@@ -244,20 +244,20 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .from(scr,{clipPath:'inset(0 0 100% 0)',duration:.35},.65).to(P,{v:1,duration:.5},.25)
  // scene 2
   .to({},{duration:0},1)
-  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1.06,x:'-2.5vw',y:'-24vh',duration:.4,ease:'power2.inOut'},.6)
+  .to(fernTL,{x:'-5vw',y:'-14vh',duration:1},1).to(leaf,{x:'-3vw',y:'2vh',duration:1},1).to(mum,{x:'-2.5vw',y:'1vh',duration:1},1).to(eyes,{scale:1.06,x:()=>innerWidth<=760?'4vw':'-2.5vw',y:()=>innerWidth<=760?'-23vh':'-24vh',duration:.4,ease:'power2.inOut'},.6)
   .fromTo(fernL,{opacity:0,xPercent:-30},{opacity:1,xPercent:0,duration:.35,ease:'power2.out'},.65)
   .fromTo(cB2,{xPercent:30,yPercent:30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.35,ease:'power2.out'},.7)
-  .fromTo(abLF,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.35,ease:'power2.out'},.7)
+  .fromTo(abLF,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.35,ease:'power2.out'},.7).fromTo(abBL,{xPercent:-30,yPercent:30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.35,ease:'power2.out'},.7)
   .fromTo('.about',{opacity:0},{opacity:1,duration:.15},.65).fromTo('.about .ln>span',{yPercent:115},{yPercent:0,stagger:.05,duration:.2},.7).fromTo('.about .ab-a',{opacity:0,y:16},{opacity:1,y:0,stagger:.008,duration:.15},.76).fromTo('.about .sk li',{opacity:0,y:10},{opacity:1,y:0,stagger:.008,duration:.12},.86)
  // scene 3
   .to('.about',{y:-90,opacity:0,duration:.12},2)
-  .to(abLF,{xPercent:-30,yPercent:-30,opacity:0,duration:.12,ease:'power2.in'},2)
+  .to(abLF,{xPercent:-30,yPercent:-30,opacity:0,duration:.12,ease:'power2.in'},2).to(abBL,{xPercent:-30,yPercent:30,opacity:0,duration:.12,ease:'power2.in'},2)
   .fromTo(cB2,{xPercent:0,yPercent:0,opacity:1},{xPercent:30,yPercent:30,opacity:0,duration:.4,ease:'power2.in',immediateRender:false},3.02)
   .to([red,wild,scr],{opacity:0,duration:.35},2)
   .to({},{duration:0},2)
   .to('#projects',{opacity:1,duration:.1},2.02)
   // eye drops to the bottom, right eye is blacked out (mirror of page 2, where the left eye is covered by the text)
-  .to(eyes,{scale:1,x:0,y:'24vh',duration:.12,ease:'power2.inOut'},2).fromTo('#pcov',{opacity:0},{opacity:1,duration:.12,immediateRender:false},2).to('#pcov',{opacity:0,duration:.07},2.98)
+  .to(eyes,{scale:1,x:0,y:()=>innerWidth<=760?'18vh':'24vh',duration:.12,ease:'power2.inOut'},2).fromTo('#pcov',{opacity:0},{opacity:1,duration:.12,immediateRender:false},2).to('#pcov',{opacity:0,duration:.07},2.98)
   // flowers: corners + sides
   .fromTo(p3TL,{xPercent:-30,yPercent:-30,opacity:0},{xPercent:0,yPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2)
   .fromTo(p3R,{xPercent:40,opacity:0},{xPercent:0,opacity:1,duration:.12,ease:'power2.out',immediateRender:false},2.02)
@@ -273,7 +273,7 @@ Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)
   .fromTo(WH,{o:0},{o:()=>Math.max(0,N-1),duration:.8,ease:'none',onUpdate:render},2.12)
  // scene 4
   .to('#projects',{opacity:0,duration:.25},3.05).set(eyes,{zIndex:4},3.05).to('#fade',{opacity:.9,duration:.3},3.05).to(P,{v:.85,duration:.4},3.05)
-  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:'-24vh',duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
+  .to(H,{v:1,duration:.15},3.1).to(eyes,{scale:1,y:()=>innerWidth<=760?'-41.5vh':'-24vh',duration:.4,ease:'power2.inOut'},3.1).to(BG,{blur:BGC.contactBlur,dim:BGC.contactDim,vig:BGC.contactVig,edge:.15,duration:.4},3.1)
   .to(H,{v:0,duration:.5},3.5)
   .fromTo('.contact .ln>span',{yPercent:115},{yPercent:0,stagger:.05,duration:.25},3.6).fromTo('.contact .ct-a',{opacity:0,y:16},{opacity:1,y:0,stagger:.018,duration:.15},3.6).fromTo(cL,{xPercent:-30,yPercent:-30,rotation:131,opacity:0},{xPercent:0,yPercent:0,rotation:141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.2).fromTo(cR,{xPercent:30,yPercent:-30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.25)
   .fromTo(cBL,{xPercent:-30,yPercent:30,rotation:-131,opacity:0},{xPercent:0,yPercent:0,rotation:-141.2,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},3.3)
