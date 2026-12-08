@@ -135,18 +135,16 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 /* ---- ambient petals/dust in the black bands: soft, dim, out-of-focus background instead of sharp sprites ---- */
 #petals{opacity:1;filter:none}
 
-/* ---- loader: bird flapping in place + percentage only ---- */
-#loader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--tan);overflow:hidden}
-#ldbird{display:block;width:min(24vw,170px);min-width:110px;margin-bottom:-.2rem;animation:ldbob 2.2s ease-in-out infinite}
-.ld-flap{display:block;animation:ldflap .32s ease-in-out infinite alternate}
-#ldbird img{display:block;width:100%;height:auto}
-.ld-name{position:relative;font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.5em;text-indent:.5em;font-size:clamp(.8rem,1.5vw,1.1rem);opacity:.85}
-.ld-track{position:relative;width:min(46vw,240px);height:1px;background:rgba(217,191,143,.22);overflow:hidden}
-.ld-track i{display:block;height:100%;background:var(--tan);transform:scaleX(0);transform-origin:0 50%}
-#ldpct{position:relative;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;opacity:.7}
-@keyframes ldflap{from{transform:rotate(45deg) scaleX(1) rotate(-45deg)}to{transform:rotate(45deg) scaleX(.55) rotate(-45deg) translateY(-2%)}}
-@keyframes ldbob{0%,100%{transform:translateY(0) rotate(30deg)}50%{transform:translateY(-8px) rotate(27deg)}}
-@media (prefers-reduced-motion:reduce){#ldbird,.ld-flap{animation:none}#ldbird{transform:rotate(30deg)}}
+/* ---- loader: ink wash. Ink spreads over parchment as the real load progress grows (blobs sized by JS), name + % + line sit on top and invert against ink/paper ---- */
+#loader{position:fixed;inset:0;z-index:1000;background:#c9ad7c url(/img/parch.jpg) center/cover;overflow:hidden}
+.ld-ink{position:absolute;inset:0;filter:url(#inkf)}
+.ld-ink .blob{position:absolute;border-radius:50%;background:#0a0a09;transform:translate(-50%,-50%);width:0;height:0}
+#loader.lite .ld-ink{filter:none} /* phones / low-core devices: no per-frame SVG filter, soft-edged circles instead */
+#loader.lite .ld-ink .blob{background:radial-gradient(circle,#0a0a09 64%,rgba(10,10,9,0) 72%)}
+.ld-ui{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem;color:#fff;mix-blend-mode:difference;text-align:center;padding:0 1rem}
+.ld-name{font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.5em;text-indent:.5em;font-size:clamp(1rem,2.6vw,1.7rem)}
+#ldpct{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;opacity:.8}
+.ld-line{font-family:var(--serif);font-style:italic;font-size:1rem;min-height:1.4em;opacity:.8}
 
 
 /* ---- scene 3: projects wheel (data from public/projects.json) ---- */

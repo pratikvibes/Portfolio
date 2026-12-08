@@ -20,7 +20,12 @@ addEventListener('scroll',saveP,{passive:true});addEventListener('pagehide',save
 gsap.registerPlugin(ScrollTrigger);if(UI.showText)document.body.classList.add('ui-on');
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---------- loader: bird (CSS flap + bob) + percentage only ----------
-const LD=$('#loader'),LB=$('#ldbar'),LP=$('#ldpct');let ldHid=0;
+const LD=$('#loader'),LP=$('#ldpct'),LN=$('#ldline'),BL=[...document.querySelectorAll('#loader .blob')];let ldHid=0,inkT=0;
+const LINES=['Waking up the eyes…','Watering the ferns…','Brushing the ink…','Almost there…'];
+if(LD&&(innerWidth<700||(navigator.hardwareConcurrency||8)<=4))LD.classList.add('lite');
+// ink size follows load progress v (0..1); blobs are sized from the larger screen side so portrait phones are covered too
+const inkSet=v=>{if(!LD)return;const k=Math.pow(v,1.4)*Math.max(LD.clientWidth,LD.clientHeight);BL.forEach((b,i)=>{const d=k*[1.3,1,1][i];b.style.width=b.style.height=d+'px'});if(LN)LN.textContent=LINES[Math.min(3,Math.floor(v*4))]};
+const ldPaint=()=>{if(LP)LP.textContent=Math.round(LV.v*100)+'%';const n=performance.now();if(n-inkT>32||LV.v>=.999){inkT=n;inkSet(LV.v)}};
 // ---------- layers ----------
 const LY=$('#layers'),L2=$('#layers2'),L3=$('#layers3');LY.innerHTML='';L2.innerHTML='';L3.innerHTML=''; // L3 = top flower layer: above the project cards and the text
 function L(k,css,d=0,cls='',host=LY){const e=document.createElement('div');e.className='L '+cls;e.style.cssText=css;e.innerHTML=`<img class="px" data-d="${d}" src="${IMG[k]}" alt="">`;host.appendChild(e);return e}
@@ -166,15 +171,16 @@ function waterPaint(t){if(!wgl||!wUT)return;wgl.clearColor(0,0,0,0);wgl.clear(wg
 const stageImgs=[...document.querySelectorAll('#stage img')],LV={v:0},ldT0=performance.now();let ldDone=0;
 const EYE=[IMG.eyeO,IMG.eyeC,IMG.eyeM],WARM=[...new Set(Object.values(IMG))].filter(u=>!EYE.includes(u)),
  FONTS=['700 1em "Cinzel Decorative"','600 1em "Cormorant Garamond"','400 1em "IBM Plex Mono"'],ldTotal=EYE.length+WARM.length+FONTS.length+1;
-const ldUpd=()=>gsap.to(LV,{v:ldDone/ldTotal,duration:.5,ease:'power1.out',overwrite:true,onUpdate:()=>{if(LB)LB.style.transform='scaleX('+LV.v+')';if(LP)LP.textContent=Math.round(LV.v*100)+'%'}});
+const ldUpd=()=>gsap.to(LV,{v:ldDone/ldTotal,duration:.5,ease:'power1.out',overwrite:true,onUpdate:ldPaint});
 const ldTick=x=>{ldDone++;ldUpd();return x},trackP=p=>p.then(ldTick,()=>ldTick(null));
 const warm=u=>load(u).then(im=>im&&im.decode?im.decode().catch(()=>{}):0); // fetch + decode now, so nothing decodes (and stutters) after landing
 const fontP=f=>Promise.race([document.fonts?document.fonts.load(f).catch(()=>{}):Promise.resolve(),new Promise(z=>setTimeout(z,4000))]);
 const projP=fetch('/projects.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>Array.isArray(j)?j:(j.projects||[])).catch(e=>{console.warn('[projects] projects.json failed',e);return[]});
 const projWarm=projP.then(l=>Promise.all(l.flatMap(p=>[p.thumbnail,p.icon]).filter(Boolean).map(warm)));
 const imgsReady=Promise.all(stageImgs.map(im=>(im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r})).then(()=>im.decode?im.decode().catch(()=>{}):0)));
-const hideLoader=()=>{if(ldHid||!LD||!LD.isConnected)return;ldHid=1;gsap.killTweensOf(LV);if(LB)LB.style.transform='scaleX(1)';if(LP)LP.textContent='100%';document.body.classList.add('loaded');
- gsap.to(LD,{opacity:0,duration:.7,ease:'power2.inOut',delay:.15,onComplete:()=>LD.remove()})};
+const hideLoader=()=>{if(ldHid||!LD||!LD.isConnected)return;ldHid=1;gsap.killTweensOf(LV);document.body.classList.add('loaded');
+ gsap.to(LV,{v:1,duration:.45,ease:'power2.out',onUpdate:ldPaint,onComplete:ldPaint}); // ink finishes covering the screen, then the page is revealed
+ gsap.to(LD,{opacity:0,duration:.7,ease:'power2.inOut',delay:.5,onComplete:()=>LD.remove()})};
 setTimeout(hideLoader,25000); // safety net: a failed asset can never keep the loader up forever
 Promise.all([trackP(load(IMG.eyeO)),trackP(load(IMG.eyeC)),trackP(load(IMG.eyeM)),...WARM.map(u=>trackP(warm(u))),...FONTS.map(f=>trackP(fontP(f))),trackP(projWarm),imgsReady]).then(async r=>{await new Promise(z=>setTimeout(z,Math.max(0,1100-(performance.now()-ldT0))));return r}).then(async([a,b,mm])=>{
  try{if(a&&b&&mm)initGL(a,mm,b)}catch(e){console.error('[eyes] WebGL init failed',e);gl=null}
@@ -356,9 +362,9 @@ gsap.ticker.lagSmoothing(0);
  },[])
  return (<>
   <div id="loader">
-   <div id="ldbird"><div className="ld-flap"><img src="/img/bird.webp" alt="" draggable="false" decoding="sync" fetchPriority="high"/></div></div>
-   <div className="ld-name">{CONTENT.hero.name}</div>
-   <div className="ld-track"><i id="ldbar"></i></div><div id="ldpct">0%</div></div>
+   <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true"><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter></svg>
+   <div className="ld-ink"><div className="blob" style={{left:'50%',top:'50%'}}></div><div className="blob" style={{left:'28%',top:'62%'}}></div><div className="blob" style={{left:'72%',top:'38%'}}></div></div>
+   <div className="ld-ui"><div className="ld-name">{CONTENT.hero.name}</div><div id="ldpct">0%</div><div id="ldline" className="ld-line"></div></div></div>
   <div id="scroll"></div>
   <div id="stage">
    <canvas id="petals"></canvas>
