@@ -142,7 +142,16 @@ button,.btn{font:inherit;color:var(--cream);background:none;border:1px solid var
 #loader.lite .ld-ink{filter:none} /* phones / low-core devices: no per-frame SVG filter, soft-edged circles instead */
 #loader.lite .ld-ink .blob{background:radial-gradient(circle,#0a0a09 64%,rgba(10,10,9,0) 72%)}
 .ld-ui{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem;color:#fff;mix-blend-mode:difference;text-align:center;padding:0 1rem}
-.ld-name{font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.5em;text-indent:.5em;font-size:clamp(1rem,2.6vw,1.7rem)}
+.ld-txt{position:absolute;inset:0;mix-blend-mode:difference;color:#d9bf8f;pointer-events:none} /* tan on ink, dark on paper */
+.ld-nm,.ld-rl{position:absolute;display:block;font-family:'Cinzel Decorative','Cormorant Garamond',Georgia,serif;font-weight:700;text-transform:uppercase;line-height:1;white-space:nowrap}
+.ld-nm span,.ld-rl span{display:block;padding:.08em .1em .14em}
+/* same spot, size and spacing as the landing hero (PRATIK top-left, DEVELOPER bottom-right) */
+.ld-nm{left:6vw;top:calc(50vh - 22.2vw);font-size:4.6vw;letter-spacing:.24em}
+.ld-rl{right:7.4vw;bottom:calc(50vh - 23.4vw);font-size:4.4vw;letter-spacing:.05em}
+@media (max-width:760px){ /* phones: stacked upright letters, same as the landing */
+.ld-nm,.ld-rl{writing-mode:vertical-rl;text-orientation:upright;font-size:6.5vw;line-height:1.1;right:auto;bottom:auto}
+.ld-nm{left:12.5vw;top:4vh;letter-spacing:.32em}
+.ld-rl{left:71vw;top:calc(50vh + 19vw);letter-spacing:.14em}}
 #ldpct{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;opacity:.8}
 .ld-line{font-family:var(--serif);font-style:italic;font-size:1rem;min-height:1.4em;opacity:.8}
 

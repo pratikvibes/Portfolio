@@ -364,7 +364,8 @@ gsap.ticker.lagSmoothing(0);
   <div id="loader">
    <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true"><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter></svg>
    <div className="ld-ink"><div className="blob" style={{left:'50%',top:'50%'}}></div><div className="blob" style={{left:'28%',top:'62%'}}></div><div className="blob" style={{left:'72%',top:'38%'}}></div></div>
-   <div className="ld-ui"><div className="ld-name">{CONTENT.hero.name}</div><div id="ldpct">0%</div><div id="ldline" className="ld-line"></div></div></div>
+   <div className="ld-txt"><div className="ld-nm"><span>{CONTENT.hero.name}</span></div><div className="ld-rl"><span>{CONTENT.hero.role}</span></div></div>
+   <div className="ld-ui"><div id="ldpct">0%</div><div id="ldline" className="ld-line"></div></div></div>
   <div id="scroll"></div>
   <div id="stage">
    <canvas id="petals"></canvas>
