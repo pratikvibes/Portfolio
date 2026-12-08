@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next'
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://whypratik.is-a.dev').replace(/\/+$/, '')
 const siteName = 'Pratik'
-const defaultTitle = 'Pratik — Developer'
+const defaultTitle = 'P R A T I K - Developer'
 const siteDescription =
   'Explore the portfolio of Pratik — developer & designer crafting interactive web apps, games, WebGL experiences, and refined UI/UX.'
 
